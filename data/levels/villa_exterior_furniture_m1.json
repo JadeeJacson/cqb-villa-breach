@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "stage": "m1_exterior_furniture_1",
+  "base_sha256": {
+    "data/levels/villa_full_m1.json": "784753ed789ae4d1723ca97e6a34458a573de806837d7c2c3dbf365a02782e7b",
+    "data/levels/villa_basement_m1.json": "3af54c9458ac941e775ed6028ea188a3e72335d96f8c1df137db83237da6e8a7",
+    "data/levels/villa_upper_furniture_m1.json": "b4ef30be4bde5fe45f21c1c3619753f2778f239873ef1fe1d8edb277e3c78d06",
+    "assets/environment/villa_living/garden.gltf": "6679bfa24a085187ae0656b89c9adacc11504141d4066af724741dcb638bba4d"
+  },
+  "props": [
+    {
+      "id": "CourtyardBench",
+      "room": "exterior.courtyard",
+      "kind": "bench",
+      "position": [
+        -5.8,
+        0,
+        -5.58
+      ],
+      "size": [
+        1.65,
+        0.82,
+        0.56
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "CourtyardPlanter",
+      "room": "exterior.courtyard",
+      "kind": "planter",
+      "position": [
+        -4.1,
+        0,
+        -5.55
+      ],
+      "size": [
+        0.55,
+        0.9,
+        0.55
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "WestPlanter",
+      "room": "exterior.west",
+      "kind": "planter",
+      "position": [
+        -10.42,
+        0,
+        -4.4
+      ],
+      "size": [
+        0.65,
+        1.1,
+        0.65
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "RearWestPlanter",
+      "room": "exterior.rear_west",
+      "kind": "planter",
+      "position": [
+        -6.4,
+        0,
+        -15.65
+      ],
+      "size": [
+        0.65,
+        0.9,
+        0.45
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "RearPlanter",
+      "room": "exterior.rear",
+      "kind": "planter",
+      "position": [
+        5.45,
+        0,
+        -15.58
+      ],
+      "size": [
+        0.65,
+        0.9,
+        0.55
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "FrontPlanter",
+      "room": "exterior.front",
+      "kind": "planter",
+      "position": [
+        -3.42,
+        0,
+        9.55
+      ],
+      "size": [
+        0.6,
+        1.0,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "SidePlanter",
+      "room": "exterior.side",
+      "kind": "planter",
+      "position": [
+        10.55,
+        0,
+        -3.55
+      ],
+      "size": [
+        0.55,
+        0.9,
+        0.55
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "TerraceBench",
+      "room": "upper.terrace",
+      "kind": "bench",
+      "position": [
+        1.5,
+        3.4,
+        7.3
+      ],
+      "size": [
+        1.65,
+        0.82,
+        0.56
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "TerraceTable",
+      "room": "upper.terrace",
+      "kind": "table",
+      "position": [
+        1.6,
+        3.4,
+        5.7
+      ],
+      "size": [
+        0.85,
+        0.65,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "TerracePlanter",
+      "room": "upper.terrace",
+      "kind": "planter",
+      "position": [
+        5.4,
+        3.4,
+        7.35
+      ],
+      "size": [
+        0.65,
+        1.0,
+        0.65
+      ],
+      "yaw": 0
+    }
+  ]
+}

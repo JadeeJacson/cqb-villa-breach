@@ -1,0 +1,17 @@
+{
+  "source_sha256": {
+    "02_Combat_Shirt_Left.gltf": "9f43a12c2a5f673fdc067e2f402eb05b8cdbee1fd4a7988bddbfb671de29753f",
+    "02_Combat_Shirt_Right.gltf": "dff24f7681fa8788332e614692079ed7504ccebdedc4d862a75ac5c6ccc70fd0"
+  },
+  "geometry_changed": false,
+  "welded_seam_shared": true,
+  "region_center_m": [
+    0.18,
+    1.37,
+    0.06
+  ],
+  "region_radius_m": 0.12,
+  "max_weight_l1_delta": 0.07003756511045145,
+  "affected_source_vertices": 589,
+  "iterations": 4
+}

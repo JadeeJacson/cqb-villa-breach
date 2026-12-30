@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 103816)
-Total output lines: 7592
-
 extends Node
 const M870Geometry := preload("res://tests/support/m870_geometry.gd")
 ## 自动化冒烟测试：以场景方式启动（这样 autoload 才会注册），
@@ -1080,12 +1077,7 @@ func _alive() -> Array[Node]:
 
 func _resolve_main() -> Node:
     var sc := get_tree().current_scene
-    var formal_main: bool = sc != null and sc.get("mode") != null and sc.get("level_ready") == true
-    # 北仓重置 is a separate production scene rather than scripts/main.gd.
-    # It exposes readiness through started + player and deliberately has no mode
-    # enum. Treating it as absent leaves DEPOT_WAIT running until the global timeout.
-    var depot_runtime: bool = sc != null and sc.get("started") == true and sc.get("player") != null
-    if formal_main or depot_runtime:
+    if sc != null and sc.get("mode") != null:
         _main = sc
         _gm = null
         return sc
@@ -3662,7 +3654,261 @@ func _do_shot() -> void:
         # 摆位按**躯干判定盒的高度**下沉，不是按脚底：判定盒挂在关节树上，
         # Hitboxes.PARTS[torso].pos.y = 1.16（hitboxes.gd:26），而准心走的是眼睛高度。
         # 原来只减 0.3m，等于把他的胸口摆在准心上方 0.86m —— 人走着的时候顺带被导航路径
-        # 拽回瞄线附近，据守改造之后他站着不动，这条线就整个打空（实测：目标离眼 4.01m…3816 tokens truncated…起枪』那一拍）")
+        # 拽回瞄线附近，据守改造之后他站着不动，这条线就整个打空（实测：目标离眼 4.01m，
+        # 而准心射线 7.17m 才撞到东西）。
+        _target.global_position = eye + fwd * place - Vector3(0, 1.16, 0)
+        print("      摆位：准心前方 %.2fm 处有%s，目标放在 %.2fm" % [
+            room, "静态几何挡着" if not blocker.is_empty() else "什么都没有", place])
+        _ok(place >= 1.6, "准心这条线至少留出 1.6m 的净空，否则这一发测不到命中（实得 %.2fm）" % place)
+        return
+    if _t < 4:
+        return
+    # 碰撞体位置要等物理帧同步后才能被射线打到
+    var seen: Dictionary = {}
+    for c in Effects._casings:
+        seen[c.get_instance_id()] = true
+    # 这一枪要"举稳了再打"：`_try_shoot` 的散布按 ads_amount 在腰射与机瞄之间插值，
+    # 上一轮实测同一发在 4m 上四轮红三轮 —— 红的不是记账，是那一带 ADS 还没到位、按腰射算的散布偏出去了。
+    # 下面那组换弹测试自己会把 ads_amount 归零，这里不污染它。
+    p.get("weapon_mgr").set("ads_amount", 1.0)
+    # 散布这一维也必须从这条判据里拿掉：实测同一份代码连跑两轮，一轮「命中 +1」、
+    # 一轮「命中 +0 而敌人 hp 照样掉了 52」——那 52 点是**队友**打的，而 `stats_shot_hit`
+    # 只记玩家这一发。这条守的是「打中人体 → 发 stats_shot_hit → 命中率账」这条链，
+    # 让它由一发散布掷硬币决定就是夹具的问题，不是游戏的问题（档案里那条
+    # 「单发散布不能当分母」是同一件事）。散布本身另有判据守着：HUD 准星动态散布、
+    # 配件代价、`can_penetrate` 阶梯。所以只把这一发的散布归零，打完立刻还原。
+    var wm = p.get("weapon_mgr")
+    var cur: Weapon = wm.call("current")
+    var keep_hip := cur.data.spread_hip_deg
+    var keep_ads := cur.data.spread_ads_deg
+    cur.data.spread_hip_deg = 0.0
+    cur.data.spread_ads_deg = 0.0
+    # 现场探针：这一发究竟先打在什么上面。这条红过两轮，两轮都是"掉血是真的、记账没动"，
+    # 而只看两本账分不清是"根本没打到人"还是"打到了没记账"（2026-10-11 这轮又是这个形状：
+    # hp 掉到 49 而 shots_hit +0，而档案里写着那 52 点其实是**队友**打的）。
+    var probe_eye: Vector3 = p.call("eye_position")
+    var pq := PhysicsRayQueryParameters3D.create(
+        probe_eye, probe_eye + p.call("eye_forward") * 8.0, 1 | 4 | 32)
+    pq.collide_with_areas = true      # 与 weapon.gd:282 同一条 mask：静态几何 + 门 + 判定层，不含敌人胶囊
+    var phit := p.get_world_3d().direct_space_state.intersect_ray(pq)
+    var hit_desc := "<空>"
+    if not phit.is_empty():
+        var hc: Object = phit.get("collider")
+        hit_desc = "%s part=%s @%.2fm" % [str(hc.get("name")), String(hc.get_meta("body_part", "")),
+            (phit.get("position") as Vector3).distance_to(probe_eye)]
+    print("      准心射线第一命中：%s｜目标离眼 %.2fm｜目标状态 %d 姿态 %s" % [
+        hit_desc, probe_eye.distance_to(_target.global_position),
+        int(_target.get("state")), String(_target.get("behavior"))])
+    # 前置条件自己声明成一条断言：这一发要测的是「打中人体 → 发 stats_shot_hit → 命中率账」，
+    # 而武器那条射线故意不含敌人胶囊（weapon.gd:282），所以准心没钉在判定盒上时
+    # 这一发根本打不到人 —— 让这件事在这里红，比让"命中 +0"在那里红得莫名其妙好。
+    _ok(hit_desc != "<空>" and hit_desc.find("part=") > 0 and hit_desc.split("part=")[1].split(" ")[0] != "",
+        "开火前准心必须钉在某个判定盒上（实得：%s）" % hit_desc)
+    wm.call("_try_shoot")
+    cur.data.spread_hip_deg = keep_hip
+    cur.data.spread_ads_deg = keep_ads
+    var fresh := 0
+    for c in Effects._casings:
+        if not seen.has(c.get_instance_id()):
+            fresh += 1
+    _ok(fresh > 0, "这一发真的从抛壳口甩出了弹壳（ +%d 枚）" % fresh)
+    # 视觉链路：玩家挪到另一个敌人正前方 5m
+    var other := es[1] as Node3D
+    p.global_position = other.global_position - other.global_transform.basis.z * 5.0
+    for e in _alive():
+        _marks[e.get_instance_id()] = e.global_position
+    _enter(Step.WAIT_SENSE)
+
+
+func _check_sense() -> void:
+    var dot: CanvasItem = _main.get("hud").get("_ch_dot")
+    var wm: Node = _player().get("weapon_mgr")
+    var director = wm.get("director")
+    var managed: bool = director != null and director.is_managed()
+    _ok(dot != null and (not dot.visible if managed else dot.visible),
+        "机瞄准星所有权：托管三维瞄具不叠二维点；回退路径显示二维点")
+    _check_viewmodel_live()
+    _check_optic(_player())
+
+
+## 红点镜与枪口特效的可见性断言。制作人反馈的原话是「右键瞄准时枪的准星模型会挡住屏幕中心」
+## 和「枪焰离枪口有点远」—— 这两类只能拿几何量：有没有东西压在视轴上、火光是不是在枪管末端。
+## 当前可见的原生镜片才是准星来源；移出镜片口径必须不可见。
+func _check_native_optic(d, wm) -> void:
+    var view = d.view
+    var camera: Camera3D = wm.vm.vm_cam
+    var hit: Dictionary = view.optical_hit(camera.global_position)
+    _ok(view.visible and view.optic != null and view.lens != null and view.lens_material != null,
+        "实际 V4 视图、光学组件、镜片与 shader 材质存在且视图可见")
+    _ok(float(view.amount) > 0.9 and bool(hit.get("visible", false)),
+        "当前实际 ADS 镜片光学口径包含观察眼点（ADS %.3f）" % float(view.amount))
+    var shifted: Vector3 = camera.global_position + view.optic.global_basis.x * 0.25
+    _ok(not bool(view.optical_hit(shifted).get("visible", true)),
+        "反例：眼点横移 25cm 后红点被实际镜片口径裁掉")
+
+
+## 原生 AK 是抬枪展示弹匣，不沿用旧枪的「枪口下垂 25px」曲线。
+## 必须从导演请求换弹，逐帧跑状态机→实际 V4 手/枪/弹匣，不能直设 reload_t 假装播过。
+func _check_native_reload(d, wm) -> void:
+    var w: Weapon = d.weapon
+    var view = d.view
+    var keep_input: Callable = d.input_source
+    var keep_mag := w.ammo_in_mag
+    var keep_pool: Array = w.mags.duplicate()
+    var keep_ads: float = wm.ads_amount
+    d.input_source = func(_action: String) -> bool: return false
+    d.on_weapon_changed()
+    for i in 90:
+        d.tick(1.0 / 60.0)
+    w.ammo_in_mag = w.data.mag_size - 5
+    w.mags.append(w.data.mag_size)
+    var total_before := w.ammo_in_mag + w.reserve_rounds()
+    var base: Transform3D = view.weapon.global_transform
+    var left: int = view.skeleton.find_bone("wrist.L")
+    var hand_before: Transform3D = view.skeleton.get_bone_global_pose(left)
+    var began: bool = d.sm.request(&"reload")
+    _ok(began and w.is_reloading and float(view.rate) > 0.0,
+        "原生导演接受换弹请求，并启动真实武器/手臂时间轴")
+    var peak_angle := 0.0
+    var peak_hand := 0.0
+    var anchor_gap := 0.0
+    var sampled := 0
+    var max_t := 0.0
+    for i in 300:
+        d.tick(1.0 / 60.0)
+        if float(view.rate) != 0.0:
+            sampled += 1
+            max_t = maxf(max_t, float(view.reload_t))
+            peak_angle = maxf(peak_angle, base.basis.get_rotation_quaternion().angle_to(
+                view.weapon.global_basis.get_rotation_quaternion()))
+            var hand: Transform3D = view.skeleton.get_bone_global_pose(left)
+            peak_hand = maxf(peak_hand, hand.origin.distance_to(hand_before.origin))
+            var anchor := view.weapon.find_child("WPN_Muzzle", true, false) as Node3D
+            if anchor != null:
+                var tip := anchor.to_global(Vector3(0, 0, -d.SUPPRESSOR_LEN) if w.data.suppressed else Vector3.ZERO)
+                anchor_gap = maxf(anchor_gap, w._muzzle.global_position.distance_to(tip))
+    print("      原生换弹：samples=%d t=%.3f angle=%.2fdeg hand=%.3fm muzzle_gap=%.6fm" % [
+        sampled, max_t, rad_to_deg(peak_angle), peak_hand, anchor_gap])
+    _ok(sampled >= 30 and max_t > 1.0, "真实原生换弹覆盖至少 30 个非静止时间轴采样")
+    _ok(peak_angle > deg_to_rad(5.0) and peak_hand > 0.08,
+        "可见枪体转动超过 5°，实际左腕离开握持位超过 8cm（不是旧隐藏模型在动）")
+    _ok(anchor_gap < 0.0001, "换弹全程弹道枪口贴着可见枪口，误差小于 0.1mm")
+    _ok(not w.is_reloading and d.sm.action == d.Machine.Action.NONE and is_zero_approx(float(view.rate)),
+        "原生状态机与真实视图都走完换弹并返回就绪")
+    _ok(w.ammo_in_mag == w.data.mag_size and w.ammo_in_mag + w.reserve_rounds() == total_before,
+        "原生换弹提交完整弹匣且总弹量守恒")
+    w.ammo_in_mag = keep_mag
+    w.mags.assign(keep_pool)
+    w.is_reloading = false
+    w._reload_timer = 0.0
+    d.on_weapon_changed()
+    for i in 90:
+        d.tick(1.0 / 60.0)
+    d.input_source = keep_input
+    wm.ads_amount = keep_ads
+    wm.vm.ads_t = keep_ads
+
+
+func _check_optic(p: Node3D) -> void:
+    var wm = p.get("weapon_mgr")
+    # D2 推广（2026-10-25）后 m870 由专属泵动导演接管（m870_managed=true，弹匣制语义
+    # 对管式装填本就不适用）——本块量的是「回退路径」的光学与换弹几何，只覆盖
+    # 未被专属导演接管的枪；m870 自己的光学/泵动/装填由 m870 套件覆盖
+    # （m870_action_machine 60/0 + m870_fps_arms 1732/0）。这里把「接管确实发生」
+    # 钉成正向断言，防止推广被静默回退。
+    var shotgun_managed := false
+    for w: Weapon in wm.get("weapons"):
+        if w.data.id == "m870":
+            shotgun_managed = bool(w.get("m870_managed"))
+    _ok(shotgun_managed, "M870 已由专属泵动导演接管（D2 推广生效，m870_managed=true）")
+    var guns: Array[Weapon] = []
+    for w: Weapon in _firearms(wm):
+        if not bool(w.get("m870_managed")):
+            guns.append(w)
+    _ok(guns.size() == 2, "回退路径严格覆盖两支枪（步枪+手枪；霰弹走专属导演），不含刀槽")
+    var hollow := 0
+    var on_axis := 0
+    var tip_gap_max := 0.0
+    for w in guns:
+        var model: Node3D = w.get("_model")
+        var sight: Node3D = w.get("_sight")
+        var muzzle: Node3D = w.get("_muzzle")
+        if w._m870 != null:
+            # Imported ArrayMesh and square optics must not be tested as BoxMesh/cylinder placeholders.
+            if M870Geometry.optical_window_clear(w._m870): hollow += 1
+            if M870Geometry.source_blocks_optical_axis(w._m870, sight.global_position): on_axis += 1
+            tip_gap_max = maxf(tip_gap_max, M870Geometry.muzzle_gap(w._m870, muzzle))
+            continue
+        var front := 0.0                         # 看得见的枪管最前端（局部 z 最小）
+        # 深度收网格，并把位置换算到「枪身局部坐标」——外部模型件是嵌套的，
+        # 直接读 `m.position` 量的是它相对父节点的偏移，跟瞄具不在同一个参考系里
+        for m in _vm_meshes(model):
+            var mesh := (m as MeshInstance3D).mesh
+            if mesh is CylinderMesh:
+                var cyl := mesh as CylinderMesh
+                if not cyl.cap_top and not cyl.cap_bottom and cyl.height > 0.04:
+                    hollow += 1                  # 两端开口的镜筒：能看穿才叫瞄具
+            elif mesh is BoxMesh:
+                var box := mesh as BoxMesh
+                var lo: Vector3 = model.to_local((m as Node3D).global_position)
+                front = minf(front, lo.z - box.size.z * 0.5)
+                # 开镜时枪身纵轴就是视轴（_check_viewmodel_live 已验瞄具压在中心），
+                # 所以任何局部横距/纵距都太小、又比瞄具更靠前的实心块，都会糊住中心
+                if lo.z < sight.position.z - 0.01 and absf(lo.x - sight.position.x) < 0.02 \
+                        and absf(lo.y - sight.position.y) < 0.02:
+                    on_axis += 1
+        tip_gap_max = maxf(tip_gap_max, absf(model.to_local(_fallback_muzzle(w)).z - front))
+    _ok(hollow == guns.size(),
+        "三支回退枪模都有可透视瞄具（另验托管实物；开口镜筒或共享窗口：%d/%d）—— 开镜看出去是房间，不是枪"
+        % [hollow, guns.size()])
+    _ok(on_axis == 0, "没有任何实心部件压在视轴上（挡中心的是机瞄立柱，已拆掉：%d）" % on_axis)
+    _ok(tip_gap_max < 0.03, "三支回退枪模的原生锚点贴在枪管末端（最大偏差 %.3fm）" % tip_gap_max)
+
+    var director = wm.get("director")
+    var managed: bool = director != null and director.is_managed()
+    if managed:
+        var live = director.view
+        _ok(live != null and live.optic != null and live.optic.lens != null,
+            "当前托管步枪有真实三维瞄具和镜片，不是只隐藏HUD")
+        if live != null and live.optic != null:
+            var old_amount: float = live.amount
+            live.sample(1.0)
+            live.update_optic()
+            var hit: Dictionary = live.optic.optical_hit(wm.vm.vm_cam.global_position)
+            _ok(bool(hit.visible), "真实相机位于三维镜片有效孔径内")
+            _ok(live.optic.lens.layers == ViewModelRig.VM_LAYER, "真实镜片只由武器视口绘制")
+            _ok(live.optic.material != null and bool(live.optic.material.get_shader_parameter("eye_behind_lens")),
+                "镜片材质收到真实眼位，不是CPU代理空通过")
+            live.sample(old_amount)
+        for w: Weapon in guns:
+            var view = _cached_view(wm, w)
+            if view == null:
+                continue
+            var anchor: Node3D = view.weapon.find_child("WPN_Muzzle", true, false)
+            _ok(anchor != null and w._muzzle.get_parent() == anchor, "托管枪口接到可见武器真实锚点 " + w.data.id)
+            if anchor != null:
+                var expected_tip := anchor.global_position
+                if bool(w.data.suppressed):
+                    expected_tip = anchor.to_global(Vector3(0,0,-director.SUPPRESSOR_LEN))
+                _ok(w._muzzle.global_position.distance_to(expected_tip) < .001,
+                    "托管枪口特效与实际枪管/消音器口一致 " + w.data.id)
+    var hud = _main.get("hud")
+    var dr: ColorRect = hud.get("_ch_dot")
+    var dot: CanvasItem = dr
+    var cross: Array = hud.get("_ch")
+    var vcam: Camera3D = (wm.get("vm") as Node).get("vm_cam")
+    var vs: Vector2 = (wm.get("vm") as Node).get("vm_viewport").size
+    # 三层交接：腰射只有十字、据枪过半只剩镜筒、到位那一下红点才亮
+    wm.set("ads_amount", 0.0)
+    hud.call("_process", 0.016)
+    if managed: director.call("_process", 0.0)
+    var hip_cross: ColorRect = cross[0]
+    _ok(not dot.visible and hip_cross.color.a > 0.5, "腰射：十字在、红点不亮")
+    wm.set("ads_amount", 0.65)
+    hud.call("_process", 0.016)
+    if managed: director.call("_process", 0.0)
+    _ok(not dot.visible and hip_cross.color.a < 0.05,
+        "据枪过半是空窗期：十字已收，红点还没亮（这段什么都不画才有『举起枪』那一拍）")
     wm.set("ads_amount", 1.0)
     hud.call("_process", 0.016)
     if managed: director.call("_process", 0.0)

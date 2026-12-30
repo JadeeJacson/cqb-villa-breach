@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "blender": "5.2.2 LTS",
+  "unit": "metre",
+  "runtime_axes": "+X right, +Y up, -Z forward",
+  "source": "original procedural exterior; reference used only for silhouette direction",
+  "modules": {
+    "core": {
+      "mesh_count": 19,
+      "triangles": 3152,
+      "bytes": 759786,
+      "sha256": "92b28685034e8c84021cf96e18f31b1620f8fdd6355da98b9686777f499c0822"
+    },
+    "foreend": {
+      "mesh_count": 15,
+      "triangles": 4392,
+      "bytes": 954022,
+      "sha256": "9ea684a348455fd053fec7455c3dabe521b21550111440ddd0adfe8627bcf8f1"
+    },
+    "furniture": {
+      "mesh_count": 12,
+      "triangles": 1568,
+      "bytes": 516208,
+      "sha256": "f14c3ee92b3364f50426e9d89e6e1720135d012ceae8536beb7835299db34588"
+    },
+    "magazine": {
+      "mesh_count": 9,
+      "triangles": 1012,
+      "bytes": 378632,
+      "sha256": "86b6432dc6b502982611e07eec1abb4426a7541c4b61504f190d0dee31467690"
+    },
+    "optic": {
+      "mesh_count": 22,
+      "triangles": 4428,
+      "bytes": 595766,
+      "sha256": "27cafc6d95e21e8030c80d978fbbd1adedb30021f3a0d818c6a3b136acc179cd"
+    }
+  }
+}

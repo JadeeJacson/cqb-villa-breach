@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "stage": "isolated_preview_integration_checkpoint",
+  "authoring_sha256": "c59b249a185fa1af3e9faedf9f2edb72856dbef13d8b7fbe1582eda49c354043",
+  "base_sha256": "6235c136ad6bc1d77e861ca1203b017b619f03ac14b4b694de826c0caf698c02",
+  "rooms": [
+    {
+      "id": "service.kitchen",
+      "floor": "1f",
+      "bounds": [
+        0,
+        6,
+        -7,
+        -3
+      ],
+      "label": "厨房",
+      "purpose": "独立服务翼预览的空间语义，不是已接入生产任务"
+    },
+    {
+      "id": "service.service_hall",
+      "floor": "1f",
+      "bounds": [
+        6,
+        9,
+        -7,
+        -3
+      ],
+      "label": "服务廊道",
+      "purpose": "独立服务翼预览的空间语义，不是已接入生产任务"
+    },
+    {
+      "id": "service.utility",
+      "floor": "1f",
+      "bounds": [
+        6,
+        9,
+        -10,
+        -7
+      ],
+      "label": "设备间",
+      "purpose": "独立服务翼预览的空间语义，不是已接入生产任务"
+    },
+    {
+      "id": "service.garage",
+      "floor": "1f",
+      "bounds": [
+        0,
+        6,
+        -14,
+        -7
+      ],
+      "label": "车库",
+      "purpose": "独立服务翼预览的空间语义，不是已接入生产任务"
+    },
+    {
+      "id": "exterior.front",
+      "floor": "1f",
+      "bounds": [
+        -4,
+        0,
+        8,
+        10.3
+      ],
+      "label": "front入口外平台",
+      "purpose": "分离的入口落脚区，不虚构相通的室外导航"
+    },
+    {
+      "id": "exterior.rear",
+      "floor": "1f",
+      "bounds": [
+        0,
+        6,
+        -16,
+        -14
+      ],
+      "label": "rear入口外平台",
+      "purpose": "分离的入口落脚区，不虚构相通的室外导航"
+    },
+    {
+      "id": "exterior.side",
+      "floor": "1f",
+      "bounds": [
+        9,
+        11,
+        -7,
+        -3
+      ],
+      "label": "side入口外平台",
+      "purpose": "分离的入口落脚区，不虚构相通的室外导航"
+    }
+  ],
+  "portals": [
+    {
+      "id": "service.front",
+      "from": "exterior.front",
+      "to": "villa.entry",
+      "start": [
+        -2.0,
+        0,
+        8.7
+      ],
+      "end": [
+        -2.0,
+        0,
+        7.3
+      ],
+      "width": 1.4000000000000001,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.dining_kitchen",
+      "from": "villa.dining",
+      "to": "service.kitchen",
+      "start": [
+        1.5,
+        0,
+        -2.3
+      ],
+      "end": [
+        1.5,
+        0,
+        -3.7
+      ],
+      "width": 1.4000000000000001,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.kitchen_hall",
+      "from": "service.kitchen",
+      "to": "service.service_hall",
+      "start": [
+        5.3,
+        0,
+        -5.0
+      ],
+      "end": [
+        6.7,
+        0,
+        -5.0
+      ],
+      "width": 1.4000000000000004,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.kitchen_garage",
+      "from": "service.kitchen",
+      "to": "service.garage",
+      "start": [
+        1.5,
+        0,
+        -6.3
+      ],
+      "end": [
+        1.5,
+        0,
+        -7.7
+      ],
+      "width": 1.4000000000000001,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.side",
+      "from": "exterior.side",
+      "to": "service.service_hall",
+      "start": [
+        9.7,
+        0,
+        -6.0
+      ],
+      "end": [
+        8.3,
+        0,
+        -6.0
+      ],
+      "width": 1.4000000000000004,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.hall_utility",
+      "from": "service.service_hall",
+      "to": "service.utility",
+      "start": [
+        7.5,
+        0,
+        -6.3
+      ],
+      "end": [
+        7.5,
+        0,
+        -7.7
+      ],
+      "width": 1.3999999999999995,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "service.rear",
+      "from": "exterior.rear",
+      "to": "service.garage",
+      "start": [
+        1.5,
+        0,
+        -14.7
+      ],
+      "end": [
+        1.5,
+        0,
+        -13.3
+      ],
+      "width": 1.4000000000000001,
+      "height": 2.2,
+      "kind": "door",
+      "bidirectional": true
+    }
+  ],
+  "anchors": [
+    {
+      "id": "service.front",
+      "room": "exterior.front",
+      "position": [
+        -2,
+        0,
+        9.4
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "entry",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    },
+    {
+      "id": "service.rear",
+      "room": "exterior.rear",
+      "position": [
+        1.5,
+        0,
+        -15.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "entry",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    },
+    {
+      "id": "service.side",
+      "room": "exterior.side",
+      "position": [
+        10.5,
+        0,
+        -6
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "entry",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    },
+    {
+      "id": "service.kitchen",
+      "room": "service.kitchen",
+      "position": [
+        1.5,
+        0,
+        -4.6
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "observation",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    },
+    {
+      "id": "service.utility",
+      "room": "service.utility",
+      "position": [
+        7.4,
+        0,
+        -8.8
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "observation",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    },
+    {
+      "id": "service.bench",
+      "room": "service.garage",
+      "position": [
+        4.4,
+        0,
+        -11.8
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "role": "observation",
+      "purpose": "真实通行验证端点；不等同任务触发器"
+    }
+  ],
+  "routes": [
+    {
+      "id": "service.front_to_kitchen",
+      "from": "service.front",
+      "to": "service.kitchen"
+    },
+    {
+      "id": "service.rear_to_kitchen",
+      "from": "service.rear",
+      "to": "service.kitchen"
+    },
+    {
+      "id": "service.side_to_kitchen",
+      "from": "service.side",
+      "to": "service.kitchen"
+    },
+    {
+      "id": "service.kitchen_to_utility",
+      "from": "service.kitchen",
+      "to": "service.utility"
+    },
+    {
+      "id": "service.kitchen_to_garage_bench",
+      "from": "service.kitchen",
+      "to": "service.bench"
+    }
+  ],
+  "doors": [
+    {
+      "portal": "service.front",
+      "hinge": [
+        -2.68,
+        0,
+        8
+      ],
+      "width": 1.36,
+      "yaw_degrees": 0,
+      "open_sign": 1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.dining_kitchen",
+      "hinge": [
+        0.8200000000000001,
+        0,
+        -3
+      ],
+      "width": 1.36,
+      "yaw_degrees": 0,
+      "open_sign": -1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.kitchen_hall",
+      "hinge": [
+        6,
+        0,
+        -4.319999999999999
+      ],
+      "width": 1.36,
+      "yaw_degrees": 90,
+      "open_sign": -1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.kitchen_garage",
+      "hinge": [
+        0.8200000000000001,
+        0,
+        -7
+      ],
+      "width": 1.36,
+      "yaw_degrees": 0,
+      "open_sign": 1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.side",
+      "hinge": [
+        9,
+        0,
+        -5.319999999999999
+      ],
+      "width": 1.36,
+      "yaw_degrees": 90,
+      "open_sign": 1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.hall_utility",
+      "hinge": [
+        6.819999999999999,
+        0,
+        -7
+      ],
+      "width": 1.36,
+      "yaw_degrees": 0,
+      "open_sign": 1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    },
+    {
+      "portal": "service.rear",
+      "hinge": [
+        0.8200000000000001,
+        0,
+        -14
+      ],
+      "width": 1.36,
+      "yaw_degrees": 0,
+      "open_sign": -1,
+      "panel_gap": 0.018,
+      "panel_height": 2.162
+    }
+  ],
+  "lighting": [
+    {
+      "id": "ServiceKitchen",
+      "position": [
+        3.25,
+        2.98,
+        -5
+      ],
+      "energy": 1.5,
+      "range": 4.3,
+      "color": [
+        1,
+        0.88,
+        0.72
+      ],
+      "shadow": true,
+      "group": "practical"
+    },
+    {
+      "id": "ServiceHall",
+      "position": [
+        7.5,
+        2.98,
+        -5.85
+      ],
+      "energy": 0.9,
+      "range": 2.5,
+      "color": [
+        1,
+        0.88,
+        0.72
+      ],
+      "shadow": true,
+      "group": "practical"
+    },
+    {
+      "id": "ServiceUtility",
+      "position": [
+        7.5,
+        2.98,
+        -8.5
+      ],
+      "energy": 1,
+      "range": 2.7,
+      "color": [
+        1,
+        0.88,
+        0.72
+      ],
+      "shadow": true,
+      "group": "practical"
+    },
+    {
+      "id": "ServiceGarage",
+      "position": [
+        3,
+        2.98,
+        -10.5
+      ],
+      "energy": 1.6,
+      "range": 5.3,
+      "color": [
+        1,
+        0.88,
+        0.72
+      ],
+      "shadow": true,
+      "group": "practical"
+    }
+  ]
+}

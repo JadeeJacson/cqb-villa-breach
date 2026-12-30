@@ -1,0 +1,300 @@
+{
+ "audit": {
+  "bands": {
+   "high": 13,
+   "low": 0,
+   "mid": 3
+  },
+  "floor_fallback_xz": false,
+  "floor_unknown_count": 0,
+  "floored_count": 0,
+  "heatmap_version": 1,
+  "inputs_digest": "dd956c70d236c314",
+  "max_multiplier": 2.0,
+  "min_multiplier": 1.3332,
+  "patrol_adjusted": 0,
+  "station_count": 16,
+  "throwable_triggered": false,
+  "weight_entropy": 1.5052
+ },
+ "digest": 1621426908223719383,
+ "format": "cqb.defense_plan",
+ "generated_from": {
+  "heatmap_event_counts": {
+   "door_breach": 334,
+   "first_contact": 265,
+   "hit": 1339,
+   "kill": 262,
+   "round_end": 30,
+   "shot": 1359
+  },
+  "heatmap_floor_model": "bands-v1 (floors.gd bands + derived bands for classroom/tv_station)",
+  "heatmap_format": "cqb.heatmap_data",
+  "heatmap_rounds": 30,
+  "heatmap_version": 1
+ },
+ "map_id": "motel",
+ "patrols": [],
+ "patrols_note": "no authored patrol routes for this map (defenders are single-point hold); patrols left empty by design",
+ "rules": {
+  "clamp_hi": 2.0,
+  "clamp_lo": 0.5,
+  "coverage_radius_m": 6.0,
+  "floor_fraction": 3.0,
+  "floor_isolation": true,
+  "flow_weight": 4.0,
+  "gain_coef": 1.0,
+  "patrol_cold_share": 0.15,
+  "patrol_max_multiplier": 1.5,
+  "patrol_radius_m": 3.0,
+  "throwable_share_threshold": 0.6,
+  "throwable_station_radius_m": 10.0
+ },
+ "seed": 2026102,
+ "stations": [
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.5003,
+   "id": "room.f1.e1",
+   "multiplier": 1.5003,
+   "pos": [
+    10.9,
+    0.0,
+    -4.6
+   ],
+   "route_heat": 14655.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.4595,
+   "id": "room.f1.e2",
+   "multiplier": 1.4595,
+   "pos": [
+    10.9,
+    0.0,
+    3.025
+   ],
+   "route_heat": 13460.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 1.0,
+   "id": "room.f1.laundry",
+   "multiplier": 2.0,
+   "pos": [
+    7.775,
+    0.0,
+    8.9
+   ],
+   "route_heat": 29292.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.3332,
+   "id": "room.f1.linen",
+   "multiplier": 1.3332,
+   "pos": [
+    -15.458,
+    0.0,
+    -11.236
+   ],
+   "route_heat": 9759.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.6949,
+   "id": "room.f1.n1",
+   "multiplier": 1.6949,
+   "pos": [
+    -9.85,
+    0.0,
+    -10.225
+   ],
+   "route_heat": 20356.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.9449,
+   "id": "room.f1.n3",
+   "multiplier": 1.9449,
+   "pos": [
+    3.056,
+    0.0,
+    -10.183
+   ],
+   "route_heat": 27677.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.563,
+   "id": "room.f1.w1",
+   "multiplier": 1.563,
+   "pos": [
+    -13.248,
+    0.0,
+    1.935
+   ],
+   "route_heat": 16492.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.5859,
+   "id": "room.f2.e1",
+   "multiplier": 1.5859,
+   "pos": [
+    10.9,
+    3.3,
+    -4.6
+   ],
+   "route_heat": 13296.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.9448,
+   "id": "room.f2.n1",
+   "multiplier": 1.9448,
+   "pos": [
+    -9.85,
+    3.3,
+    -10.225
+   ],
+   "route_heat": 21441.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 1.0,
+   "id": "room.f2.n2",
+   "multiplier": 2.0,
+   "pos": [
+    -4.6,
+    3.3,
+    -10.225
+   ],
+   "route_heat": 22693.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.6042,
+   "id": "room.f2.n3",
+   "multiplier": 1.6042,
+   "pos": [
+    3.0,
+    3.3,
+    -10.2
+   ],
+   "route_heat": 13711.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.9085,
+   "id": "room.f2.s2",
+   "multiplier": 1.9085,
+   "pos": [
+    -9.85,
+    3.3,
+    9.7
+   ],
+   "route_heat": 20617.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.7831,
+   "id": "room.f2.s3",
+   "multiplier": 1.7831,
+   "pos": [
+    -4.6,
+    3.3,
+    9.775
+   ],
+   "route_heat": 17772.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.7325,
+   "id": "room.f2.s4",
+   "multiplier": 1.7325,
+   "pos": [
+    2.9,
+    3.3,
+    9.9
+   ],
+   "route_heat": 16622.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.8215,
+   "id": "room.f2.staff",
+   "multiplier": 1.8215,
+   "pos": [
+    7.775,
+    3.3,
+    9.775
+   ],
+   "route_heat": 18642.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.4198,
+   "id": "room.f2.w1",
+   "multiplier": 1.4198,
+   "pos": [
+    -13.248,
+    3.3,
+    1.935
+   ],
+   "route_heat": 9527.0
+  }
+ ],
+ "stations_source": "authored",
+ "throwable_note": "not triggered: top door cell share 0.123 <= 0.60 (total 334)",
+ "throwable_tweak": null,
+ "version": 2
+}

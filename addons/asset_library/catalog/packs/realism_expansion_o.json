@@ -1,0 +1,3225 @@
+{
+  "version": 1,
+  "pack": "realism_expansion_o",
+  "materials": [],
+  "kinds": {
+    "vision_switcher_console_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        1.65,
+        1.2225,
+        0.82
+      ],
+      "mass": 48,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/vision_switcher_console_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/vision_switcher_console_real_lod1.gltf",
+              "distance": 8.25
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/vision_switcher_console_real_lod2.gltf",
+              "distance": 19.799999999999997
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.765,
+            0.3575,
+            0.36
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.765,
+            0.3575,
+            -0.36
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.765,
+            0.3575,
+            0.36
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.765,
+            0.3575,
+            -0.36
+          ]
+        },
+        {
+          "box": [
+            1.65,
+            0.04,
+            0.82
+          ],
+          "pos": [
+            0.0,
+            0.725,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            1.452,
+            0.16,
+            0.26239999999999997
+          ],
+          "pos": [
+            0.0,
+            0.835,
+            0.1476
+          ]
+        },
+        {
+          "box": [
+            0.5830000000000001,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.085,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.5830000000000001,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.085,
+            0.0
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.745,
+          "rect": [
+            -0.825,
+            0.825,
+            -0.41,
+            0.41
+          ]
+        }
+      ]
+    },
+    "audio_mixing_console_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        1.72,
+        1.2425,
+        0.86
+      ],
+      "mass": 52,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/audio_mixing_console_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/audio_mixing_console_real_lod1.gltf",
+              "distance": 8.6
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/audio_mixing_console_real_lod2.gltf",
+              "distance": 20.64
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.7350000143051147,
+            0.036
+          ],
+          "pos": [
+            -0.8,
+            0.3675,
+            0.38
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7350000143051147,
+            0.036
+          ],
+          "pos": [
+            -0.8,
+            0.3675,
+            -0.38
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7350000143051147,
+            0.036
+          ],
+          "pos": [
+            0.8,
+            0.3675,
+            0.38
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7350000143051147,
+            0.036
+          ],
+          "pos": [
+            0.8,
+            0.3675,
+            -0.38
+          ]
+        },
+        {
+          "box": [
+            1.72,
+            0.04,
+            0.86
+          ],
+          "pos": [
+            0.0,
+            0.745,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            1.5136,
+            0.16,
+            0.2752
+          ],
+          "pos": [
+            0.0,
+            0.855,
+            0.1548
+          ]
+        },
+        {
+          "box": [
+            0.6054,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.105,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.6054,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.105,
+            0.0
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.765,
+          "rect": [
+            -0.86,
+            0.86,
+            -0.43,
+            0.43
+          ]
+        }
+      ]
+    },
+    "broadcast_producer_desk_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        1.65,
+        0.745,
+        0.78
+      ],
+      "mass": 46,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/broadcast_producer_desk_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_producer_desk_real_lod1.gltf",
+              "distance": 8.25
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_producer_desk_real_lod2.gltf",
+              "distance": 19.799999999999997
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.765,
+            0.3575,
+            0.34
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.765,
+            0.3575,
+            -0.34
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.765,
+            0.3575,
+            0.34
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.765,
+            0.3575,
+            -0.34
+          ]
+        },
+        {
+          "box": [
+            1.65,
+            0.04,
+            0.78
+          ],
+          "pos": [
+            0.0,
+            0.725,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            1.386,
+            0.4712,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.3194,
+            -0.2808
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.745,
+          "rect": [
+            -0.825,
+            0.825,
+            -0.39,
+            0.39
+          ]
+        }
+      ]
+    },
+    "broadcast_operator_chair_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.62,
+        0.9775,
+        0.62
+      ],
+      "mass": 14,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/broadcast_operator_chair_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_operator_chair_real_lod1.gltf",
+              "distance": 4.8875
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_operator_chair_real_lod2.gltf",
+              "distance": 11.73
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.62,
+            0.09,
+            0.62
+          ],
+          "pos": [
+            0.0,
+            0.484,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.62,
+            0.504,
+            0.09
+          ],
+          "pos": [
+            0.0,
+            0.7255,
+            -0.2604
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.4439999759197235,
+            0.036
+          ],
+          "pos": [
+            -0.2356,
+            0.222,
+            0.217
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.4439999759197235,
+            0.036
+          ],
+          "pos": [
+            -0.2356,
+            0.222,
+            -0.217
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.4439999759197235,
+            0.036
+          ],
+          "pos": [
+            0.2356,
+            0.222,
+            0.217
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.4439999759197235,
+            0.036
+          ],
+          "pos": [
+            0.2356,
+            0.222,
+            -0.217
+          ]
+        },
+        {
+          "box": [
+            0.62,
+            0.11,
+            0.62
+          ],
+          "pos": [
+            0.0,
+            0.484,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.62,
+            0.504,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.7255,
+            -0.2604
+          ]
+        }
+      ],
+      "friction": 0.12
+    },
+    "multiview_monitor_wall_emissive_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        2.305,
+        1.243,
+        0.06
+      ],
+      "mass": 42,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/multiview_monitor_wall_emissive_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/multiview_monitor_wall_emissive_real_lod1.gltf",
+              "distance": 11.525
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/multiview_monitor_wall_emissive_real_lod2.gltf",
+              "distance": 27.660000000000004
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            2.305,
+            1.243,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.6215,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            2.1206,
+            1.1435600000000001,
+            0.12320000000000002
+          ],
+          "pos": [
+            0.0,
+            0.6215,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "program_preview_monitor_pair_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        1.105,
+        0.4246,
+        0.06
+      ],
+      "mass": 14,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/program_preview_monitor_pair_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/program_preview_monitor_pair_real_lod1.gltf",
+              "distance": 5.525
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/program_preview_monitor_pair_real_lod2.gltf",
+              "distance": 13.26
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            1.105,
+            0.4246,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.2123,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            1.0166,
+            0.390632,
+            0.0968
+          ],
+          "pos": [
+            0.0,
+            0.2123,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "waveform_monitor_emissive_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.495,
+        0.3471,
+        0.27
+      ],
+      "mass": 3,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/waveform_monitor_emissive_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/waveform_monitor_emissive_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/waveform_monitor_emissive_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.495,
+            0.2998,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.1972,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.052,
+            0.052,
+            0.052
+          ],
+          "pos": [
+            0.0,
+            0.0674,
+            0.01
+          ]
+        },
+        {
+          "box": [
+            0.24200000000000002,
+            0.05,
+            0.27
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.4554,
+            0.275816,
+            0.15839999999999999
+          ],
+          "pos": [
+            0.0,
+            0.1972,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.08,
+            0.19720000000000001,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.0986,
+            0.01
+          ]
+        }
+      ]
+    },
+    "subtitle_monitor_bilingual_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.535,
+        0.3659,
+        0.27
+      ],
+      "mass": 3,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/subtitle_monitor_bilingual_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/subtitle_monitor_bilingual_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/subtitle_monitor_bilingual_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.535,
+            0.3142,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.2088,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.052,
+            0.052,
+            0.052
+          ],
+          "pos": [
+            0.0,
+            0.0696,
+            0.01
+          ]
+        },
+        {
+          "box": [
+            0.264,
+            0.05,
+            0.27
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.4922,
+            0.289064,
+            0.15839999999999999
+          ],
+          "pos": [
+            0.0,
+            0.2088,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.08,
+            0.20879999999999999,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.1044,
+            0.01
+          ]
+        }
+      ]
+    },
+    "newsroom_tv_emissive_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        1.155,
+        1.10248,
+        0.375
+      ],
+      "mass": 23,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/newsroom_tv_emissive_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/newsroom_tv_emissive_real_lod1.gltf",
+              "distance": 5.775
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/newsroom_tv_emissive_real_lod2.gltf",
+              "distance": 13.86
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            1.155,
+            0.6737500000000001,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.7656,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.052,
+            0.3962250053882599,
+            0.052
+          ],
+          "pos": [
+            0.0,
+            0.258112,
+            0.01
+          ]
+        },
+        {
+          "box": [
+            0.6050000000000001,
+            0.05,
+            0.375
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            1.0626,
+            0.6198500000000001,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.7656,
+            0.03
+          ]
+        },
+        {
+          "box": [
+            0.08,
+            0.7656,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.3828,
+            0.01
+          ]
+        }
+      ],
+      "friction": 0.12
+    },
+    "tally_light_strip_emissive_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.775,
+        0.143,
+        0.06
+      ],
+      "mass": 1.5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/tally_light_strip_emissive_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/tally_light_strip_emissive_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/tally_light_strip_emissive_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.775,
+            0.14300000000000002,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.0715,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            0.7130000000000001,
+            0.13156,
+            0.0528
+          ],
+          "pos": [
+            0.0,
+            0.0715,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "broadcast_rack_tall_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.62,
+        2.0,
+        0.8275
+      ],
+      "mass": 82,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/broadcast_rack_tall_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_rack_tall_real_lod1.gltf",
+              "distance": 10.0
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_rack_tall_real_lod2.gltf",
+              "distance": 24.0
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.62,
+            2.0,
+            0.82
+          ],
+          "pos": [
+            0.0,
+            1.0,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "patch_panel_rack_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.58,
+        1.82,
+        0.7475
+      ],
+      "mass": 68,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/patch_panel_rack_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/patch_panel_rack_real_lod1.gltf",
+              "distance": 9.1
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/patch_panel_rack_real_lod2.gltf",
+              "distance": 21.84
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.58,
+            1.82,
+            0.74
+          ],
+          "pos": [
+            0.0,
+            0.91,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "router_control_panel_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.48,
+        0.12,
+        0.3475
+      ],
+      "mass": 8,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/router_control_panel_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/router_control_panel_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/router_control_panel_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.48,
+            0.12,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.06,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.48,
+            0.12,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.06,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "intercom_base_station_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.43,
+        0.12,
+        0.3075
+      ],
+      "mass": 5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/intercom_base_station_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/intercom_base_station_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/intercom_base_station_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.43,
+            0.12,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.06,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.43,
+            0.12,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.06,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "intercom_beltpack_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.1,
+        0.14,
+        0.0525
+      ],
+      "mass": 0.45,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/intercom_beltpack_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/intercom_beltpack_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/intercom_beltpack_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.1,
+            0.14,
+            0.045
+          ],
+          "pos": [
+            0.0,
+            0.07,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.1,
+            0.14,
+            0.045
+          ],
+          "pos": [
+            0.0,
+            0.07,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "broadcast_headset_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.1976,
+        0.12339,
+        0.15581
+      ],
+      "mass": 0.28,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/broadcast_headset_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_headset_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_headset_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.038000000000000006,
+            0.064,
+            0.08320000000000001
+          ],
+          "pos": [
+            -0.076,
+            0.032,
+            -0.029904
+          ]
+        },
+        {
+          "box": [
+            0.0456,
+            0.065,
+            0.096
+          ],
+          "pos": [
+            -0.076,
+            0.037,
+            -0.029904
+          ]
+        },
+        {
+          "box": [
+            0.038000000000000006,
+            0.064,
+            0.08320000000000001
+          ],
+          "pos": [
+            0.076,
+            0.032,
+            -0.029904
+          ]
+        },
+        {
+          "box": [
+            0.0456,
+            0.065,
+            0.096
+          ],
+          "pos": [
+            0.076,
+            0.037,
+            -0.029904
+          ]
+        },
+        {
+          "box": [
+            0.06269999593496323,
+            0.019999999552965164,
+            0.07999999821186066
+          ],
+          "pos": [
+            -0.05035,
+            0.029,
+            0.034096
+          ]
+        }
+      ]
+    },
+    "desk_talkback_microphone_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.18,
+        0.4032,
+        0.18
+      ],
+      "mass": 1.1,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/desk_talkback_microphone_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/desk_talkback_microphone_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/desk_talkback_microphone_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.282399982213974,
+            0.036
+          ],
+          "pos": [
+            0.0,
+            0.1612,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.1008,
+            0.10079999999999999,
+            0.1008
+          ],
+          "pos": [
+            0.0,
+            0.3528,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.18,
+            0.036,
+            0.18
+          ],
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.18,
+            0.378,
+            0.18
+          ],
+          "pos": [
+            0.0,
+            0.189,
+            0.0
+          ]
+        }
+      ]
+    },
+    "keyboard_trackball_console_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.52,
+        0.04812,
+        0.22
+      ],
+      "mass": 1.5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/keyboard_trackball_console_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/keyboard_trackball_console_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/keyboard_trackball_console_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.52,
+            0.0385,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.01925,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1872,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1872,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1872,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1872,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.156,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.156,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.156,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.156,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1248,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1248,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1248,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.1248,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0936,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0936,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0936,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0936,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0624,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0624,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0624,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0624,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0312,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0312,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0312,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            -0.0312,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0312,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0312,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0312,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0312,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0624,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0624,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0624,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0624,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0936,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0936,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0936,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.0936,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.1248,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.1248,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.1248,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.1248,
+            0.0429,
+            -0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.156,
+            0.0429,
+            0.0594
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.156,
+            0.0429,
+            0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.156,
+            0.0429,
+            -0.0198
+          ]
+        },
+        {
+          "box": [
+            0.0234,
+            0.00825,
+            0.0286
+          ],
+          "pos": [
+            0.156,
+            0.0429,
+            -0.0594
+          ]
+        }
+      ]
+    },
+    "edit_workstation_dual_monitor_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        1.45,
+        1.2225,
+        0.72
+      ],
+      "mass": 36,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/edit_workstation_dual_monitor_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/edit_workstation_dual_monitor_real_lod1.gltf",
+              "distance": 7.25
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/edit_workstation_dual_monitor_real_lod2.gltf",
+              "distance": 17.4
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.665,
+            0.3575,
+            0.31
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            -0.665,
+            0.3575,
+            -0.31
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.665,
+            0.3575,
+            0.31
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7150000333786011,
+            0.036
+          ],
+          "pos": [
+            0.665,
+            0.3575,
+            -0.31
+          ]
+        },
+        {
+          "box": [
+            1.45,
+            0.04,
+            0.72
+          ],
+          "pos": [
+            0.0,
+            0.725,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            1.276,
+            0.16,
+            0.2304
+          ],
+          "pos": [
+            0.0,
+            0.835,
+            0.1296
+          ]
+        },
+        {
+          "box": [
+            0.519,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.085,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.519,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.085,
+            0.0
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.745,
+          "rect": [
+            -0.725,
+            0.725,
+            -0.36,
+            0.36
+          ]
+        }
+      ]
+    },
+    "color_grading_panel_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        1.12,
+        1.1825,
+        0.62
+      ],
+      "mass": 18,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/color_grading_panel_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/color_grading_panel_real_lod1.gltf",
+              "distance": 5.9125000000000005
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/color_grading_panel_real_lod2.gltf",
+              "distance": 14.190000000000001
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.675000011920929,
+            0.036
+          ],
+          "pos": [
+            -0.5,
+            0.3375,
+            0.26
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.675000011920929,
+            0.036
+          ],
+          "pos": [
+            -0.5,
+            0.3375,
+            -0.26
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.675000011920929,
+            0.036
+          ],
+          "pos": [
+            0.5,
+            0.3375,
+            0.26
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.675000011920929,
+            0.036
+          ],
+          "pos": [
+            0.5,
+            0.3375,
+            -0.26
+          ]
+        },
+        {
+          "box": [
+            1.12,
+            0.04,
+            0.62
+          ],
+          "pos": [
+            0.0,
+            0.685,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.9856000000000001,
+            0.16,
+            0.1984
+          ],
+          "pos": [
+            0.0,
+            0.795,
+            0.1116
+          ]
+        },
+        {
+          "box": [
+            0.41340000000000005,
+            0.275,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            1.045,
+            0.0
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.705,
+          "rect": [
+            -0.56,
+            0.56,
+            -0.31,
+            0.31
+          ]
+        }
+      ]
+    },
+    "ingest_drive_case_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.382,
+        0.25527,
+        0.282
+      ],
+      "mass": 4.5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/ingest_drive_case_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/ingest_drive_case_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/ingest_drive_case_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.38,
+            0.16,
+            0.28
+          ],
+          "pos": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.0228,
+            0.048,
+            0.022400000000000003
+          ],
+          "pos": [
+            -0.1596,
+            0.0288,
+            0.1176
+          ]
+        },
+        {
+          "box": [
+            0.0228,
+            0.048,
+            0.022400000000000003
+          ],
+          "pos": [
+            0.1596,
+            0.0288,
+            0.1176
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.16,
+            0.28
+          ],
+          "pos": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        }
+      ]
+    },
+    "media_card_case_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.202,
+        0.12768,
+        0.132
+      ],
+      "mass": 0.35,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/media_card_case_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/media_card_case_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/media_card_case_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.2,
+            0.045,
+            0.13
+          ],
+          "pos": [
+            0.0,
+            0.0225,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.0135,
+            0.010400000000000001
+          ],
+          "pos": [
+            -0.084,
+            0.0081,
+            0.0546
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.0135,
+            0.010400000000000001
+          ],
+          "pos": [
+            0.084,
+            0.0081,
+            0.0546
+          ]
+        },
+        {
+          "box": [
+            0.2,
+            0.045,
+            0.13
+          ],
+          "pos": [
+            0.0,
+            0.0225,
+            0.0
+          ]
+        }
+      ]
+    },
+    "cable_label_tag_set_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.16,
+        0.025,
+        0.0875
+      ],
+      "mass": 0.08,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/cable_label_tag_set_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/cable_label_tag_set_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/cable_label_tag_set_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.16,
+            0.025,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.0125,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.16,
+            0.025,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.0125,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "rack_power_unit_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.48,
+        0.09,
+        0.3275
+      ],
+      "mass": 7,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/rack_power_unit_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/rack_power_unit_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/rack_power_unit_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.48,
+            0.09,
+            0.32
+          ],
+          "pos": [
+            0.0,
+            0.045,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.48,
+            0.09,
+            0.32
+          ],
+          "pos": [
+            0.0,
+            0.045,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "network_switch_rack_real": {
+      "tier": "fixed",
+      "mount": "floor",
+      "size": [
+        0.48,
+        0.08,
+        0.3475
+      ],
+      "mass": 6,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/network_switch_rack_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/network_switch_rack_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/network_switch_rack_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.48,
+            0.08,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            -0.00375
+          ]
+        },
+        {
+          "box": [
+            0.48,
+            0.08,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            -0.00375
+          ]
+        }
+      ]
+    },
+    "timecode_clock_wall_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.675,
+        0.2486,
+        0.06
+      ],
+      "mass": 2.2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/timecode_clock_wall_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/timecode_clock_wall_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/timecode_clock_wall_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.675,
+            0.2486,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.1243,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            0.6210000000000001,
+            0.228712,
+            0.06160000000000001
+          ],
+          "pos": [
+            0.0,
+            0.1243,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "on_air_sign_bilingual_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.675,
+        0.231,
+        0.06
+      ],
+      "mass": 2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/on_air_sign_bilingual_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/on_air_sign_bilingual_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/on_air_sign_bilingual_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.675,
+            0.231,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.1155,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            0.6210000000000001,
+            0.21252000000000001,
+            0.0704
+          ],
+          "pos": [
+            0.0,
+            0.1155,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "studio_status_sign_bilingual_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.575,
+        0.2134,
+        0.06
+      ],
+      "mass": 1.4,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/studio_status_sign_bilingual_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/studio_status_sign_bilingual_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/studio_status_sign_bilingual_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.5750000000000001,
+            0.21339999999999998,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.1067,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            0.5290000000000001,
+            0.196328,
+            0.06160000000000001
+          ],
+          "pos": [
+            0.0,
+            0.1067,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "newsroom_assignment_board_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        1.605,
+        0.8998,
+        0.06
+      ],
+      "mass": 18,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/newsroom_assignment_board_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/newsroom_assignment_board_real_lod1.gltf",
+              "distance": 8.025
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/newsroom_assignment_board_real_lod2.gltf",
+              "distance": 19.259999999999998
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            1.605,
+            0.8998,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.4499,
+            -0.0025
+          ]
+        },
+        {
+          "box": [
+            1.4766000000000001,
+            0.8278160000000001,
+            0.06160000000000001
+          ],
+          "pos": [
+            0.0,
+            0.4499,
+            -0.0025
+          ]
+        }
+      ]
+    },
+    "broadcast_script_tray_stack_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.36,
+        0.1625,
+        0.28
+      ],
+      "mass": 1.2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/broadcast_script_tray_stack_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_script_tray_stack_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/broadcast_script_tray_stack_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.36,
+            0.012,
+            0.28
+          ],
+          "pos": [
+            0.0,
+            0.006,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            -0.1728,
+            0.021,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            0.1728,
+            0.021,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.36,
+            0.012,
+            0.28
+          ],
+          "pos": [
+            0.0,
+            0.0628,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            -0.1728,
+            0.0778,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            0.1728,
+            0.0778,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.36,
+            0.012,
+            0.28
+          ],
+          "pos": [
+            0.0,
+            0.13,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            -0.1728,
+            0.145,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.035,
+            0.28
+          ],
+          "pos": [
+            0.1728,
+            0.145,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.016,
+            0.14000000059604645,
+            0.016
+          ],
+          "pos": [
+            -0.162,
+            0.076,
+            -0.112
+          ]
+        },
+        {
+          "box": [
+            0.016,
+            0.14000000059604645,
+            0.016
+          ],
+          "pos": [
+            0.162,
+            0.076,
+            -0.112
+          ]
+        }
+      ]
+    },
+    "rolling_broadcast_rack_cart_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.62,
+        1.35,
+        0.7875
+      ],
+      "mass": 52,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/rolling_broadcast_rack_cart_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/rolling_broadcast_rack_cart_real_lod1.gltf",
+              "distance": 6.75
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/rolling_broadcast_rack_cart_real_lod2.gltf",
+              "distance": 16.200000000000003
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.62,
+            1.35,
+            0.78
+          ],
+          "pos": [
+            0.0,
+            0.675,
+            -0.00375
+          ]
+        }
+      ],
+      "friction": 0.12
+    },
+    "technical_tool_case_media_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.522,
+        0.32506,
+        0.342
+      ],
+      "mass": 8,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_o",
+        "broadcast_control",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_o/technical_tool_case_media_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/technical_tool_case_media_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_o/lod/technical_tool_case_media_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.52,
+            0.22,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.11,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.0312,
+            0.066,
+            0.027200000000000002
+          ],
+          "pos": [
+            -0.2184,
+            0.0396,
+            0.1428
+          ]
+        },
+        {
+          "box": [
+            0.0312,
+            0.066,
+            0.027200000000000002
+          ],
+          "pos": [
+            0.2184,
+            0.0396,
+            0.1428
+          ]
+        },
+        {
+          "box": [
+            0.52,
+            0.22,
+            0.34
+          ],
+          "pos": [
+            0.0,
+            0.11,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

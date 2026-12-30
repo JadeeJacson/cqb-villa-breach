@@ -1,0 +1,2397 @@
+{
+  "map_key": "motel",
+  "status": "blueprint",
+  "source": "data/levels/motel_ring/motel.site.json",
+  "seed": 1023,
+  "defaults": {
+    "wall_thickness": 0.2,
+    "slab_thickness": 0.2,
+    "door_width": 1.05,
+    "door_height": 2.2
+  },
+  "profile": {
+    "radius": 0.34,
+    "height": 1.8,
+    "nav_radius": 0.375,
+    "nav_height": 1.875,
+    "cell_size": 0.125,
+    "cell_height": 0.125,
+    "max_climb": 0.25,
+    "max_slope": 40
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "label": "1F",
+      "elevation": 0,
+      "height": 3.3
+    },
+    {
+      "id": "f2",
+      "label": "2F",
+      "elevation": 3.3,
+      "height": 3.1
+    }
+  ],
+  "rooms": [
+    {
+      "id": "f1.in.n",
+      "floor": "f1",
+      "bounds": [
+        -10.4,
+        10.4,
+        -7.4,
+        -5
+      ],
+      "label": "北内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f1.in.s",
+      "floor": "f1",
+      "bounds": [
+        -10.4,
+        10.4,
+        5,
+        7.4
+      ],
+      "label": "南内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f1.in.w",
+      "floor": "f1",
+      "bounds": [
+        -10.4,
+        -8,
+        -5,
+        5
+      ],
+      "label": "西内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f1.in.e",
+      "floor": "f1",
+      "bounds": [
+        8,
+        10.4,
+        -5,
+        5
+      ],
+      "label": "东内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f1.out.n",
+      "floor": "f1",
+      "bounds": [
+        -18.4,
+        18.4,
+        -15.4,
+        -13
+      ],
+      "label": "北外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f1.out.s",
+      "floor": "f1",
+      "bounds": [
+        -18.4,
+        18.4,
+        13,
+        15.4
+      ],
+      "label": "南外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f1.out.w",
+      "floor": "f1",
+      "bounds": [
+        -18.4,
+        -16,
+        -13,
+        13
+      ],
+      "label": "西外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f1.out.e",
+      "floor": "f1",
+      "bounds": [
+        16,
+        18.4,
+        -13,
+        13
+      ],
+      "label": "东外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f1.linen",
+      "floor": "f1",
+      "bounds": [
+        -16,
+        -10.4,
+        -13,
+        -7.4
+      ],
+      "label": "布草与清洁",
+      "purpose": "service"
+    },
+    {
+      "id": "f1.n1",
+      "floor": "f1",
+      "bounds": [
+        -10.4,
+        -5.2,
+        -10.8,
+        -7.4
+      ],
+      "label": "101",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.n1.bath",
+      "floor": "f1",
+      "bounds": [
+        -10.4,
+        -8.4,
+        -13,
+        -10.8
+      ],
+      "label": "101 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.n1.alcove",
+      "floor": "f1",
+      "bounds": [
+        -8.4,
+        -5.2,
+        -13,
+        -10.8
+      ],
+      "label": "101 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.n2",
+      "floor": "f1",
+      "bounds": [
+        -5.2,
+        0,
+        -10.8,
+        -7.4
+      ],
+      "label": "102",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.n2.bath",
+      "floor": "f1",
+      "bounds": [
+        -5.2,
+        -3.2,
+        -13,
+        -10.8
+      ],
+      "label": "102 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.n2.alcove",
+      "floor": "f1",
+      "bounds": [
+        -3.2,
+        0,
+        -13,
+        -10.8
+      ],
+      "label": "102 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.n3",
+      "floor": "f1",
+      "bounds": [
+        2.4,
+        7.2,
+        -10.8,
+        -7.4
+      ],
+      "label": "103",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.n3.bath",
+      "floor": "f1",
+      "bounds": [
+        2.4,
+        4.4,
+        -13,
+        -10.8
+      ],
+      "label": "103 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.n3.alcove",
+      "floor": "f1",
+      "bounds": [
+        4.4,
+        7.2,
+        -13,
+        -10.8
+      ],
+      "label": "103 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.cross.n",
+      "floor": "f1",
+      "bounds": [
+        0,
+        2.4,
+        -13,
+        -7.4
+      ],
+      "label": "北横向门厅",
+      "purpose": "hall"
+    },
+    {
+      "id": "f1.stair.ne",
+      "floor": "f1",
+      "bounds": [
+        7.2,
+        16,
+        -13,
+        -7.4
+      ],
+      "label": "东北疏散梯厅",
+      "purpose": "stairwell"
+    },
+    {
+      "id": "f1.stair.w",
+      "floor": "f1",
+      "bounds": [
+        -16,
+        -10.4,
+        -7.4,
+        1.4
+      ],
+      "label": "西侧主楼梯",
+      "purpose": "stairwell"
+    },
+    {
+      "id": "f1.w1",
+      "floor": "f1",
+      "bounds": [
+        -13.8,
+        -10.4,
+        1.4,
+        7.4
+      ],
+      "label": "西翼客房",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.w1.bath",
+      "floor": "f1",
+      "bounds": [
+        -16,
+        -13.8,
+        1.4,
+        3.4
+      ],
+      "label": "西翼客房 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.w1.alcove",
+      "floor": "f1",
+      "bounds": [
+        -16,
+        -13.8,
+        3.4,
+        7.4
+      ],
+      "label": "西翼客房 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.e1",
+      "floor": "f1",
+      "bounds": [
+        10.4,
+        13.8,
+        -7.4,
+        -2.5
+      ],
+      "label": "东翼客房 1",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.e1.bath",
+      "floor": "f1",
+      "bounds": [
+        13.8,
+        16,
+        -7.4,
+        -5.4
+      ],
+      "label": "东翼客房 1 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.e1.alcove",
+      "floor": "f1",
+      "bounds": [
+        13.8,
+        16,
+        -5.4,
+        -2.5
+      ],
+      "label": "东翼客房 1 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.e2",
+      "floor": "f1",
+      "bounds": [
+        10.4,
+        13.8,
+        2.5,
+        7.4
+      ],
+      "label": "东翼客房 2",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f1.e2.bath",
+      "floor": "f1",
+      "bounds": [
+        13.8,
+        16,
+        2.5,
+        4.5
+      ],
+      "label": "东翼客房 2 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f1.e2.alcove",
+      "floor": "f1",
+      "bounds": [
+        13.8,
+        16,
+        4.5,
+        7.4
+      ],
+      "label": "东翼客房 2 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f1.lounge.e",
+      "floor": "f1",
+      "bounds": [
+        10.4,
+        16,
+        -2.5,
+        2.5
+      ],
+      "label": "东翼休息/自动售货",
+      "purpose": "lounge"
+    },
+    {
+      "id": "f1.breakfast",
+      "floor": "f1",
+      "bounds": [
+        -16,
+        -6,
+        7.4,
+        13
+      ],
+      "label": "早餐厅",
+      "purpose": "dining"
+    },
+    {
+      "id": "f1.lobby",
+      "floor": "f1",
+      "bounds": [
+        -6,
+        2.4,
+        7.4,
+        13
+      ],
+      "label": "前台与入口门厅",
+      "purpose": "lobby"
+    },
+    {
+      "id": "f1.office",
+      "floor": "f1",
+      "bounds": [
+        2.4,
+        7.2,
+        7.4,
+        13
+      ],
+      "label": "前台办公室",
+      "purpose": "office"
+    },
+    {
+      "id": "f1.laundry",
+      "floor": "f1",
+      "bounds": [
+        7.2,
+        16,
+        7.4,
+        13
+      ],
+      "label": "洗衣与后勤",
+      "purpose": "service"
+    },
+    {
+      "id": "f2.in.n",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        10.4,
+        -7.4,
+        -5
+      ],
+      "label": "北内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f2.in.s",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        10.4,
+        5,
+        7.4
+      ],
+      "label": "南内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f2.in.w",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        -8,
+        -5,
+        5
+      ],
+      "label": "西内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f2.in.e",
+      "floor": "f2",
+      "bounds": [
+        8,
+        10.4,
+        -5,
+        5
+      ],
+      "label": "东内廊",
+      "purpose": "corridor"
+    },
+    {
+      "id": "f2.out.n",
+      "floor": "f2",
+      "bounds": [
+        -18.4,
+        18.4,
+        -15.4,
+        -13
+      ],
+      "label": "北外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f2.out.s",
+      "floor": "f2",
+      "bounds": [
+        -18.4,
+        18.4,
+        13,
+        15.4
+      ],
+      "label": "南外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f2.out.w",
+      "floor": "f2",
+      "bounds": [
+        -18.4,
+        -16,
+        -13,
+        13
+      ],
+      "label": "西外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f2.out.e",
+      "floor": "f2",
+      "bounds": [
+        16,
+        18.4,
+        -13,
+        13
+      ],
+      "label": "东外廊",
+      "purpose": "corridor",
+      "outdoor": true
+    },
+    {
+      "id": "f2.linen",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -10.4,
+        -13,
+        -7.4
+      ],
+      "label": "布草与清洁",
+      "purpose": "service"
+    },
+    {
+      "id": "f2.n1",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        -5.2,
+        -10.8,
+        -7.4
+      ],
+      "label": "201",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.n1.bath",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        -8.4,
+        -13,
+        -10.8
+      ],
+      "label": "201 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.n1.alcove",
+      "floor": "f2",
+      "bounds": [
+        -8.4,
+        -5.2,
+        -13,
+        -10.8
+      ],
+      "label": "201 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.n2",
+      "floor": "f2",
+      "bounds": [
+        -5.2,
+        0,
+        -10.8,
+        -7.4
+      ],
+      "label": "202",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.n2.bath",
+      "floor": "f2",
+      "bounds": [
+        -5.2,
+        -3.2,
+        -13,
+        -10.8
+      ],
+      "label": "202 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.n2.alcove",
+      "floor": "f2",
+      "bounds": [
+        -3.2,
+        0,
+        -13,
+        -10.8
+      ],
+      "label": "202 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.n3",
+      "floor": "f2",
+      "bounds": [
+        2.4,
+        7.2,
+        -10.8,
+        -7.4
+      ],
+      "label": "203",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.n3.bath",
+      "floor": "f2",
+      "bounds": [
+        2.4,
+        4.4,
+        -13,
+        -10.8
+      ],
+      "label": "203 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.n3.alcove",
+      "floor": "f2",
+      "bounds": [
+        4.4,
+        7.2,
+        -13,
+        -10.8
+      ],
+      "label": "203 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.cross.n",
+      "floor": "f2",
+      "bounds": [
+        0,
+        2.4,
+        -13,
+        -7.4
+      ],
+      "label": "北横向门厅",
+      "purpose": "hall"
+    },
+    {
+      "id": "f2.stair.ne",
+      "floor": "f2",
+      "bounds": [
+        7.2,
+        16,
+        -13,
+        -7.4
+      ],
+      "label": "东北疏散梯厅",
+      "purpose": "stairwell"
+    },
+    {
+      "id": "f2.stair.w",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -10.4,
+        -7.4,
+        1.4
+      ],
+      "label": "西侧主楼梯",
+      "purpose": "stairwell"
+    },
+    {
+      "id": "f2.w1",
+      "floor": "f2",
+      "bounds": [
+        -13.8,
+        -10.4,
+        1.4,
+        7.4
+      ],
+      "label": "西翼客房",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.w1.bath",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -13.8,
+        1.4,
+        3.4
+      ],
+      "label": "西翼客房 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.w1.alcove",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -13.8,
+        3.4,
+        7.4
+      ],
+      "label": "西翼客房 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.e1",
+      "floor": "f2",
+      "bounds": [
+        10.4,
+        13.8,
+        -7.4,
+        -2.5
+      ],
+      "label": "东翼客房 1",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.e1.bath",
+      "floor": "f2",
+      "bounds": [
+        13.8,
+        16,
+        -7.4,
+        -5.4
+      ],
+      "label": "东翼客房 1 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.e1.alcove",
+      "floor": "f2",
+      "bounds": [
+        13.8,
+        16,
+        -5.4,
+        -2.5
+      ],
+      "label": "东翼客房 1 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.e2",
+      "floor": "f2",
+      "bounds": [
+        10.4,
+        13.8,
+        2.5,
+        7.4
+      ],
+      "label": "东翼客房 2",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.e2.bath",
+      "floor": "f2",
+      "bounds": [
+        13.8,
+        16,
+        2.5,
+        4.5
+      ],
+      "label": "东翼客房 2 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.e2.alcove",
+      "floor": "f2",
+      "bounds": [
+        13.8,
+        16,
+        4.5,
+        7.4
+      ],
+      "label": "东翼客房 2 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.lounge.e",
+      "floor": "f2",
+      "bounds": [
+        10.4,
+        16,
+        -2.5,
+        2.5
+      ],
+      "label": "东翼休息/自动售货",
+      "purpose": "lounge"
+    },
+    {
+      "id": "f2.s1",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -10.4,
+        7.4,
+        10.8
+      ],
+      "label": "南翼客房 1",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.s1.bath",
+      "floor": "f2",
+      "bounds": [
+        -16,
+        -14.0,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 1 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.s1.alcove",
+      "floor": "f2",
+      "bounds": [
+        -14.0,
+        -10.4,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 1 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.s2",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        -5.2,
+        7.4,
+        10.8
+      ],
+      "label": "南翼客房 2",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.s2.bath",
+      "floor": "f2",
+      "bounds": [
+        -10.4,
+        -8.4,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 2 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.s2.alcove",
+      "floor": "f2",
+      "bounds": [
+        -8.4,
+        -5.2,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 2 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.s3",
+      "floor": "f2",
+      "bounds": [
+        -5.2,
+        0,
+        7.4,
+        10.8
+      ],
+      "label": "南翼客房 3",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.s3.bath",
+      "floor": "f2",
+      "bounds": [
+        -5.2,
+        -3.2,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 3 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.s3.alcove",
+      "floor": "f2",
+      "bounds": [
+        -3.2,
+        0,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 3 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.s4",
+      "floor": "f2",
+      "bounds": [
+        2.4,
+        7.2,
+        7.4,
+        10.8
+      ],
+      "label": "南翼客房 4",
+      "purpose": "guest_room"
+    },
+    {
+      "id": "f2.s4.bath",
+      "floor": "f2",
+      "bounds": [
+        2.4,
+        4.4,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 4 卫浴",
+      "purpose": "bathroom"
+    },
+    {
+      "id": "f2.s4.alcove",
+      "floor": "f2",
+      "bounds": [
+        4.4,
+        7.2,
+        10.8,
+        13
+      ],
+      "label": "南翼客房 4 窗边",
+      "purpose": "guest_alcove"
+    },
+    {
+      "id": "f2.cross.s",
+      "floor": "f2",
+      "bounds": [
+        0,
+        2.4,
+        7.4,
+        13
+      ],
+      "label": "南横向门厅",
+      "purpose": "hall"
+    },
+    {
+      "id": "f2.staff",
+      "floor": "f2",
+      "bounds": [
+        7.2,
+        16,
+        7.4,
+        13
+      ],
+      "label": "值班与公共茶水",
+      "purpose": "service"
+    },
+    {
+      "id": "f1.court",
+      "floor": "f1",
+      "bounds": [
+        -8,
+        8,
+        -5,
+        5
+      ],
+      "label": "开放中庭",
+      "purpose": "courtyard",
+      "outdoor": true
+    },
+    {
+      "id": "f1.apron",
+      "floor": "f1",
+      "bounds": [
+        -18.4,
+        18.4,
+        15.4,
+        21
+      ],
+      "label": "前场与撤离区",
+      "purpose": "street",
+      "outdoor": true
+    }
+  ],
+  "portals": [
+    {
+      "id": "p.f1.innw",
+      "between": [
+        "f1.in.n",
+        "f1.in.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.inne",
+      "between": [
+        "f1.in.n",
+        "f1.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.insw",
+      "between": [
+        "f1.in.s",
+        "f1.in.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.inse",
+      "between": [
+        "f1.in.s",
+        "f1.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.outnw",
+      "between": [
+        "f1.out.n",
+        "f1.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.outne",
+      "between": [
+        "f1.out.n",
+        "f1.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.outsw",
+      "between": [
+        "f1.out.s",
+        "f1.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.outse",
+      "between": [
+        "f1.out.s",
+        "f1.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f1.linen",
+      "between": [
+        "f1.linen",
+        "f1.out.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 2.8
+    },
+    {
+      "id": "p.f1.n1.bath",
+      "between": [
+        "f1.n1",
+        "f1.n1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.n1.alcove",
+      "between": [
+        "f1.n1",
+        "f1.n1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.n1.entry",
+      "between": [
+        "f1.n1",
+        "f1.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.7439999999999998
+    },
+    {
+      "id": "p.f1.n2.bath",
+      "between": [
+        "f1.n2",
+        "f1.n2.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.n2.alcove",
+      "between": [
+        "f1.n2",
+        "f1.n2.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.n2.entry",
+      "between": [
+        "f1.n2",
+        "f1.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.7439999999999998
+    },
+    {
+      "id": "p.f1.n3.bath",
+      "between": [
+        "f1.n3",
+        "f1.n3.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.n3.alcove",
+      "between": [
+        "f1.n3",
+        "f1.n3.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.n3.entry",
+      "between": [
+        "f1.n3",
+        "f1.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.4560000000000004
+    },
+    {
+      "id": "p.f1.crossn1",
+      "between": [
+        "f1.cross.n",
+        "f1.in.n"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.f1.crossn2",
+      "between": [
+        "f1.cross.n",
+        "f1.out.n"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.f1.ne.inner",
+      "between": [
+        "f1.stair.ne",
+        "f1.in.n"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 0.8
+    },
+    {
+      "id": "p.f1.ne.outer",
+      "between": [
+        "f1.stair.ne",
+        "f1.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 4.5
+    },
+    {
+      "id": "p.f1.west.outer",
+      "between": [
+        "f1.stair.w",
+        "f1.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 7.9
+    },
+    {
+      "id": "p.f1.west.inner",
+      "between": [
+        "f1.stair.w",
+        "f1.in.w"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 5.5
+    },
+    {
+      "id": "p.f1.w1.bath",
+      "between": [
+        "f1.w1",
+        "f1.w1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.w1.alcove",
+      "between": [
+        "f1.w1",
+        "f1.w1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.w1.entry",
+      "between": [
+        "f1.w1",
+        "f1.in.w"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 2.2
+    },
+    {
+      "id": "p.f1.e1.bath",
+      "between": [
+        "f1.e1",
+        "f1.e1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.e1.alcove",
+      "between": [
+        "f1.e1",
+        "f1.e1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.e1.entry",
+      "between": [
+        "f1.e1",
+        "f1.in.e"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 1.3
+    },
+    {
+      "id": "p.f1.e2.bath",
+      "between": [
+        "f1.e2",
+        "f1.e2.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f1.e2.alcove",
+      "between": [
+        "f1.e2",
+        "f1.e2.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f1.e2.entry",
+      "between": [
+        "f1.e2",
+        "f1.in.e"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 1.3
+    },
+    {
+      "id": "p.f1.east.inner",
+      "between": [
+        "f1.lounge.e",
+        "f1.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.4,
+      "offset": 1.2
+    },
+    {
+      "id": "p.f1.east.outer",
+      "between": [
+        "f1.lounge.e",
+        "f1.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.4,
+      "offset": 3.8
+    },
+    {
+      "id": "p.lobby.inner",
+      "between": [
+        "f1.lobby",
+        "f1.in.s"
+      ],
+      "kind": "opening",
+      "width": 1.6,
+      "offset": 2.0
+    },
+    {
+      "id": "p.lobby.outer",
+      "between": [
+        "f1.lobby",
+        "f1.out.s"
+      ],
+      "kind": "opening",
+      "width": 1.6,
+      "offset": 6.5
+    },
+    {
+      "id": "p.breakfast.inner",
+      "between": [
+        "f1.breakfast",
+        "f1.in.s"
+      ],
+      "kind": "opening",
+      "width": 1.4,
+      "offset": 2.0
+    },
+    {
+      "id": "p.breakfast.lobby",
+      "between": [
+        "f1.breakfast",
+        "f1.lobby"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.office",
+      "between": [
+        "f1.office",
+        "f1.lobby"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.laundry.outer",
+      "between": [
+        "f1.laundry",
+        "f1.out.s"
+      ],
+      "kind": "door",
+      "width": 1.2
+    },
+    {
+      "id": "p.laundry.office",
+      "between": [
+        "f1.laundry",
+        "f1.office"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.innw",
+      "between": [
+        "f2.in.n",
+        "f2.in.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.inne",
+      "between": [
+        "f2.in.n",
+        "f2.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.insw",
+      "between": [
+        "f2.in.s",
+        "f2.in.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.inse",
+      "between": [
+        "f2.in.s",
+        "f2.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.outnw",
+      "between": [
+        "f2.out.n",
+        "f2.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.outne",
+      "between": [
+        "f2.out.n",
+        "f2.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.outsw",
+      "between": [
+        "f2.out.s",
+        "f2.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.outse",
+      "between": [
+        "f2.out.s",
+        "f2.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.8
+    },
+    {
+      "id": "p.f2.linen",
+      "between": [
+        "f2.linen",
+        "f2.out.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 2.8
+    },
+    {
+      "id": "p.f2.n1.bath",
+      "between": [
+        "f2.n1",
+        "f2.n1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.n1.alcove",
+      "between": [
+        "f2.n1",
+        "f2.n1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.n1.entry",
+      "between": [
+        "f2.n1",
+        "f2.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.7439999999999998
+    },
+    {
+      "id": "p.f2.n2.bath",
+      "between": [
+        "f2.n2",
+        "f2.n2.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.n2.alcove",
+      "between": [
+        "f2.n2",
+        "f2.n2.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.n2.entry",
+      "between": [
+        "f2.n2",
+        "f2.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.7439999999999998
+    },
+    {
+      "id": "p.f2.n3.bath",
+      "between": [
+        "f2.n3",
+        "f2.n3.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.n3.alcove",
+      "between": [
+        "f2.n3",
+        "f2.n3.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.n3.entry",
+      "between": [
+        "f2.n3",
+        "f2.in.n"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.4560000000000004
+    },
+    {
+      "id": "p.f2.crossn1",
+      "between": [
+        "f2.cross.n",
+        "f2.in.n"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.f2.crossn2",
+      "between": [
+        "f2.cross.n",
+        "f2.out.n"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.f2.ne.inner",
+      "between": [
+        "f2.stair.ne",
+        "f2.in.n"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 0.8
+    },
+    {
+      "id": "p.f2.ne.outer",
+      "between": [
+        "f2.stair.ne",
+        "f2.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 4.5
+    },
+    {
+      "id": "p.f2.west.outer",
+      "between": [
+        "f2.stair.w",
+        "f2.out.w"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 0.9
+    },
+    {
+      "id": "p.f2.west.inner",
+      "between": [
+        "f2.stair.w",
+        "f2.in.n"
+      ],
+      "kind": "opening",
+      "width": 1.3,
+      "offset": 0.9
+    },
+    {
+      "id": "p.f2.w1.bath",
+      "between": [
+        "f2.w1",
+        "f2.w1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.w1.alcove",
+      "between": [
+        "f2.w1",
+        "f2.w1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.w1.entry",
+      "between": [
+        "f2.w1",
+        "f2.in.w"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 2.2
+    },
+    {
+      "id": "p.f2.e1.bath",
+      "between": [
+        "f2.e1",
+        "f2.e1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.e1.alcove",
+      "between": [
+        "f2.e1",
+        "f2.e1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.e1.entry",
+      "between": [
+        "f2.e1",
+        "f2.in.e"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 1.3
+    },
+    {
+      "id": "p.f2.e2.bath",
+      "between": [
+        "f2.e2",
+        "f2.e2.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.e2.alcove",
+      "between": [
+        "f2.e2",
+        "f2.e2.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.e2.entry",
+      "between": [
+        "f2.e2",
+        "f2.in.e"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 1.3
+    },
+    {
+      "id": "p.f2.east.inner",
+      "between": [
+        "f2.lounge.e",
+        "f2.in.e"
+      ],
+      "kind": "opening",
+      "width": 1.4,
+      "offset": 1.2
+    },
+    {
+      "id": "p.f2.east.outer",
+      "between": [
+        "f2.lounge.e",
+        "f2.out.e"
+      ],
+      "kind": "opening",
+      "width": 1.4,
+      "offset": 3.8
+    },
+    {
+      "id": "p.f2.s1.bath",
+      "between": [
+        "f2.s1",
+        "f2.s1.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.s1.alcove",
+      "between": [
+        "f2.s1",
+        "f2.s1.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.s1.entry",
+      "between": [
+        "f2.s1.alcove",
+        "f2.out.s"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 1.7,
+      "hinge": "hi"
+    },
+    {
+      "id": "p.f2.s2.bath",
+      "between": [
+        "f2.s2",
+        "f2.s2.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.s2.alcove",
+      "between": [
+        "f2.s2",
+        "f2.s2.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.s2.entry",
+      "between": [
+        "f2.s2",
+        "f2.in.s"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.6399999999999997
+    },
+    {
+      "id": "p.f2.s3.bath",
+      "between": [
+        "f2.s3",
+        "f2.s3.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.s3.alcove",
+      "between": [
+        "f2.s3",
+        "f2.s3.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.s3.entry",
+      "between": [
+        "f2.s3",
+        "f2.in.s"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.6399999999999997
+    },
+    {
+      "id": "p.f2.s4.bath",
+      "between": [
+        "f2.s4",
+        "f2.s4.bath"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.f2.s4.alcove",
+      "between": [
+        "f2.s4",
+        "f2.s4.alcove"
+      ],
+      "kind": "opening",
+      "width": 1.5
+    },
+    {
+      "id": "p.f2.s4.entry",
+      "between": [
+        "f2.s4",
+        "f2.in.s"
+      ],
+      "kind": "door",
+      "width": 1.05,
+      "offset": 3.3600000000000003
+    },
+    {
+      "id": "p.upper.south.inner",
+      "between": [
+        "f2.cross.s",
+        "f2.in.s"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.upper.south.outer",
+      "between": [
+        "f2.cross.s",
+        "f2.out.s"
+      ],
+      "kind": "opening",
+      "width": 1.4
+    },
+    {
+      "id": "p.upper.staff",
+      "between": [
+        "f2.staff",
+        "f2.out.s"
+      ],
+      "kind": "door",
+      "width": 1.05
+    },
+    {
+      "id": "p.court.s",
+      "between": [
+        "f1.court",
+        "f1.in.s"
+      ],
+      "kind": "opening",
+      "width": 1.6,
+      "offset": 8
+    },
+    {
+      "id": "p.apron",
+      "between": [
+        "f1.apron",
+        "f1.out.s"
+      ],
+      "kind": "opening",
+      "width": 2.4,
+      "offset": 12
+    },
+    {
+      "id": "p.stairs.w",
+      "kind": "stairs",
+      "from": "f1.stair.w",
+      "to": "f2.stair.w",
+      "run": [
+        -14.9,
+        -13.4,
+        -6.1,
+        -0.1
+      ],
+      "ascend": "-z"
+    },
+    {
+      "id": "p.stairs.ne",
+      "kind": "stairs",
+      "from": "f1.stair.ne",
+      "to": "f2.stair.ne",
+      "run": [
+        8.5,
+        14.5,
+        -11.9,
+        -10.4
+      ],
+      "ascend": "-x"
+    }
+  ],
+  "windows": [
+    {
+      "id": "w.f1.n1",
+      "room": "f1.n1.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.n2",
+      "room": "f1.n2.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.n3",
+      "room": "f1.n3.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.w1",
+      "room": "f1.w1.alcove",
+      "side": "w",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.e1",
+      "room": "f1.e1.alcove",
+      "side": "e",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.e2",
+      "room": "f1.e2.alcove",
+      "side": "e",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f1.in.n4",
+      "room": "f1.in.n",
+      "side": "s",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 4
+    },
+    {
+      "id": "w.f1.in.n16",
+      "room": "f1.in.n",
+      "side": "s",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 16
+    },
+    {
+      "id": "w.f1.in.s4",
+      "room": "f1.in.s",
+      "side": "n",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 4
+    },
+    {
+      "id": "w.f1.in.s16",
+      "room": "f1.in.s",
+      "side": "n",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 16
+    },
+    {
+      "id": "w.f1.in.w2",
+      "room": "f1.in.w",
+      "side": "e",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 2
+    },
+    {
+      "id": "w.f1.in.e8",
+      "room": "f1.in.e",
+      "side": "w",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 8
+    },
+    {
+      "id": "w.f2.n1",
+      "room": "f2.n1.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.n2",
+      "room": "f2.n2.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.n3",
+      "room": "f2.n3.alcove",
+      "side": "n",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.w1",
+      "room": "f2.w1.alcove",
+      "side": "w",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.e1",
+      "room": "f2.e1.alcove",
+      "side": "e",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.e2",
+      "room": "f2.e2.alcove",
+      "side": "e",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.s2",
+      "room": "f2.s2.alcove",
+      "side": "s",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.s3",
+      "room": "f2.s3.alcove",
+      "side": "s",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.s4",
+      "room": "f2.s4.alcove",
+      "side": "s",
+      "width": 1.4,
+      "sill": 0.95,
+      "height": 1.4
+    },
+    {
+      "id": "w.f2.in.n4",
+      "room": "f2.in.n",
+      "side": "s",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 4
+    },
+    {
+      "id": "w.f2.in.n16",
+      "room": "f2.in.n",
+      "side": "s",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 16
+    },
+    {
+      "id": "w.f2.in.s4",
+      "room": "f2.in.s",
+      "side": "n",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 4
+    },
+    {
+      "id": "w.f2.in.s16",
+      "room": "f2.in.s",
+      "side": "n",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 16
+    },
+    {
+      "id": "w.f2.in.w2",
+      "room": "f2.in.w",
+      "side": "e",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 2
+    },
+    {
+      "id": "w.f2.in.e8",
+      "room": "f2.in.e",
+      "side": "w",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2,
+      "offset": 8
+    },
+    {
+      "id": "w.f2.s1.w",
+      "room": "f2.s1",
+      "side": "w",
+      "width": 1.4,
+      "sill": 1.1,
+      "height": 1.2
+    }
+  ],
+  "anchors": [
+    {
+      "id": "f1.observe.n",
+      "room": "f1.in.n",
+      "role": "observation",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "f1.objective.e",
+      "room": "f1.e2",
+      "role": "objective",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "客房任务候选；不代表每局必刷"
+    },
+    {
+      "id": "f1.patrol.outer",
+      "room": "f1.out.n",
+      "role": "patrol",
+      "uv": [
+        0.3,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "f2.observe.n",
+      "room": "f2.in.n",
+      "role": "observation",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "f2.objective.e",
+      "room": "f2.e2",
+      "role": "objective",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "客房任务候选；不代表每局必刷"
+    },
+    {
+      "id": "f2.patrol.outer",
+      "room": "f2.out.n",
+      "role": "patrol",
+      "uv": [
+        0.3,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "start.player",
+      "room": "f1.apron",
+      "role": "player_start",
+      "uv": [
+        0.35,
+        0.65
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "主入口起点；安全需视听/出生检查"
+    },
+    {
+      "id": "start.buddy",
+      "room": "f1.apron",
+      "role": "buddy_start",
+      "uv": [
+        0.39,
+        0.65
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "exit.front",
+      "room": "f1.apron",
+      "role": "exit",
+      "uv": [
+        0.5,
+        0.7
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "entry.service",
+      "room": "f1.out.e",
+      "role": "entry",
+      "uv": [
+        0.5,
+        0.8
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "objective.office",
+      "room": "f1.office",
+      "role": "objective",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    },
+    {
+      "id": "observe.court",
+      "room": "f1.court",
+      "role": "observation",
+      "uv": [
+        0.3,
+        0.5
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "候选锚点；未经过游戏实测"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.front",
+      "from": "start.player",
+      "to": "f2.objective.e"
+    },
+    {
+      "id": "route.service",
+      "from": "entry.service",
+      "to": "f2.objective.e"
+    },
+    {
+      "id": "route.evidence",
+      "from": "f2.objective.e",
+      "to": "objective.office"
+    },
+    {
+      "id": "route.extract",
+      "from": "objective.office",
+      "to": "exit.front"
+    }
+  ],
+  "open_edges": [],
+  "gallery_guardrails": {
+    "floor": "f2",
+    "height": 1.2,
+    "thickness": 0.15,
+    "rect": [
+      -18.4,
+      18.4,
+      -15.4,
+      15.4
+    ],
+    "status": "solid_whitebox_not_final_art"
+  }
+}

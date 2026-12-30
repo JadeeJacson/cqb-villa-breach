@@ -1,0 +1,73 @@
+{
+  "source_parent": "9cc99b9f7109adb288b0dd14e24105d8f5e8179f",
+  "source_motion_sha256": "08d3dcb5fba5f1c498cfb42e75b2b68af9c5d78d8c3715a6bea69ef84ba44b57",
+  "fitted_asset_sha256": "add076e560d40b86ddbdc979b0aafc6477a1c4f9bca7c14f4edfbc53216da474",
+  "motion_asset_sha256": "abd528bdbe74357f00de2a2628295065a9855bcc5525aa31fa4530be6b484174",
+  "original_bytes": 21153028,
+  "motion_bytes": 21235496,
+  "original_binary_prefix_identical": true,
+  "original_scene_mesh_skin_texture_accessors_identical": true,
+  "source_ordinary_clip_durations": {
+    "Idle": 2.5,
+    "Walk": 1.3333333333,
+    "Walk_Formal": 1.3333333333
+  },
+  "samples_per_clip": {
+    "Idle": 76,
+    "Walk": 41,
+    "Walk_Formal": 41
+  },
+  "channels_per_clip": 47,
+  "source_body_rotations": 22,
+  "constant_neutral_finger_rotations": 24,
+  "hip_translation": 1,
+  "raw_toe_bone_difference_not_a_visual_gate": true,
+  "rejected_normalized_import": {
+    "rotation_error_rad_max": 0.00119604,
+    "visual": "collar and finger deformation; floating sole",
+    "decision": "rejected"
+  },
+  "cpu_pose_audit": {
+    "samples_per_clip": 12,
+    "upper_sock_vertices_per_phase": 148,
+    "max_outside_over_1mm": {
+      "Idle": 0,
+      "Walk": 0,
+      "Walk_Formal": 0
+    },
+    "raw_min_sole_m": {
+      "Idle": -0.0365106165,
+      "Walk": -0.0298863091,
+      "Walk_Formal": -0.0297739785
+    },
+    "raw_max_sole_m": {
+      "Idle": -0.03540814295,
+      "Walk": -0.01271710265,
+      "Walk_Formal": -0.0145137785
+    },
+    "fixed_display_offsets_m": {
+      "Idle": 0.0366,
+      "Walk": 0.0299,
+      "Walk_Formal": 0.0298
+    }
+  },
+  "render": {
+    "renderer": "Blender 4.3.2 Cycles CPU",
+    "actual_exported_asset": true,
+    "samples": 32,
+    "resolution": [
+      480,
+      600
+    ],
+    "decision": "selected rest-preserving body motion plus neutral wrist/finger pose; no obvious collar/hand distortion in sampled frames, not full visual acceptance"
+  },
+  "godot": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "checks": 125,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "gpu_measured": false,
+  "production_changed": false
+}

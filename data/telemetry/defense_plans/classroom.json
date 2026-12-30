@@ -1,0 +1,346 @@
+{
+ "audit": {
+  "bands": {
+   "high": 4,
+   "low": 0,
+   "mid": 13
+  },
+  "floor_fallback_xz": false,
+  "floor_unknown_count": 0,
+  "floored_count": 0,
+  "heatmap_version": 1,
+  "inputs_digest": "f6bb50d4079c899b",
+  "max_multiplier": 2.0,
+  "min_multiplier": 1.0,
+  "patrol_adjusted": 0,
+  "station_count": 17,
+  "throwable_triggered": false,
+  "weight_entropy": 1.7839
+ },
+ "digest": 2005869706627458206,
+ "format": "cqb.defense_plan",
+ "generated_from": {
+  "heatmap_event_counts": {
+   "door_breach": 138,
+   "first_contact": 193,
+   "hit": 1024,
+   "kill": 211,
+   "round_end": 30,
+   "shot": 1461
+  },
+  "heatmap_floor_model": "bands-v1 (floors.gd bands + derived bands for classroom/tv_station)",
+  "heatmap_format": "cqb.heatmap_data",
+  "heatmap_rounds": 30,
+  "heatmap_version": 1
+ },
+ "map_id": "classroom",
+ "patrols": [
+  {
+   "id": "a1",
+   "multiplier": 1.0,
+   "points": [
+    "patrol.a1a",
+    "patrol.a1b"
+   ],
+   "share": 0.4145,
+   "traffic": 25772.0
+  },
+  {
+   "id": "a2",
+   "multiplier": 1.0,
+   "points": [
+    "patrol.a2a",
+    "patrol.a2b"
+   ],
+   "share": 0.2143,
+   "traffic": 13326.0
+  },
+  {
+   "id": "b1",
+   "multiplier": 1.0,
+   "points": [
+    "patrol.b1a",
+    "patrol.b1b"
+   ],
+   "share": 0.3712,
+   "traffic": 23083.0
+  }
+ ],
+ "patrols_note": "patrol routes from level spec (spec.patrols)",
+ "rules": {
+  "clamp_hi": 2.0,
+  "clamp_lo": 0.5,
+  "coverage_radius_m": 6.0,
+  "floor_fraction": 3.0,
+  "floor_isolation": true,
+  "flow_weight": 4.0,
+  "gain_coef": 1.0,
+  "patrol_cold_share": 0.15,
+  "patrol_max_multiplier": 1.5,
+  "patrol_radius_m": 3.0,
+  "throwable_share_threshold": 0.6,
+  "throwable_station_radius_m": 10.0
+ },
+ "seed": 2026104,
+ "stations": [
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.3484,
+   "id": "enemy.arcade.a",
+   "multiplier": 1.3484,
+   "pos": [
+    11.5,
+    0.05,
+    -10.0
+   ],
+   "route_heat": 27041.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.3011,
+   "id": "enemy.arcade.b",
+   "multiplier": 1.3011,
+   "pos": [
+    35.6,
+    0.05,
+    -25.0
+   ],
+   "route_heat": 23367.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.6078,
+   "id": "enemy.corr.a1.deep",
+   "multiplier": 1.6078,
+   "pos": [
+    9.12,
+    0.05,
+    -22.5
+   ],
+   "route_heat": 47171.0
+  },
+  {
+   "base": 1.0,
+   "floor": 2,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0,
+   "id": "enemy.corr.a3.east",
+   "multiplier": 1.0,
+   "pos": [
+    9.12,
+    8.45,
+    -31.5
+   ],
+   "route_heat": 0.0
+  },
+  {
+   "base": 1.0,
+   "floor": 2,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0,
+   "id": "enemy.corr.a3.mid",
+   "multiplier": 1.0,
+   "pos": [
+    9.12,
+    8.45,
+    -18.0
+   ],
+   "route_heat": 0.0
+  },
+  {
+   "base": 1.0,
+   "floor": 3,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0,
+   "id": "enemy.corr.a4.mid",
+   "multiplier": 1.0,
+   "pos": [
+    9.12,
+    12.05,
+    -13.5
+   ],
+   "route_heat": 0.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0,
+   "id": "enemy.corr.b2.east",
+   "multiplier": 1.0,
+   "pos": [
+    37.96,
+    4.85,
+    -31.5
+   ],
+   "route_heat": 0.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.6748,
+   "id": "enemy.corr.b2.mid",
+   "multiplier": 1.6748,
+   "pos": [
+    37.96,
+    4.85,
+    -18.0
+   ],
+   "route_heat": 21887.0
+  },
+  {
+   "base": 1.0,
+   "floor": 2,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0,
+   "id": "enemy.corr.b3.mid",
+   "multiplier": 1.0,
+   "pos": [
+    37.96,
+    8.45,
+    -27.0
+   ],
+   "route_heat": 0.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.4043,
+   "id": "enemy.tower.a1",
+   "multiplier": 1.4043,
+   "pos": [
+    9.5,
+    0.05,
+    7.0
+   ],
+   "route_heat": 31375.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.2925,
+   "id": "enemy.tower.b1",
+   "multiplier": 1.2925,
+   "pos": [
+    38.0,
+    0.05,
+    7.0
+   ],
+   "route_heat": 22701.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 1.0,
+   "id": "patrol.a1a",
+   "multiplier": 2.0,
+   "pos": [
+    9.12,
+    0.05,
+    -2.0
+   ],
+   "route_heat": 77610.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 1.0,
+   "id": "patrol.a2a",
+   "multiplier": 2.0,
+   "pos": [
+    9.12,
+    4.85,
+    -4.0
+   ],
+   "route_heat": 32437.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.2926,
+   "id": "patrol.b1a",
+   "multiplier": 1.2926,
+   "pos": [
+    37.96,
+    0.05,
+    -2.0
+   ],
+   "route_heat": 22708.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.3381,
+   "id": "room.door.A11",
+   "multiplier": 1.3381,
+   "pos": [
+    1.75,
+    0.05,
+    -0.75
+   ],
+   "route_heat": 26242.0
+  },
+  {
+   "base": 1.0,
+   "floor": 1,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.0842,
+   "id": "room.door.A21",
+   "multiplier": 1.0842,
+   "pos": [
+    1.75,
+    4.85,
+    -0.75
+   ],
+   "route_heat": 2731.0
+  },
+  {
+   "base": 1.0,
+   "floor": 0,
+   "floor_unknown": false,
+   "floored": false,
+   "gain": 0.428,
+   "id": "room.door.B11",
+   "multiplier": 1.428,
+   "pos": [
+    45.33,
+    0.05,
+    -40.49
+   ],
+   "route_heat": 33215.0
+  }
+ ],
+ "stations_source": "authored",
+ "throwable_note": "not triggered: top door cell share 0.435 <= 0.60 (total 138)",
+ "throwable_tweak": null,
+ "version": 2
+}

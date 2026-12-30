@@ -1,0 +1,905 @@
+{
+  "version": 1,
+  "stage": "authoring_checkpoint_not_runtime_integrated",
+  "base_spec": "data/levels/villa_living_wing.json",
+  "remove_base_geometry": [
+    "DiningNorth",
+    "EntrySouth"
+  ],
+  "rooms": [
+    {
+      "id": "kitchen",
+      "bounds": [
+        0,
+        6,
+        -7,
+        -3
+      ]
+    },
+    {
+      "id": "service_hall",
+      "bounds": [
+        6,
+        9,
+        -7,
+        -3
+      ]
+    },
+    {
+      "id": "utility",
+      "bounds": [
+        6,
+        9,
+        -10,
+        -7
+      ]
+    },
+    {
+      "id": "garage",
+      "bounds": [
+        0,
+        6,
+        -14,
+        -7
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "id": "Floor_kitchen",
+      "center": [
+        3.0,
+        -0.12,
+        -5.0
+      ],
+      "size": [
+        6,
+        0.24,
+        4
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "Ceiling_kitchen",
+      "center": [
+        3.0,
+        3.28,
+        -5.0
+      ],
+      "size": [
+        6,
+        0.16,
+        4
+      ],
+      "material": "VL_Plaster",
+      "kind": "ceiling",
+      "collision": true
+    },
+    {
+      "id": "Floor_service_hall",
+      "center": [
+        7.5,
+        -0.12,
+        -5.0
+      ],
+      "size": [
+        3,
+        0.24,
+        4
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "Ceiling_service_hall",
+      "center": [
+        7.5,
+        3.28,
+        -5.0
+      ],
+      "size": [
+        3,
+        0.16,
+        4
+      ],
+      "material": "VL_Plaster",
+      "kind": "ceiling",
+      "collision": true
+    },
+    {
+      "id": "Floor_utility",
+      "center": [
+        7.5,
+        -0.12,
+        -8.5
+      ],
+      "size": [
+        3,
+        0.24,
+        3
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "Ceiling_utility",
+      "center": [
+        7.5,
+        3.28,
+        -8.5
+      ],
+      "size": [
+        3,
+        0.16,
+        3
+      ],
+      "material": "VL_Plaster",
+      "kind": "ceiling",
+      "collision": true
+    },
+    {
+      "id": "Floor_garage",
+      "center": [
+        3.0,
+        -0.12,
+        -10.5
+      ],
+      "size": [
+        6,
+        0.24,
+        7
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "Ceiling_garage",
+      "center": [
+        3.0,
+        3.28,
+        -10.5
+      ],
+      "size": [
+        6,
+        0.16,
+        7
+      ],
+      "material": "VL_Plaster",
+      "kind": "ceiling",
+      "collision": true
+    },
+    {
+      "id": "FrontApron",
+      "center": [
+        -2.0,
+        -0.12,
+        9.15
+      ],
+      "size": [
+        4,
+        0.24,
+        2.3000000000000007
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "RearApron",
+      "center": [
+        3.0,
+        -0.12,
+        -15.0
+      ],
+      "size": [
+        6,
+        0.24,
+        2
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "SideApron",
+      "center": [
+        10.0,
+        -0.12,
+        -5.0
+      ],
+      "size": [
+        2,
+        0.24,
+        4
+      ],
+      "material": "VL_Stone",
+      "kind": "floor",
+      "collision": true
+    },
+    {
+      "id": "EntrySouthServiceA",
+      "center": [
+        -3.35,
+        1.6,
+        8
+      ],
+      "size": [
+        1.2999999999999998,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "EntrySouthServiceB",
+      "center": [
+        -0.65,
+        1.6,
+        8
+      ],
+      "size": [
+        1.3,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "EntrySouthServiceHeader",
+      "center": [
+        -2.0,
+        2.7,
+        8
+      ],
+      "size": [
+        1.4000000000000001,
+        1,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "DiningKitchenA",
+      "center": [
+        0.4,
+        1.6,
+        -3
+      ],
+      "size": [
+        0.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "DiningKitchenB",
+      "center": [
+        4.1,
+        1.6,
+        -3
+      ],
+      "size": [
+        3.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "DiningKitchenHeader",
+      "center": [
+        1.5,
+        2.7,
+        -3
+      ],
+      "size": [
+        1.4000000000000001,
+        1,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenWest",
+      "center": [
+        0,
+        1.6,
+        -8.5
+      ],
+      "size": [
+        0.22,
+        3.2,
+        11
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenHallA",
+      "center": [
+        6,
+        1.6,
+        -6.35
+      ],
+      "size": [
+        0.22,
+        3.2,
+        1.2999999999999998
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenHallB",
+      "center": [
+        6,
+        1.6,
+        -3.65
+      ],
+      "size": [
+        0.22,
+        3.2,
+        1.2999999999999998
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenHallHeader",
+      "center": [
+        6,
+        2.7,
+        -5.0
+      ],
+      "size": [
+        0.22,
+        1,
+        1.4000000000000004
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenGarageA",
+      "center": [
+        0.4,
+        1.6,
+        -7
+      ],
+      "size": [
+        0.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenGarageB",
+      "center": [
+        4.1,
+        1.6,
+        -7
+      ],
+      "size": [
+        3.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "KitchenGarageHeader",
+      "center": [
+        1.5,
+        2.7,
+        -7
+      ],
+      "size": [
+        1.4000000000000001,
+        1,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "HallEastA",
+      "center": [
+        9,
+        1.6,
+        -8.35
+      ],
+      "size": [
+        0.22,
+        3.2,
+        3.3
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "HallEastB",
+      "center": [
+        9,
+        1.6,
+        -4.15
+      ],
+      "size": [
+        0.22,
+        3.2,
+        2.3
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "HallEastHeader",
+      "center": [
+        9,
+        2.7,
+        -6.0
+      ],
+      "size": [
+        0.22,
+        1,
+        1.4000000000000004
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "UtilityHallA",
+      "center": [
+        6.4,
+        1.6,
+        -7
+      ],
+      "size": [
+        0.7999999999999998,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "UtilityHallB",
+      "center": [
+        8.6,
+        1.6,
+        -7
+      ],
+      "size": [
+        0.8000000000000007,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "UtilityHallHeader",
+      "center": [
+        7.5,
+        2.7,
+        -7
+      ],
+      "size": [
+        1.3999999999999995,
+        1,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "UtilityNorth",
+      "center": [
+        7.5,
+        1.6,
+        -10
+      ],
+      "size": [
+        3,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "GarageUtility",
+      "center": [
+        6,
+        1.6,
+        -10.5
+      ],
+      "size": [
+        0.22,
+        3.2,
+        7
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "GarageNorthA",
+      "center": [
+        0.4,
+        1.6,
+        -14
+      ],
+      "size": [
+        0.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "GarageNorthB",
+      "center": [
+        4.1,
+        1.6,
+        -14
+      ],
+      "size": [
+        3.8,
+        3.2,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    },
+    {
+      "id": "GarageNorthHeader",
+      "center": [
+        1.5,
+        2.7,
+        -14
+      ],
+      "size": [
+        1.4000000000000001,
+        1,
+        0.22
+      ],
+      "material": "VL_Plaster",
+      "kind": "wall",
+      "collision": true
+    }
+  ],
+  "portals": [
+    {
+      "id": "front",
+      "axis": "x",
+      "fixed": 8,
+      "interval": [
+        -2.7,
+        -1.3
+      ],
+      "height": 2.2,
+      "rooms": [
+        "outside",
+        "villa.entry"
+      ],
+      "entrance": true,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "dining_kitchen",
+      "axis": "x",
+      "fixed": -3,
+      "interval": [
+        0.8,
+        2.2
+      ],
+      "height": 2.2,
+      "rooms": [
+        "villa.dining",
+        "kitchen"
+      ],
+      "entrance": false,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "kitchen_hall",
+      "axis": "z",
+      "fixed": 6,
+      "interval": [
+        -5.7,
+        -4.3
+      ],
+      "height": 2.2,
+      "rooms": [
+        "kitchen",
+        "service_hall"
+      ],
+      "entrance": false,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "kitchen_garage",
+      "axis": "x",
+      "fixed": -7,
+      "interval": [
+        0.8,
+        2.2
+      ],
+      "height": 2.2,
+      "rooms": [
+        "kitchen",
+        "garage"
+      ],
+      "entrance": false,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "side",
+      "axis": "z",
+      "fixed": 9,
+      "interval": [
+        -6.7,
+        -5.3
+      ],
+      "height": 2.2,
+      "rooms": [
+        "outside",
+        "service_hall"
+      ],
+      "entrance": true,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "hall_utility",
+      "axis": "x",
+      "fixed": -7,
+      "interval": [
+        6.8,
+        8.2
+      ],
+      "height": 2.2,
+      "rooms": [
+        "service_hall",
+        "utility"
+      ],
+      "entrance": false,
+      "door_state": "authoring_open_no_runtime_leaf"
+    },
+    {
+      "id": "rear",
+      "axis": "x",
+      "fixed": -14,
+      "interval": [
+        0.8,
+        2.2
+      ],
+      "height": 2.2,
+      "rooms": [
+        "outside",
+        "garage"
+      ],
+      "entrance": true,
+      "door_state": "authoring_open_no_runtime_leaf"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "KitchenWestCabinet",
+      "center": [
+        0.46,
+        0.47,
+        -5.05
+      ],
+      "size": [
+        0.66,
+        0.94,
+        3.22
+      ],
+      "material": "VL_Walnut"
+    },
+    {
+      "id": "KitchenNorthCabinet",
+      "center": [
+        4.05,
+        0.47,
+        -6.54
+      ],
+      "size": [
+        2.78,
+        0.94,
+        0.66
+      ],
+      "material": "VL_Walnut"
+    },
+    {
+      "id": "KitchenIsland",
+      "center": [
+        3.1,
+        0.48,
+        -4.92
+      ],
+      "size": [
+        1.35,
+        0.96,
+        0.88
+      ],
+      "material": "VL_Walnut"
+    },
+    {
+      "id": "Fridge",
+      "center": [
+        5.44,
+        1.04,
+        -3.6
+      ],
+      "size": [
+        0.78,
+        2.08,
+        0.72
+      ],
+      "material": "VL_BlackMetal"
+    },
+    {
+      "id": "UtilityHeater",
+      "center": [
+        8.46,
+        1.2,
+        -9.37
+      ],
+      "size": [
+        0.65,
+        1.5,
+        0.6
+      ],
+      "material": "VL_Ceramic"
+    },
+    {
+      "id": "UtilityCabinet",
+      "center": [
+        6.45,
+        0.9,
+        -9.35
+      ],
+      "size": [
+        0.55,
+        1.8,
+        0.8
+      ],
+      "material": "VL_BlackMetal"
+    },
+    {
+      "id": "GarageBench",
+      "center": [
+        5.52,
+        0.46,
+        -11.8
+      ],
+      "size": [
+        0.68,
+        0.92,
+        2.8
+      ],
+      "material": "VL_Walnut"
+    },
+    {
+      "id": "GarageShelf",
+      "center": [
+        0.45,
+        1,
+        -10.45
+      ],
+      "size": [
+        0.62,
+        2,
+        2.5
+      ],
+      "material": "VL_BlackMetal"
+    }
+  ],
+  "routes": [
+    {
+      "id": "front_to_kitchen",
+      "from": [
+        -2,
+        9.4
+      ],
+      "to": [
+        1.5,
+        -4
+      ]
+    },
+    {
+      "id": "rear_to_kitchen",
+      "from": [
+        1.5,
+        -15
+      ],
+      "to": [
+        1.5,
+        -4
+      ]
+    },
+    {
+      "id": "side_to_kitchen",
+      "from": [
+        10,
+        -6
+      ],
+      "to": [
+        1.5,
+        -4
+      ]
+    },
+    {
+      "id": "kitchen_to_utility",
+      "from": [
+        1.5,
+        -4
+      ],
+      "to": [
+        7.4,
+        -8.8
+      ]
+    },
+    {
+      "id": "kitchen_to_garage_bench",
+      "from": [
+        1.5,
+        -4
+      ],
+      "to": [
+        4.4,
+        -11.8
+      ]
+    }
+  ],
+  "scope": "Static Blender authoring only. Door leaves, mission graph and real Player/Buddy integration pending.",
+  "budget": {
+    "service_triangles": 80000,
+    "service_gltf_bytes": 3000000,
+    "capsule_radius": 0.375,
+    "capsule_height": 1.875,
+    "service_mesh_instances": 100
+  },
+  "remove_base_instances": [
+    "entry.front_leaf"
+  ]
+}

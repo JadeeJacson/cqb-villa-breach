@@ -1,0 +1,157 @@
+{
+  "weapon": "scar_l",
+  "display_name": "FN SCAR-L (Mk 16 STD)",
+  "role": "npc_rifle",
+  "model_file": "scar_l.gltf",
+  "model_format": "glTF 2.0, single file, buffer embedded as base64 data URI (same convention as carbine_v1)",
+  "source": "art_sources/weapons/scar_l_v1/tools/build_scar_l.py (Blender 4.2.3, fully procedural, no external assets)",
+  "units": "meters",
+  "triangles": 4104,
+  "budget": {
+    "class": "npc_world",
+    "max_triangles": 6000
+  },
+  "dimensions_m": {
+    "length": 0.893,
+    "height": 0.428,
+    "width": 0.106
+  },
+  "orientation_godot": "muzzle towards -Z, up +Y; no rotation fix needed on import",
+  "origin": "receiver centre on the bore line",
+  "nodes": [
+    {
+      "name": "UpperReceiver",
+      "kind": "static",
+      "pivot_godot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "LowerReceiver",
+      "kind": "static",
+      "pivot_godot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "BarrelAssembly",
+      "kind": "static",
+      "pivot_godot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PistolGrip",
+      "kind": "static",
+      "pivot_godot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Bolt",
+      "kind": "moving",
+      "motion": "reciprocates along Z",
+      "pivot_godot": [
+        0.0,
+        0.008,
+        -0.045
+      ]
+    },
+    {
+      "name": "ChargingHandle",
+      "kind": "moving",
+      "motion": "reciprocates with Bolt",
+      "pivot_godot": [
+        -0.03,
+        0.012,
+        -0.14
+      ]
+    },
+    {
+      "name": "Trigger",
+      "kind": "moving",
+      "motion": "rotates about X at pivot",
+      "pivot_godot": [
+        0.0,
+        -0.066,
+        0.008
+      ]
+    },
+    {
+      "name": "Selector",
+      "kind": "moving",
+      "motion": "rotates about X at pivot",
+      "pivot_godot": [
+        0.0,
+        -0.038,
+        0.052
+      ]
+    },
+    {
+      "name": "Magazine",
+      "kind": "detachable",
+      "motion": "translates down/back on reload",
+      "pivot_godot": [
+        0.0,
+        -0.1,
+        -0.034
+      ]
+    },
+    {
+      "name": "FrontSight",
+      "kind": "flip_up",
+      "motion": "rotates about X at pivot",
+      "pivot_godot": [
+        0.0,
+        0.042,
+        -0.306
+      ]
+    },
+    {
+      "name": "RearSight",
+      "kind": "flip_up",
+      "motion": "rotates about X at pivot",
+      "pivot_godot": [
+        0.0,
+        0.062,
+        0.168
+      ]
+    },
+    {
+      "name": "Stock",
+      "kind": "folding",
+      "motion": "rotates about Y (vertical hinge axis) at pivot, folds toward the right side",
+      "pivot_godot": [
+        0.0,
+        0.018,
+        0.198
+      ]
+    }
+  ],
+  "materials": [
+    "FDE_Anodized",
+    "FDE_Polymer",
+    "BlackMetal",
+    "DarkSteel",
+    "BlackPolymer",
+    "Rubber",
+    "DarkVoid",
+    "BoltSteel"
+  ],
+  "real_world_reference": {
+    "overall_length_mm": 889,
+    "barrel_mm": 355,
+    "cartridge": "5.56x45mm NATO",
+    "magazine": "STANAG 30rd"
+  },
+  "verification": "Godot 4.7.2 headless import check passed: 12 nodes, 4104 triangles, AABB 0.106 x 0.428 x 0.893 m, BarrelAssembly at origin, Stock pivot at z +0.198",
+  "notes": "First-pass NPC model: no high-poly normal bake, muzzle slots are dark insets (not cut), stock length adjustment not separated. Stock folds about its hinge pivot; check fold direction/sign in the weapon lab."
+}

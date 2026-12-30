@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[FAIL] new round cannot inherit old explicit cause
+[FAIL] duplicate slowmo cannot finish death twice
+[FAIL] old death callback cannot end new running round
+[FAIL] win after earlier death emits once and remains win
+[FAIL] begin cancels unfinished previous death callback
+[FAIL] explicit failure after canceled death remains single
+[FAIL] finish finalization is idempotent
+[FAIL] begin clears stale cause
+[FAIL] hostage failure reason on fresh round
+[FAIL] late death and slowmo after finalization do not emit
+RUN-LIFECYCLE checks=14 failed=10

@@ -1,0 +1,33 @@
+{
+  "version": "square-reflex-v1",
+  "unit": "metre",
+  "runtime_axes": "+X right, +Y up, -Z forward",
+  "slot": "optic",
+  "weapon_socket": "WPN_OpticSocket",
+  "variants": [
+    "sq01_frameless",
+    "sq02_thinframe"
+  ],
+  "mount_anchor": "OPTIC_Mount",
+  "aperture_anchor": "OPTIC_Aperture",
+  "reticle_surface": "LensReticleSurface",
+  "lens_center_m": [
+    0,
+    0.028,
+    -0.00856
+  ],
+  "aperture_half_size_m": [
+    0.015,
+    0.013
+  ],
+  "aperture_corner_radius_m": 0.0015,
+  "rail_clamp_datum_m": [
+    0,
+    0.0075,
+    0
+  ],
+  "mount_rule": "place optic root at weapon WPN_OpticSocket; no weapon-family offset in the optic asset",
+  "reticle_scope": "runtime lens shader in tscn; geometry-only gltf/glb has no baked dot",
+  "nominal_diameter_moa": 6,
+  "readability_floor_radius_px": 1.75
+}

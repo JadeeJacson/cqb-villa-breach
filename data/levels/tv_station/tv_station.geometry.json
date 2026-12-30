@@ -1,0 +1,6184 @@
+{
+ "version": 1,
+ "map_key": "tv_station",
+ "config": {
+  "wall_thickness": 0.15,
+  "slab_thickness": 0.2,
+  "door_width": 0.9,
+  "door_height": 2.1,
+  "opening_height": 2.4,
+  "door_leaf_thickness": 0.045,
+  "jamb_margin": 0.12
+ },
+ "walls": [
+  {
+   "id": "f1.w000",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "lobby",
+    "stairwell1"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    4.925
+   ],
+   "max": [
+    0.075,
+    3.4,
+    15.8
+   ]
+  },
+  {
+   "id": "f1.w001",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_lobby_w",
+   "rooms": [
+    "lobby",
+    "stairwell1"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    15.8
+   ],
+   "max": [
+    0.075,
+    0.9,
+    17.2
+   ]
+  },
+  {
+   "id": "f1.w002",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_lobby_w",
+   "rooms": [
+    "lobby",
+    "stairwell1"
+   ],
+   "min": [
+    -0.075,
+    2.1,
+    15.8
+   ],
+   "max": [
+    0.075,
+    3.4,
+    17.2
+   ]
+  },
+  {
+   "id": "f1.w003",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "lobby",
+    "stairwell1"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    17.2
+   ],
+   "max": [
+    0.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w004",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "office1f",
+    "stairwell1"
+   ],
+   "min": [
+    2.925,
+    0.0,
+    4.925
+   ],
+   "max": [
+    3.075,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w005",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "security"
+   ],
+   "min": [
+    9.925,
+    0.0,
+    4.925
+   ],
+   "max": [
+    10.075,
+    3.4,
+    12.95
+   ]
+  },
+  {
+   "id": "f1.w006",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "o_lobby_corr",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "security"
+   ],
+   "min": [
+    9.925,
+    2.4,
+    12.95
+   ],
+   "max": [
+    10.075,
+    3.4,
+    14.55
+   ]
+  },
+  {
+   "id": "f1.w007",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "security"
+   ],
+   "min": [
+    9.925,
+    0.0,
+    14.55
+   ],
+   "max": [
+    10.075,
+    3.4,
+    16.9
+   ]
+  },
+  {
+   "id": "f1.w008",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_security",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "security"
+   ],
+   "min": [
+    9.925,
+    2.1,
+    16.9
+   ],
+   "max": [
+    10.075,
+    3.4,
+    18.1
+   ]
+  },
+  {
+   "id": "f1.w009",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "security"
+   ],
+   "min": [
+    9.925,
+    0.0,
+    18.1
+   ],
+   "max": [
+    10.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w010",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "security"
+   ],
+   "min": [
+    15.925,
+    0.0,
+    14.925
+   ],
+   "max": [
+    16.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w011",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "meeting1",
+    "utility"
+   ],
+   "min": [
+    20.925,
+    0.0,
+    4.925
+   ],
+   "max": [
+    21.075,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w012",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "storage1"
+   ],
+   "min": [
+    21.925,
+    0.0,
+    14.925
+   ],
+   "max": [
+    22.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w013",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "storage1",
+    "utility"
+   ],
+   "min": [
+    31.925,
+    0.0,
+    4.925
+   ],
+   "max": [
+    32.075,
+    3.4,
+    13.15
+   ]
+  },
+  {
+   "id": "f1.w014",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_corr1_e",
+   "rooms": [
+    "corridor1",
+    "storage1",
+    "utility"
+   ],
+   "min": [
+    31.925,
+    0.0,
+    13.15
+   ],
+   "max": [
+    32.075,
+    0.9,
+    14.35
+   ]
+  },
+  {
+   "id": "f1.w015",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_corr1_e",
+   "rooms": [
+    "corridor1",
+    "storage1",
+    "utility"
+   ],
+   "min": [
+    31.925,
+    2.1,
+    13.15
+   ],
+   "max": [
+    32.075,
+    3.4,
+    14.35
+   ]
+  },
+  {
+   "id": "f1.w016",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "storage1",
+    "utility"
+   ],
+   "min": [
+    31.925,
+    0.0,
+    14.35
+   ],
+   "max": [
+    32.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w017",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    4.925
+   ],
+   "max": [
+    5.8,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w018",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_office1f",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    5.8,
+    0.0,
+    4.925
+   ],
+   "max": [
+    7.2,
+    0.9,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w019",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_office1f",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    5.8,
+    2.1,
+    4.925
+   ],
+   "max": [
+    7.2,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w020",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    7.2,
+    0.0,
+    4.925
+   ],
+   "max": [
+    14.5,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w021",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_meeting1",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    14.5,
+    0.0,
+    4.925
+   ],
+   "max": [
+    16.5,
+    0.9,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w022",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_meeting1",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    14.5,
+    2.1,
+    4.925
+   ],
+   "max": [
+    16.5,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w023",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    16.5,
+    0.0,
+    4.925
+   ],
+   "max": [
+    26.0,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w024",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_utility",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    26.0,
+    0.0,
+    4.925
+   ],
+   "max": [
+    27.0,
+    1.9,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w025",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_utility",
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    26.0,
+    2.5,
+    4.925
+   ],
+   "max": [
+    27.0,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w026",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    27.0,
+    0.0,
+    4.925
+   ],
+   "max": [
+    32.075,
+    3.4,
+    5.075
+   ]
+  },
+  {
+   "id": "f1.w027",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    12.425
+   ],
+   "max": [
+    0.9,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w028",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "o_stair1",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    0.9,
+    2.4,
+    12.425
+   ],
+   "max": [
+    2.1,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w029",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    2.1,
+    0.0,
+    12.425
+   ],
+   "max": [
+    6.05,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w030",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_office1f",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    6.05,
+    2.1,
+    12.425
+   ],
+   "max": [
+    6.95,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w031",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    6.95,
+    0.0,
+    12.425
+   ],
+   "max": [
+    15.0,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w032",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_meeting1",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    15.0,
+    2.1,
+    12.425
+   ],
+   "max": [
+    16.0,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w033",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    16.0,
+    0.0,
+    12.425
+   ],
+   "max": [
+    26.0,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w034",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_utility",
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    26.0,
+    2.1,
+    12.425
+   ],
+   "max": [
+    27.0,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w035",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "lobby",
+    "meeting1",
+    "office1f",
+    "stairwell1",
+    "utility"
+   ],
+   "min": [
+    27.0,
+    0.0,
+    12.425
+   ],
+   "max": [
+    32.075,
+    3.4,
+    12.575
+   ]
+  },
+  {
+   "id": "f1.w036",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    9.925,
+    0.0,
+    14.925
+   ],
+   "max": [
+    13.5,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w037",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_sec_corr",
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    13.5,
+    2.1,
+    14.925
+   ],
+   "max": [
+    14.5,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w038",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    14.5,
+    0.0,
+    14.925
+   ],
+   "max": [
+    18.55,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w039",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_guard",
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    18.55,
+    2.1,
+    14.925
+   ],
+   "max": [
+    19.45,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w040",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    19.45,
+    0.0,
+    14.925
+   ],
+   "max": [
+    26.55,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w041",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_storage1",
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    26.55,
+    2.1,
+    14.925
+   ],
+   "max": [
+    27.45,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w042",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor1",
+    "guard",
+    "security",
+    "storage1"
+   ],
+   "min": [
+    27.45,
+    0.0,
+    14.925
+   ],
+   "max": [
+    32.075,
+    3.4,
+    15.075
+   ]
+  },
+  {
+   "id": "f1.w043",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    -0.075,
+    0.0,
+    21.925
+   ],
+   "max": [
+    0.8,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w044",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_lobby_a",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    0.8,
+    0.0,
+    21.925
+   ],
+   "max": [
+    2.6,
+    0.5,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w045",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_lobby_a",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    0.8,
+    2.5,
+    21.925
+   ],
+   "max": [
+    2.6,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w046",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    2.6,
+    0.0,
+    21.925
+   ],
+   "max": [
+    4.2,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w047",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "d_front",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    4.2,
+    2.1,
+    21.925
+   ],
+   "max": [
+    5.8,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w048",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    5.8,
+    0.0,
+    21.925
+   ],
+   "max": [
+    7.4,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w049",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_lobby_b",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    7.4,
+    0.0,
+    21.925
+   ],
+   "max": [
+    9.2,
+    0.5,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w050",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_lobby_b",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    7.4,
+    2.5,
+    21.925
+   ],
+   "max": [
+    9.2,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w051",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    9.2,
+    0.0,
+    21.925
+   ],
+   "max": [
+    12.2,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w052",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_security",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    12.2,
+    0.0,
+    21.925
+   ],
+   "max": [
+    13.8,
+    1.0,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w053",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_security",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    12.2,
+    2.2,
+    21.925
+   ],
+   "max": [
+    13.8,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w054",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    13.8,
+    0.0,
+    21.925
+   ],
+   "max": [
+    18.3,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w055",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_guard",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    18.3,
+    0.0,
+    21.925
+   ],
+   "max": [
+    19.7,
+    0.9,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w056",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_guard",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    18.3,
+    2.1,
+    21.925
+   ],
+   "max": [
+    19.7,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w057",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    19.7,
+    0.0,
+    21.925
+   ],
+   "max": [
+    26.5,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w058",
+   "floor": "f1",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_storage1",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    26.5,
+    0.0,
+    21.925
+   ],
+   "max": [
+    27.5,
+    1.9,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w059",
+   "floor": "f1",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_storage1",
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    26.5,
+    2.5,
+    21.925
+   ],
+   "max": [
+    27.5,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f1.w060",
+   "floor": "f1",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "guard",
+    "lobby",
+    "security",
+    "storage1",
+    "street"
+   ],
+   "min": [
+    27.5,
+    0.0,
+    21.925
+   ],
+   "max": [
+    32.075,
+    3.4,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w061",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    4.925
+   ],
+   "max": [
+    0.075,
+    6.8,
+    13.15
+   ]
+  },
+  {
+   "id": "f2.w062",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_corr2_w",
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    13.15
+   ],
+   "max": [
+    0.075,
+    4.3,
+    14.35
+   ]
+  },
+  {
+   "id": "f2.w063",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_corr2_w",
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    5.5,
+    13.15
+   ],
+   "max": [
+    0.075,
+    6.8,
+    14.35
+   ]
+  },
+  {
+   "id": "f2.w064",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    14.35
+   ],
+   "max": [
+    0.075,
+    6.8,
+    17.8
+   ]
+  },
+  {
+   "id": "f2.w065",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_news_w",
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    17.8
+   ],
+   "max": [
+    0.075,
+    4.3,
+    19.2
+   ]
+  },
+  {
+   "id": "f2.w066",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_news_w",
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    5.5,
+    17.8
+   ],
+   "max": [
+    0.075,
+    6.8,
+    19.2
+   ]
+  },
+  {
+   "id": "f2.w067",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "newsroom",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    19.2
+   ],
+   "max": [
+    0.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w068",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    2.925,
+    3.4,
+    4.925
+   ],
+   "max": [
+    3.075,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w069",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "greenscreen",
+    "office2"
+   ],
+   "min": [
+    9.925,
+    3.4,
+    4.925
+   ],
+   "max": [
+    10.075,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w070",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "equipment",
+    "newsroom",
+    "voice_booth"
+   ],
+   "min": [
+    11.925,
+    3.4,
+    14.925
+   ],
+   "max": [
+    12.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w071",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    3.4,
+    14.925
+   ],
+   "max": [
+    16.075,
+    6.8,
+    16.2
+   ]
+  },
+  {
+   "id": "f2.w072",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": false,
+   "portal": "w_booth",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    3.4,
+    16.2
+   ],
+   "max": [
+    16.075,
+    4.3,
+    17.8
+   ]
+  },
+  {
+   "id": "f2.w073",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "w_booth",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    5.3,
+    16.2
+   ],
+   "max": [
+    16.075,
+    6.8,
+    17.8
+   ]
+  },
+  {
+   "id": "f2.w074",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    3.4,
+    17.8
+   ],
+   "max": [
+    16.075,
+    6.8,
+    20.05
+   ]
+  },
+  {
+   "id": "f2.w075",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_equipment",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    5.5,
+    20.05
+   ],
+   "max": [
+    16.075,
+    6.8,
+    20.95
+   ]
+  },
+  {
+   "id": "f2.w076",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    15.925,
+    3.4,
+    20.95
+   ],
+   "max": [
+    16.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w077",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "edit",
+    "greenscreen"
+   ],
+   "min": [
+    20.925,
+    3.4,
+    4.925
+   ],
+   "max": [
+    21.075,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w078",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    3.4,
+    14.925
+   ],
+   "max": [
+    22.075,
+    6.8,
+    15.7
+   ]
+  },
+  {
+   "id": "f2.w079",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": false,
+   "portal": "w_obs",
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    3.4,
+    15.7
+   ],
+   "max": [
+    22.075,
+    4.2,
+    18.7
+   ]
+  },
+  {
+   "id": "f2.w080",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "w_obs",
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    5.7,
+    15.7
+   ],
+   "max": [
+    22.075,
+    6.8,
+    18.7
+   ]
+  },
+  {
+   "id": "f2.w081",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    3.4,
+    18.7
+   ],
+   "max": [
+    22.075,
+    6.8,
+    20.55
+   ]
+  },
+  {
+   "id": "f2.w082",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_ctrl_studio",
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    5.5,
+    20.55
+   ],
+   "max": [
+    22.075,
+    6.8,
+    21.45
+   ]
+  },
+  {
+   "id": "f2.w083",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "min": [
+    21.925,
+    3.4,
+    21.45
+   ],
+   "max": [
+    22.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w084",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "studio"
+   ],
+   "min": [
+    31.925,
+    3.4,
+    4.925
+   ],
+   "max": [
+    32.075,
+    6.8,
+    13.15
+   ]
+  },
+  {
+   "id": "f2.w085",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_corr2_e",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "studio"
+   ],
+   "min": [
+    31.925,
+    3.4,
+    13.15
+   ],
+   "max": [
+    32.075,
+    4.3,
+    14.35
+   ]
+  },
+  {
+   "id": "f2.w086",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_corr2_e",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "studio"
+   ],
+   "min": [
+    31.925,
+    5.5,
+    13.15
+   ],
+   "max": [
+    32.075,
+    6.8,
+    14.35
+   ]
+  },
+  {
+   "id": "f2.w087",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "studio"
+   ],
+   "min": [
+    31.925,
+    3.4,
+    14.35
+   ],
+   "max": [
+    32.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w088",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    4.925
+   ],
+   "max": [
+    5.8,
+    6.8,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w089",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_office2",
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    5.8,
+    3.4,
+    4.925
+   ],
+   "max": [
+    7.2,
+    4.3,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w090",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_office2",
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    5.8,
+    5.5,
+    4.925
+   ],
+   "max": [
+    7.2,
+    6.8,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w091",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    7.2,
+    3.4,
+    4.925
+   ],
+   "max": [
+    25.5,
+    6.8,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w092",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_edit",
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    25.5,
+    3.4,
+    4.925
+   ],
+   "max": [
+    27.5,
+    4.3,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w093",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_edit",
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    25.5,
+    5.5,
+    4.925
+   ],
+   "max": [
+    27.5,
+    6.8,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w094",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    27.5,
+    3.4,
+    4.925
+   ],
+   "max": [
+    32.075,
+    6.8,
+    5.075
+   ]
+  },
+  {
+   "id": "f2.w095",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    12.425
+   ],
+   "max": [
+    0.9,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w096",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "o_stair2",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    0.9,
+    5.8,
+    12.425
+   ],
+   "max": [
+    2.1,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w097",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    2.1,
+    3.4,
+    12.425
+   ],
+   "max": [
+    6.05,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w098",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_office2",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    6.05,
+    5.5,
+    12.425
+   ],
+   "max": [
+    6.95,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w099",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    6.95,
+    3.4,
+    12.425
+   ],
+   "max": [
+    14.9,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w100",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_green",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    14.9,
+    5.5,
+    12.425
+   ],
+   "max": [
+    16.1,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w101",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    16.1,
+    3.4,
+    12.425
+   ],
+   "max": [
+    26.0,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w102",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_edit",
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    26.0,
+    5.5,
+    12.425
+   ],
+   "max": [
+    27.0,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w103",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor2",
+    "edit",
+    "greenscreen",
+    "office2",
+    "stairwell2"
+   ],
+   "min": [
+    27.0,
+    3.4,
+    12.425
+   ],
+   "max": [
+    32.075,
+    6.8,
+    12.575
+   ]
+  },
+  {
+   "id": "f2.w104",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    14.925
+   ],
+   "max": [
+    2.4,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w105",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_newsroom",
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    2.4,
+    5.5,
+    14.925
+   ],
+   "max": [
+    3.6,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w106",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    3.6,
+    3.4,
+    14.925
+   ],
+   "max": [
+    6.5,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w107",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "w_news_glass",
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    6.5,
+    5.8,
+    14.925
+   ],
+   "max": [
+    9.5,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w108",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    9.5,
+    3.4,
+    14.925
+   ],
+   "max": [
+    13.55,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w109",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_voice",
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    13.55,
+    5.5,
+    14.925
+   ],
+   "max": [
+    14.45,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w110",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    14.45,
+    3.4,
+    14.925
+   ],
+   "max": [
+    18.5,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w111",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_control",
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    18.5,
+    5.5,
+    14.925
+   ],
+   "max": [
+    19.5,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w112",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    19.5,
+    3.4,
+    14.925
+   ],
+   "max": [
+    26.3,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w113",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_studio",
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    26.3,
+    5.5,
+    14.925
+   ],
+   "max": [
+    27.7,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w114",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "corridor2",
+    "newsroom",
+    "studio",
+    "voice_booth"
+   ],
+   "min": [
+    27.7,
+    3.4,
+    14.925
+   ],
+   "max": [
+    32.075,
+    6.8,
+    15.075
+   ]
+  },
+  {
+   "id": "f2.w115",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "equipment",
+    "voice_booth"
+   ],
+   "min": [
+    11.925,
+    3.4,
+    18.925
+   ],
+   "max": [
+    16.075,
+    6.8,
+    19.075
+   ]
+  },
+  {
+   "id": "f2.w116",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    -0.075,
+    3.4,
+    21.925
+   ],
+   "max": [
+    2.2,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w117",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_news_a",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    2.2,
+    3.4,
+    21.925
+   ],
+   "max": [
+    3.8,
+    4.3,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w118",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_news_a",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    2.2,
+    5.8,
+    21.925
+   ],
+   "max": [
+    3.8,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w119",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    3.8,
+    3.4,
+    21.925
+   ],
+   "max": [
+    8.2,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w120",
+   "floor": "f2",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_news_b",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    8.2,
+    3.4,
+    21.925
+   ],
+   "max": [
+    9.8,
+    4.3,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w121",
+   "floor": "f2",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_news_b",
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    8.2,
+    5.8,
+    21.925
+   ],
+   "max": [
+    9.8,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f2.w122",
+   "floor": "f2",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "control_room",
+    "equipment",
+    "newsroom",
+    "studio"
+   ],
+   "min": [
+    9.8,
+    3.4,
+    21.925
+   ],
+   "max": [
+    32.075,
+    6.8,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w123",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "stairwell3",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    4.925
+   ],
+   "max": [
+    0.075,
+    10.2,
+    13.15
+   ]
+  },
+  {
+   "id": "f3.w124",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_corr3_w",
+   "rooms": [
+    "corridor3",
+    "stairwell3",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    13.15
+   ],
+   "max": [
+    0.075,
+    7.7,
+    14.35
+   ]
+  },
+  {
+   "id": "f3.w125",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_corr3_w",
+   "rooms": [
+    "corridor3",
+    "stairwell3",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    8.9,
+    13.15
+   ],
+   "max": [
+    0.075,
+    10.2,
+    14.35
+   ]
+  },
+  {
+   "id": "f3.w126",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "stairwell3",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    14.35
+   ],
+   "max": [
+    0.075,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w127",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    2.925,
+    6.8,
+    4.925
+   ],
+   "max": [
+    3.075,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w128",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "makeup",
+    "office3a"
+   ],
+   "min": [
+    9.925,
+    6.8,
+    4.925
+   ],
+   "max": [
+    10.075,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w129",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    11.925,
+    6.8,
+    14.925
+   ],
+   "max": [
+    12.075,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w130",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup"
+   ],
+   "min": [
+    20.925,
+    6.8,
+    4.925
+   ],
+   "max": [
+    21.075,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w131",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "office3b",
+    "server"
+   ],
+   "min": [
+    21.925,
+    6.8,
+    14.925
+   ],
+   "max": [
+    22.075,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w132",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "office3b"
+   ],
+   "min": [
+    31.925,
+    6.8,
+    4.925
+   ],
+   "max": [
+    32.075,
+    10.2,
+    13.15
+   ]
+  },
+  {
+   "id": "f3.w133",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_corr3_e",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "office3b"
+   ],
+   "min": [
+    31.925,
+    6.8,
+    13.15
+   ],
+   "max": [
+    32.075,
+    7.7,
+    14.35
+   ]
+  },
+  {
+   "id": "f3.w134",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_corr3_e",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "office3b"
+   ],
+   "min": [
+    31.925,
+    8.9,
+    13.15
+   ],
+   "max": [
+    32.075,
+    10.2,
+    14.35
+   ]
+  },
+  {
+   "id": "f3.w135",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "office3b"
+   ],
+   "min": [
+    31.925,
+    6.8,
+    14.35
+   ],
+   "max": [
+    32.075,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w136",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    4.925
+   ],
+   "max": [
+    5.8,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w137",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_office3a",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    5.8,
+    6.8,
+    4.925
+   ],
+   "max": [
+    7.2,
+    7.7,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w138",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_office3a",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    5.8,
+    8.9,
+    4.925
+   ],
+   "max": [
+    7.2,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w139",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    7.2,
+    6.8,
+    4.925
+   ],
+   "max": [
+    12.2,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w140",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_makeup_a",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    12.2,
+    6.8,
+    4.925
+   ],
+   "max": [
+    13.8,
+    7.7,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w141",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_makeup_a",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    12.2,
+    9.2,
+    4.925
+   ],
+   "max": [
+    13.8,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w142",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    13.8,
+    6.8,
+    4.925
+   ],
+   "max": [
+    17.2,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w143",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_makeup_b",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    17.2,
+    6.8,
+    4.925
+   ],
+   "max": [
+    18.8,
+    7.7,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w144",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_makeup_b",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    17.2,
+    9.2,
+    4.925
+   ],
+   "max": [
+    18.8,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w145",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    18.8,
+    6.8,
+    4.925
+   ],
+   "max": [
+    26.0,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w146",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_archive",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    26.0,
+    6.8,
+    4.925
+   ],
+   "max": [
+    27.0,
+    8.7,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w147",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_archive",
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    26.0,
+    9.3,
+    4.925
+   ],
+   "max": [
+    27.0,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w148",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    27.0,
+    6.8,
+    4.925
+   ],
+   "max": [
+    32.075,
+    10.2,
+    5.075
+   ]
+  },
+  {
+   "id": "f3.w149",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    12.425
+   ],
+   "max": [
+    0.9,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w150",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "o_stair3",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    0.9,
+    9.2,
+    12.425
+   ],
+   "max": [
+    2.1,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w151",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    2.1,
+    6.8,
+    12.425
+   ],
+   "max": [
+    6.05,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w152",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_office3a",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    6.05,
+    8.9,
+    12.425
+   ],
+   "max": [
+    6.95,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w153",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    6.95,
+    6.8,
+    12.425
+   ],
+   "max": [
+    15.0,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w154",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_makeup",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    15.0,
+    8.9,
+    12.425
+   ],
+   "max": [
+    16.0,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w155",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    16.0,
+    6.8,
+    12.425
+   ],
+   "max": [
+    26.0,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w156",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_archive",
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    26.0,
+    8.9,
+    12.425
+   ],
+   "max": [
+    27.0,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w157",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "archive",
+    "corridor3",
+    "makeup",
+    "office3a",
+    "stairwell3"
+   ],
+   "min": [
+    27.0,
+    6.8,
+    12.425
+   ],
+   "max": [
+    32.075,
+    10.2,
+    12.575
+   ]
+  },
+  {
+   "id": "f3.w158",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    14.925
+   ],
+   "max": [
+    5.5,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w159",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_wardrobe",
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    5.5,
+    8.9,
+    14.925
+   ],
+   "max": [
+    6.5,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w160",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    6.5,
+    6.8,
+    14.925
+   ],
+   "max": [
+    16.5,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w161",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_server",
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    16.5,
+    8.9,
+    14.925
+   ],
+   "max": [
+    17.5,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w162",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    17.5,
+    6.8,
+    14.925
+   ],
+   "max": [
+    27.05,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w163",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": false,
+   "portal": "d_office3b",
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    27.05,
+    8.9,
+    14.925
+   ],
+   "max": [
+    27.95,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w164",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": false,
+   "portal": null,
+   "rooms": [
+    "corridor3",
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    27.95,
+    6.8,
+    14.925
+   ],
+   "max": [
+    32.075,
+    10.2,
+    15.075
+   ]
+  },
+  {
+   "id": "f3.w165",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    -0.075,
+    6.8,
+    21.925
+   ],
+   "max": [
+    2.2,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w166",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_wardrobe_a",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    2.2,
+    6.8,
+    21.925
+   ],
+   "max": [
+    3.8,
+    7.7,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w167",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_wardrobe_a",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    2.2,
+    9.2,
+    21.925
+   ],
+   "max": [
+    3.8,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w168",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    3.8,
+    6.8,
+    21.925
+   ],
+   "max": [
+    8.2,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w169",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_wardrobe_b",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    8.2,
+    6.8,
+    21.925
+   ],
+   "max": [
+    9.8,
+    7.7,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w170",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_wardrobe_b",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    8.2,
+    9.2,
+    21.925
+   ],
+   "max": [
+    9.8,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w171",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    9.8,
+    6.8,
+    21.925
+   ],
+   "max": [
+    26.5,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w172",
+   "floor": "f3",
+   "part": "sill",
+   "exterior": true,
+   "portal": "w_office3b",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    26.5,
+    6.8,
+    21.925
+   ],
+   "max": [
+    28.5,
+    7.7,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w173",
+   "floor": "f3",
+   "part": "lintel",
+   "exterior": true,
+   "portal": "w_office3b",
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    26.5,
+    8.9,
+    21.925
+   ],
+   "max": [
+    28.5,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "f3.w174",
+   "floor": "f3",
+   "part": "wall",
+   "exterior": true,
+   "portal": null,
+   "rooms": [
+    "office3b",
+    "server",
+    "wardrobe"
+   ],
+   "min": [
+    28.5,
+    6.8,
+    21.925
+   ],
+   "max": [
+    32.075,
+    10.2,
+    22.075
+   ]
+  },
+  {
+   "id": "s_main.rail_w",
+   "floor": "f2",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_main",
+   "rooms": [
+    "stairwell2"
+   ],
+   "min": [
+    0.175,
+    3.4,
+    6.5
+   ],
+   "max": [
+    0.225,
+    4.4,
+    11.5
+   ]
+  },
+  {
+   "id": "s_main.rail_e",
+   "floor": "f2",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_main",
+   "rooms": [
+    "stairwell2"
+   ],
+   "min": [
+    1.375,
+    3.4,
+    6.5
+   ],
+   "max": [
+    1.425,
+    4.4,
+    11.5
+   ]
+  },
+  {
+   "id": "s_23.rail_w",
+   "floor": "f3",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_23",
+   "rooms": [
+    "stairwell3"
+   ],
+   "min": [
+    0.175,
+    6.8,
+    6.5
+   ],
+   "max": [
+    0.225,
+    7.8,
+    11.5
+   ]
+  },
+  {
+   "id": "s_23.rail_e",
+   "floor": "f3",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_23",
+   "rooms": [
+    "stairwell3"
+   ],
+   "min": [
+    1.375,
+    6.8,
+    6.5
+   ],
+   "max": [
+    1.425,
+    7.8,
+    11.5
+   ]
+  },
+  {
+   "id": "s_3r.rail_s",
+   "floor": "f4",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_3r",
+   "rooms": [
+    "stairwell_r"
+   ],
+   "min": [
+    0.2,
+    10.2,
+    11.475
+   ],
+   "max": [
+    1.4,
+    11.2,
+    11.525
+   ]
+  },
+  {
+   "id": "s_3r.rail_w",
+   "floor": "f4",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_3r",
+   "rooms": [
+    "stairwell_r"
+   ],
+   "min": [
+    0.175,
+    10.2,
+    6.5
+   ],
+   "max": [
+    0.225,
+    11.2,
+    11.5
+   ]
+  },
+  {
+   "id": "s_3r.rail_e",
+   "floor": "f4",
+   "part": "rail",
+   "exterior": false,
+   "portal": "s_3r",
+   "rooms": [
+    "stairwell_r"
+   ],
+   "min": [
+    1.375,
+    10.2,
+    6.5
+   ],
+   "max": [
+    1.425,
+    11.2,
+    11.5
+   ]
+  }
+ ],
+ "slabs": [
+  {
+   "id": "street.slab0",
+   "room": "street",
+   "floor": "f1",
+   "outdoor": true,
+   "min": [
+    -6,
+    -0.2,
+    22
+   ],
+   "max": [
+    38,
+    0.0,
+    34
+   ]
+  },
+  {
+   "id": "lobby.slab0",
+   "room": "lobby",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    0,
+    -0.2,
+    12.5
+   ],
+   "max": [
+    10,
+    0.0,
+    22
+   ]
+  },
+  {
+   "id": "security.slab0",
+   "room": "security",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    10,
+    -0.2,
+    15
+   ],
+   "max": [
+    16,
+    0.0,
+    22
+   ]
+  },
+  {
+   "id": "guard.slab0",
+   "room": "guard",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    16,
+    -0.2,
+    15
+   ],
+   "max": [
+    22,
+    0.0,
+    22
+   ]
+  },
+  {
+   "id": "storage1.slab0",
+   "room": "storage1",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    22,
+    -0.2,
+    15
+   ],
+   "max": [
+    32,
+    0.0,
+    22
+   ]
+  },
+  {
+   "id": "corridor1.slab0",
+   "room": "corridor1",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    10,
+    -0.2,
+    12.5
+   ],
+   "max": [
+    32,
+    0.0,
+    15
+   ]
+  },
+  {
+   "id": "stairwell1.slab0",
+   "room": "stairwell1",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    0,
+    -0.2,
+    5
+   ],
+   "max": [
+    3,
+    0.0,
+    12.5
+   ]
+  },
+  {
+   "id": "office1f.slab0",
+   "room": "office1f",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    3,
+    -0.2,
+    5
+   ],
+   "max": [
+    10,
+    0.0,
+    12.5
+   ]
+  },
+  {
+   "id": "meeting1.slab0",
+   "room": "meeting1",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    10,
+    -0.2,
+    5
+   ],
+   "max": [
+    21,
+    0.0,
+    12.5
+   ]
+  },
+  {
+   "id": "utility.slab0",
+   "room": "utility",
+   "floor": "f1",
+   "outdoor": false,
+   "min": [
+    21,
+    -0.2,
+    5
+   ],
+   "max": [
+    32,
+    0.0,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell2.slab0",
+   "room": "stairwell2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    0,
+    3.1999999999999997,
+    5
+   ],
+   "max": [
+    3,
+    3.4,
+    6.5
+   ]
+  },
+  {
+   "id": "stairwell2.slab1",
+   "room": "stairwell2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    0,
+    3.1999999999999997,
+    11.5
+   ],
+   "max": [
+    3,
+    3.4,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell2.slab2",
+   "room": "stairwell2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    0,
+    3.1999999999999997,
+    6.5
+   ],
+   "max": [
+    0.2,
+    3.4,
+    11.5
+   ]
+  },
+  {
+   "id": "stairwell2.slab3",
+   "room": "stairwell2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    1.4,
+    3.1999999999999997,
+    6.5
+   ],
+   "max": [
+    3,
+    3.4,
+    11.5
+   ]
+  },
+  {
+   "id": "corridor2.slab0",
+   "room": "corridor2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    0,
+    3.1999999999999997,
+    12.5
+   ],
+   "max": [
+    32,
+    3.4,
+    15
+   ]
+  },
+  {
+   "id": "newsroom.slab0",
+   "room": "newsroom",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    0,
+    3.1999999999999997,
+    15
+   ],
+   "max": [
+    12,
+    3.4,
+    22
+   ]
+  },
+  {
+   "id": "voice_booth.slab0",
+   "room": "voice_booth",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    12,
+    3.1999999999999997,
+    15
+   ],
+   "max": [
+    16,
+    3.4,
+    19
+   ]
+  },
+  {
+   "id": "equipment.slab0",
+   "room": "equipment",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    12,
+    3.1999999999999997,
+    19
+   ],
+   "max": [
+    16,
+    3.4,
+    22
+   ]
+  },
+  {
+   "id": "control_room.slab0",
+   "room": "control_room",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    16,
+    3.1999999999999997,
+    15
+   ],
+   "max": [
+    22,
+    3.4,
+    22
+   ]
+  },
+  {
+   "id": "studio.slab0",
+   "room": "studio",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    22,
+    3.1999999999999997,
+    15
+   ],
+   "max": [
+    32,
+    3.4,
+    22
+   ]
+  },
+  {
+   "id": "office2.slab0",
+   "room": "office2",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    3,
+    3.1999999999999997,
+    5
+   ],
+   "max": [
+    10,
+    3.4,
+    12.5
+   ]
+  },
+  {
+   "id": "greenscreen.slab0",
+   "room": "greenscreen",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    10,
+    3.1999999999999997,
+    5
+   ],
+   "max": [
+    21,
+    3.4,
+    12.5
+   ]
+  },
+  {
+   "id": "edit.slab0",
+   "room": "edit",
+   "floor": "f2",
+   "outdoor": false,
+   "min": [
+    21,
+    3.1999999999999997,
+    5
+   ],
+   "max": [
+    32,
+    3.4,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell3.slab0",
+   "room": "stairwell3",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    0,
+    6.6,
+    5
+   ],
+   "max": [
+    3,
+    6.8,
+    6.5
+   ]
+  },
+  {
+   "id": "stairwell3.slab1",
+   "room": "stairwell3",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    0,
+    6.6,
+    11.5
+   ],
+   "max": [
+    3,
+    6.8,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell3.slab2",
+   "room": "stairwell3",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    0,
+    6.6,
+    6.5
+   ],
+   "max": [
+    0.2,
+    6.8,
+    11.5
+   ]
+  },
+  {
+   "id": "stairwell3.slab3",
+   "room": "stairwell3",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    1.4,
+    6.6,
+    6.5
+   ],
+   "max": [
+    3,
+    6.8,
+    11.5
+   ]
+  },
+  {
+   "id": "office3a.slab0",
+   "room": "office3a",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    3,
+    6.6,
+    5
+   ],
+   "max": [
+    10,
+    6.8,
+    12.5
+   ]
+  },
+  {
+   "id": "makeup.slab0",
+   "room": "makeup",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    10,
+    6.6,
+    5
+   ],
+   "max": [
+    21,
+    6.8,
+    12.5
+   ]
+  },
+  {
+   "id": "archive.slab0",
+   "room": "archive",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    21,
+    6.6,
+    5
+   ],
+   "max": [
+    32,
+    6.8,
+    12.5
+   ]
+  },
+  {
+   "id": "corridor3.slab0",
+   "room": "corridor3",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    0,
+    6.6,
+    12.5
+   ],
+   "max": [
+    32,
+    6.8,
+    15
+   ]
+  },
+  {
+   "id": "wardrobe.slab0",
+   "room": "wardrobe",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    0,
+    6.6,
+    15
+   ],
+   "max": [
+    12,
+    6.8,
+    22
+   ]
+  },
+  {
+   "id": "server.slab0",
+   "room": "server",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    12,
+    6.6,
+    15
+   ],
+   "max": [
+    22,
+    6.8,
+    22
+   ]
+  },
+  {
+   "id": "office3b.slab0",
+   "room": "office3b",
+   "floor": "f3",
+   "outdoor": false,
+   "min": [
+    22,
+    6.6,
+    15
+   ],
+   "max": [
+    32,
+    6.8,
+    22
+   ]
+  },
+  {
+   "id": "stairwell_r.slab0",
+   "room": "stairwell_r",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    0,
+    10.0,
+    5
+   ],
+   "max": [
+    3,
+    10.2,
+    6.5
+   ]
+  },
+  {
+   "id": "stairwell_r.slab1",
+   "room": "stairwell_r",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    0,
+    10.0,
+    11.5
+   ],
+   "max": [
+    3,
+    10.2,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell_r.slab2",
+   "room": "stairwell_r",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    0,
+    10.0,
+    6.5
+   ],
+   "max": [
+    0.2,
+    10.2,
+    11.5
+   ]
+  },
+  {
+   "id": "stairwell_r.slab3",
+   "room": "stairwell_r",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    1.4,
+    10.0,
+    6.5
+   ],
+   "max": [
+    3,
+    10.2,
+    11.5
+   ]
+  },
+  {
+   "id": "roof_w.slab0",
+   "room": "roof_w",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    0,
+    10.0,
+    12.5
+   ],
+   "max": [
+    3,
+    10.2,
+    22
+   ]
+  },
+  {
+   "id": "roof.slab0",
+   "room": "roof",
+   "floor": "f4",
+   "outdoor": true,
+   "min": [
+    3,
+    10.0,
+    5
+   ],
+   "max": [
+    32,
+    10.2,
+    22
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "d_front",
+   "rooms": [
+    "street",
+    "lobby"
+   ],
+   "swing_into": "lobby",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    4.2,
+    0.0,
+    22.0
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.6,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_security",
+   "rooms": [
+    "lobby",
+    "security"
+   ],
+   "swing_into": "security",
+   "axis": "x",
+   "hinge_end": "lo",
+   "hinge": [
+    10.0,
+    0.0,
+    16.9
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.2,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_sec_corr",
+   "rooms": [
+    "corridor1",
+    "security"
+   ],
+   "swing_into": "security",
+   "axis": "z",
+   "hinge_end": "hi",
+   "hinge": [
+    14.5,
+    0.0,
+    15.0
+   ],
+   "along": -1,
+   "swing_side": 1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_guard",
+   "rooms": [
+    "corridor1",
+    "guard"
+   ],
+   "swing_into": "guard",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    18.55,
+    0.0,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": true
+  },
+  {
+   "id": "d_storage1",
+   "rooms": [
+    "corridor1",
+    "storage1"
+   ],
+   "swing_into": "storage1",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    26.55,
+    0.0,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_meeting1",
+   "rooms": [
+    "corridor1",
+    "meeting1"
+   ],
+   "swing_into": "meeting1",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    15.0,
+    0.0,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_utility",
+   "rooms": [
+    "corridor1",
+    "utility"
+   ],
+   "swing_into": "utility",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    26.0,
+    0.0,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_office1f",
+   "rooms": [
+    "lobby",
+    "office1f"
+   ],
+   "swing_into": "office1f",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    6.05,
+    0.0,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_newsroom",
+   "rooms": [
+    "corridor2",
+    "newsroom"
+   ],
+   "swing_into": "newsroom",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    2.4,
+    3.4,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.2,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_voice",
+   "rooms": [
+    "corridor2",
+    "voice_booth"
+   ],
+   "swing_into": "voice_booth",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    13.55,
+    3.4,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_equipment",
+   "rooms": [
+    "equipment",
+    "control_room"
+   ],
+   "swing_into": "equipment",
+   "axis": "x",
+   "hinge_end": "lo",
+   "hinge": [
+    16.0,
+    3.4,
+    20.05
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_control",
+   "rooms": [
+    "corridor2",
+    "control_room"
+   ],
+   "swing_into": "control_room",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    18.5,
+    3.4,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_studio",
+   "rooms": [
+    "corridor2",
+    "studio"
+   ],
+   "swing_into": "studio",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    26.3,
+    3.4,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.4,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_ctrl_studio",
+   "rooms": [
+    "control_room",
+    "studio"
+   ],
+   "swing_into": "studio",
+   "axis": "x",
+   "hinge_end": "hi",
+   "hinge": [
+    22.0,
+    3.4,
+    21.45
+   ],
+   "along": -1,
+   "swing_side": 1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_office2",
+   "rooms": [
+    "corridor2",
+    "office2"
+   ],
+   "swing_into": "office2",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    6.05,
+    3.4,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_green",
+   "rooms": [
+    "corridor2",
+    "greenscreen"
+   ],
+   "swing_into": "greenscreen",
+   "axis": "z",
+   "hinge_end": "hi",
+   "hinge": [
+    16.1,
+    3.4,
+    12.5
+   ],
+   "along": -1,
+   "swing_side": -1,
+   "width": 1.2,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_edit",
+   "rooms": [
+    "corridor2",
+    "edit"
+   ],
+   "swing_into": "edit",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    26.0,
+    3.4,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_office3a",
+   "rooms": [
+    "corridor3",
+    "office3a"
+   ],
+   "swing_into": "office3a",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    6.05,
+    6.8,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_makeup",
+   "rooms": [
+    "corridor3",
+    "makeup"
+   ],
+   "swing_into": "makeup",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    15.0,
+    6.8,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_archive",
+   "rooms": [
+    "corridor3",
+    "archive"
+   ],
+   "swing_into": "archive",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    26.0,
+    6.8,
+    12.5
+   ],
+   "along": 1,
+   "swing_side": -1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_wardrobe",
+   "rooms": [
+    "corridor3",
+    "wardrobe"
+   ],
+   "swing_into": "wardrobe",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    5.5,
+    6.8,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  },
+  {
+   "id": "d_server",
+   "rooms": [
+    "corridor3",
+    "server"
+   ],
+   "swing_into": "server",
+   "axis": "z",
+   "hinge_end": "lo",
+   "hinge": [
+    16.5,
+    6.8,
+    15.0
+   ],
+   "along": 1,
+   "swing_side": 1,
+   "width": 1.0,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": true
+  },
+  {
+   "id": "d_office3b",
+   "rooms": [
+    "corridor3",
+    "office3b"
+   ],
+   "swing_into": "office3b",
+   "axis": "z",
+   "hinge_end": "hi",
+   "hinge": [
+    27.95,
+    6.8,
+    15.0
+   ],
+   "along": -1,
+   "swing_side": 1,
+   "width": 0.9,
+   "height": 2.1,
+   "thickness": 0.045,
+   "open_degrees": 95.0,
+   "locked": false
+  }
+ ],
+ "stairs": [
+  {
+   "id": "s_main",
+   "run": [
+    0.2,
+    1.4,
+    6.5,
+    11.5
+   ],
+   "ascend": "-z",
+   "y0": 0.0,
+   "y1": 3.4,
+   "steps": 19,
+   "riser": 0.1789,
+   "tread": 0.2632,
+   "slope_deg": 34.2,
+   "width": 1.2,
+   "upper_floor": "f2"
+  },
+  {
+   "id": "s_23",
+   "run": [
+    0.2,
+    1.4,
+    6.5,
+    11.5
+   ],
+   "ascend": "-z",
+   "y0": 3.4,
+   "y1": 6.8,
+   "steps": 19,
+   "riser": 0.1789,
+   "tread": 0.2632,
+   "slope_deg": 34.2,
+   "width": 1.2,
+   "upper_floor": "f3"
+  },
+  {
+   "id": "s_3r",
+   "run": [
+    0.2,
+    1.4,
+    6.5,
+    11.5
+   ],
+   "ascend": "-z",
+   "y0": 6.8,
+   "y1": 10.2,
+   "steps": 19,
+   "riser": 0.1789,
+   "tread": 0.2632,
+   "slope_deg": 34.2,
+   "width": 1.2,
+   "upper_floor": "f4"
+  }
+ ],
+ "windows": [
+  {
+   "id": "w_lobby_a",
+   "room": "lobby",
+   "floor": "f1",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 1.7,
+   "width": 1.8,
+   "sill": 0.5,
+   "height": 2.0,
+   "exterior": true,
+   "min": [
+    0.8,
+    0.5,
+    21.99
+   ],
+   "max": [
+    2.6,
+    2.5,
+    22.01
+   ]
+  },
+  {
+   "id": "w_lobby_b",
+   "room": "lobby",
+   "floor": "f1",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 8.3,
+   "width": 1.8,
+   "sill": 0.5,
+   "height": 2.0,
+   "exterior": true,
+   "min": [
+    7.4,
+    0.5,
+    21.99
+   ],
+   "max": [
+    9.2,
+    2.5,
+    22.01
+   ]
+  },
+  {
+   "id": "w_lobby_w",
+   "room": "lobby",
+   "floor": "f1",
+   "side": "w",
+   "axis": "x",
+   "c": 0,
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "centre": 16.5,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    -0.01,
+    0.9,
+    15.8
+   ],
+   "max": [
+    0.01,
+    2.1,
+    17.2
+   ]
+  },
+  {
+   "id": "w_security",
+   "room": "security",
+   "floor": "f1",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 13.0,
+   "width": 1.6,
+   "sill": 1.0,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    12.2,
+    1.0,
+    21.99
+   ],
+   "max": [
+    13.8,
+    2.2,
+    22.01
+   ]
+  },
+  {
+   "id": "w_guard",
+   "room": "guard",
+   "floor": "f1",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 19.0,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    18.3,
+    0.9,
+    21.99
+   ],
+   "max": [
+    19.7,
+    2.1,
+    22.01
+   ]
+  },
+  {
+   "id": "w_storage1",
+   "room": "storage1",
+   "floor": "f1",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 27.0,
+   "width": 1.0,
+   "sill": 1.9,
+   "height": 0.6,
+   "exterior": true,
+   "min": [
+    26.5,
+    1.9,
+    21.99
+   ],
+   "max": [
+    27.5,
+    2.5,
+    22.01
+   ]
+  },
+  {
+   "id": "w_office1f",
+   "room": "office1f",
+   "floor": "f1",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 6.5,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    5.8,
+    0.9,
+    4.99
+   ],
+   "max": [
+    7.2,
+    2.1,
+    5.01
+   ]
+  },
+  {
+   "id": "w_meeting1",
+   "room": "meeting1",
+   "floor": "f1",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 15.5,
+   "width": 2.0,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    14.5,
+    0.9,
+    4.99
+   ],
+   "max": [
+    16.5,
+    2.1,
+    5.01
+   ]
+  },
+  {
+   "id": "w_utility",
+   "room": "utility",
+   "floor": "f1",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 26.5,
+   "width": 1.0,
+   "sill": 1.9,
+   "height": 0.6,
+   "exterior": true,
+   "min": [
+    26.0,
+    1.9,
+    4.99
+   ],
+   "max": [
+    27.0,
+    2.5,
+    5.01
+   ]
+  },
+  {
+   "id": "w_corr1_e",
+   "room": "corridor1",
+   "floor": "f1",
+   "side": "e",
+   "axis": "x",
+   "c": 32,
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "centre": 13.75,
+   "width": 1.2,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    31.99,
+    0.9,
+    13.15
+   ],
+   "max": [
+    32.01,
+    2.1,
+    14.35
+   ]
+  },
+  {
+   "id": "w_news_a",
+   "room": "newsroom",
+   "floor": "f2",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 3.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    2.2,
+    4.3,
+    21.99
+   ],
+   "max": [
+    3.8,
+    5.8,
+    22.01
+   ]
+  },
+  {
+   "id": "w_news_b",
+   "room": "newsroom",
+   "floor": "f2",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 9.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    8.2,
+    4.3,
+    21.99
+   ],
+   "max": [
+    9.8,
+    5.8,
+    22.01
+   ]
+  },
+  {
+   "id": "w_news_w",
+   "room": "newsroom",
+   "floor": "f2",
+   "side": "w",
+   "axis": "x",
+   "c": 0,
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "centre": 18.5,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    -0.01,
+    4.3,
+    17.8
+   ],
+   "max": [
+    0.01,
+    5.5,
+    19.2
+   ]
+  },
+  {
+   "id": "w_news_glass",
+   "room": "newsroom",
+   "floor": "f2",
+   "side": "n",
+   "axis": "z",
+   "c": 15,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 8.0,
+   "width": 3.0,
+   "sill": 0.0,
+   "height": 2.4,
+   "exterior": false,
+   "min": [
+    6.5,
+    3.4,
+    14.99
+   ],
+   "max": [
+    9.5,
+    5.8,
+    15.01
+   ]
+  },
+  {
+   "id": "w_corr2_w",
+   "room": "corridor2",
+   "floor": "f2",
+   "side": "w",
+   "axis": "x",
+   "c": 0,
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "centre": 13.75,
+   "width": 1.2,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    -0.01,
+    4.3,
+    13.15
+   ],
+   "max": [
+    0.01,
+    5.5,
+    14.35
+   ]
+  },
+  {
+   "id": "w_corr2_e",
+   "room": "corridor2",
+   "floor": "f2",
+   "side": "e",
+   "axis": "x",
+   "c": 32,
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "centre": 13.75,
+   "width": 1.2,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    31.99,
+    4.3,
+    13.15
+   ],
+   "max": [
+    32.01,
+    5.5,
+    14.35
+   ]
+  },
+  {
+   "id": "w_office2",
+   "room": "office2",
+   "floor": "f2",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 6.5,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    5.8,
+    4.3,
+    4.99
+   ],
+   "max": [
+    7.2,
+    5.5,
+    5.01
+   ]
+  },
+  {
+   "id": "w_edit",
+   "room": "edit",
+   "floor": "f2",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 26.5,
+   "width": 2.0,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    25.5,
+    4.3,
+    4.99
+   ],
+   "max": [
+    27.5,
+    5.5,
+    5.01
+   ]
+  },
+  {
+   "id": "w_obs",
+   "room": "control_room",
+   "floor": "f2",
+   "side": "e",
+   "axis": "x",
+   "c": 22,
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "centre": 17.2,
+   "width": 3.0,
+   "sill": 0.8,
+   "height": 1.5,
+   "exterior": false,
+   "min": [
+    21.99,
+    4.2,
+    15.7
+   ],
+   "max": [
+    22.01,
+    5.7,
+    18.7
+   ]
+  },
+  {
+   "id": "w_booth",
+   "room": "voice_booth",
+   "floor": "f2",
+   "side": "e",
+   "axis": "x",
+   "c": 16,
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "centre": 17.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.0,
+   "exterior": false,
+   "min": [
+    15.99,
+    4.3,
+    16.2
+   ],
+   "max": [
+    16.01,
+    5.3,
+    17.8
+   ]
+  },
+  {
+   "id": "w_office3a",
+   "room": "office3a",
+   "floor": "f3",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 6.5,
+   "width": 1.4,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    5.8,
+    7.7,
+    4.99
+   ],
+   "max": [
+    7.2,
+    8.9,
+    5.01
+   ]
+  },
+  {
+   "id": "w_makeup_a",
+   "room": "makeup",
+   "floor": "f3",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 13.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    12.2,
+    7.7,
+    4.99
+   ],
+   "max": [
+    13.8,
+    9.2,
+    5.01
+   ]
+  },
+  {
+   "id": "w_makeup_b",
+   "room": "makeup",
+   "floor": "f3",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 18.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    17.2,
+    7.7,
+    4.99
+   ],
+   "max": [
+    18.8,
+    9.2,
+    5.01
+   ]
+  },
+  {
+   "id": "w_archive",
+   "room": "archive",
+   "floor": "f3",
+   "side": "n",
+   "axis": "z",
+   "c": 5,
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "centre": 26.5,
+   "width": 1.0,
+   "sill": 1.9,
+   "height": 0.6,
+   "exterior": true,
+   "min": [
+    26.0,
+    8.7,
+    4.99
+   ],
+   "max": [
+    27.0,
+    9.3,
+    5.01
+   ]
+  },
+  {
+   "id": "w_corr3_w",
+   "room": "corridor3",
+   "floor": "f3",
+   "side": "w",
+   "axis": "x",
+   "c": 0,
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "centre": 13.75,
+   "width": 1.2,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    -0.01,
+    7.7,
+    13.15
+   ],
+   "max": [
+    0.01,
+    8.9,
+    14.35
+   ]
+  },
+  {
+   "id": "w_corr3_e",
+   "room": "corridor3",
+   "floor": "f3",
+   "side": "e",
+   "axis": "x",
+   "c": 32,
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "centre": 13.75,
+   "width": 1.2,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    31.99,
+    7.7,
+    13.15
+   ],
+   "max": [
+    32.01,
+    8.9,
+    14.35
+   ]
+  },
+  {
+   "id": "w_wardrobe_a",
+   "room": "wardrobe",
+   "floor": "f3",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 3.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    2.2,
+    7.7,
+    21.99
+   ],
+   "max": [
+    3.8,
+    9.2,
+    22.01
+   ]
+  },
+  {
+   "id": "w_wardrobe_b",
+   "room": "wardrobe",
+   "floor": "f3",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 9.0,
+   "width": 1.6,
+   "sill": 0.9,
+   "height": 1.5,
+   "exterior": true,
+   "min": [
+    8.2,
+    7.7,
+    21.99
+   ],
+   "max": [
+    9.8,
+    9.2,
+    22.01
+   ]
+  },
+  {
+   "id": "w_office3b",
+   "room": "office3b",
+   "floor": "f3",
+   "side": "s",
+   "axis": "z",
+   "c": 22,
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "centre": 27.5,
+   "width": 2.0,
+   "sill": 0.9,
+   "height": 1.2,
+   "exterior": true,
+   "min": [
+    26.5,
+    7.7,
+    21.99
+   ],
+   "max": [
+    28.5,
+    8.9,
+    22.01
+   ]
+  }
+ ]
+}

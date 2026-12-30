@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/villa_tableware/shoreline_glaze.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/villa_tableware/shoreline_roughness.png" id="2"]
+
+[resource]
+resource_name = "VL_ShorelineGlaze"
+albedo_texture = ExtResource("1")
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 0
+uv1_scale = Vector3(1, 31.25, 1)
+uv1_offset = Vector3(0, -30.3, 0)

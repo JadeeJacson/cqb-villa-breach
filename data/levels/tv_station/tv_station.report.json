@@ -1,0 +1,264 @@
+{
+ "summary": {
+  "errors": 0,
+  "warnings": 0,
+  "rooms": 31,
+  "portals": 32,
+  "doors": 23,
+  "stairs": 3,
+  "windows": 29,
+  "wall_boxes": 182,
+  "slab_boxes": 40,
+  "unique_ids": true,
+  "props": 584,
+  "layout_attempt": 2,
+  "nav": {
+   "floors": {
+    "f1": {
+     "walkable_m2": 904.0,
+     "islands": []
+    },
+    "f2": {
+     "walkable_m2": 341.4,
+     "islands": []
+    },
+    "f3": {
+     "walkable_m2": 385.8,
+     "islands": []
+    },
+    "f4": {
+     "walkable_m2": 527.8,
+     "islands": []
+    }
+   },
+   "props_checked": 29
+  },
+  "props_by_tier": {
+   "breakable": 69,
+   "decor": 335,
+   "fixed": 97,
+   "pickup": 7,
+   "pushable": 76
+  }
+ },
+ "errors": [],
+ "warnings": [],
+ "tactics": {
+  "lobby": {
+   "purpose": "lobby",
+   "area": 95.0,
+   "cover_high": 1,
+   "cover_low": 2,
+   "free_cover": 0,
+   "fill": 0.04
+  },
+  "security": {
+   "purpose": "security_checkpoint",
+   "area": 42,
+   "cover_high": 2,
+   "cover_low": 2,
+   "free_cover": 1,
+   "fill": 0.07
+  },
+  "guard": {
+   "purpose": "guard_room",
+   "area": 42,
+   "cover_high": 2,
+   "cover_low": 4,
+   "free_cover": 1,
+   "fill": 0.11
+  },
+  "storage1": {
+   "purpose": "storage",
+   "area": 70,
+   "cover_high": 3,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.02
+  },
+  "corridor1": {
+   "purpose": "corridor",
+   "area": 55.0,
+   "cover_high": 0,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "stairwell1": {
+   "purpose": "stairwell",
+   "area": 22.5,
+   "cover_high": 0,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "office1f": {
+   "purpose": "office",
+   "area": 52.5,
+   "cover_high": 1,
+   "cover_low": 5,
+   "free_cover": 2,
+   "fill": 0.07
+  },
+  "meeting1": {
+   "purpose": "meeting",
+   "area": 82.5,
+   "cover_high": 0,
+   "cover_low": 4,
+   "free_cover": 4,
+   "fill": 0.04
+  },
+  "utility": {
+   "purpose": "utility",
+   "area": 82.5,
+   "cover_high": 6,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.04
+  },
+  "stairwell2": {
+   "purpose": "stairwell",
+   "area": 22.5,
+   "cover_high": 0,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "corridor2": {
+   "purpose": "corridor",
+   "area": 80.0,
+   "cover_high": 0,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "newsroom": {
+   "purpose": "newsroom",
+   "area": 84,
+   "cover_high": 2,
+   "cover_low": 18,
+   "free_cover": 15,
+   "fill": 0.15
+  },
+  "voice_booth": {
+   "purpose": "voice_booth",
+   "area": 16,
+   "cover_high": 3,
+   "cover_low": 0,
+   "free_cover": 2,
+   "fill": 0.05
+  },
+  "equipment": {
+   "purpose": "equipment",
+   "area": 12,
+   "cover_high": 5,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.2
+  },
+  "control_room": {
+   "purpose": "control_room",
+   "area": 42,
+   "cover_high": 0,
+   "cover_low": 4,
+   "free_cover": 3,
+   "fill": 0.1
+  },
+  "studio": {
+   "purpose": "studio",
+   "area": 70,
+   "cover_high": 4,
+   "cover_low": 1,
+   "free_cover": 5,
+   "fill": 0.1
+  },
+  "office2": {
+   "purpose": "office",
+   "area": 52.5,
+   "cover_high": 1,
+   "cover_low": 6,
+   "free_cover": 3,
+   "fill": 0.09
+  },
+  "greenscreen": {
+   "purpose": "greenscreen",
+   "area": 82.5,
+   "cover_high": 5,
+   "cover_low": 1,
+   "free_cover": 6,
+   "fill": 0.04
+  },
+  "edit": {
+   "purpose": "edit_suite",
+   "area": 82.5,
+   "cover_high": 2,
+   "cover_low": 8,
+   "free_cover": 4,
+   "fill": 0.08
+  },
+  "stairwell3": {
+   "purpose": "stairwell",
+   "area": 22.5,
+   "cover_high": 0,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "office3a": {
+   "purpose": "office",
+   "area": 52.5,
+   "cover_high": 1,
+   "cover_low": 7,
+   "free_cover": 3,
+   "fill": 0.1
+  },
+  "makeup": {
+   "purpose": "makeup",
+   "area": 82.5,
+   "cover_high": 1,
+   "cover_low": 2,
+   "free_cover": 0,
+   "fill": 0.04
+  },
+  "archive": {
+   "purpose": "archive",
+   "area": 82.5,
+   "cover_high": 6,
+   "cover_low": 3,
+   "free_cover": 1,
+   "fill": 0.05
+  },
+  "corridor3": {
+   "purpose": "corridor",
+   "area": 80.0,
+   "cover_high": 1,
+   "cover_low": 0,
+   "free_cover": 0,
+   "fill": 0.0
+  },
+  "wardrobe": {
+   "purpose": "wardrobe",
+   "area": 84,
+   "cover_high": 7,
+   "cover_low": 0,
+   "free_cover": 1,
+   "fill": 0.06
+  },
+  "server": {
+   "purpose": "server_room",
+   "area": 70,
+   "cover_high": 6,
+   "cover_low": 3,
+   "free_cover": 1,
+   "fill": 0.07
+  },
+  "office3b": {
+   "purpose": "office",
+   "area": 70,
+   "cover_high": 1,
+   "cover_low": 5,
+   "free_cover": 2,
+   "fill": 0.05
+  }
+ }
+}

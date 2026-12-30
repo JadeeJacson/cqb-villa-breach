@@ -1,0 +1,1949 @@
+{
+ "version": 1,
+ "doors": [
+  {
+   "id": "door.room.A11",
+   "kind": "room_back",
+   "room": "A11",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    0.0,
+    -0.1
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    0.05,
+    -0.75
+   ],
+   "ai_outer": [
+    1.75,
+    0.05,
+    0.75
+   ]
+  },
+  {
+   "id": "door.front.A11",
+   "kind": "room_front",
+   "room": "A11",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    0.0,
+    -1.22
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    0.05,
+    -1.4
+   ],
+   "ai_outer": [
+    8.61,
+    0.05,
+    -1.65
+   ]
+  },
+  {
+   "id": "door.room.A12",
+   "kind": "room_back",
+   "room": "A12",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    0.0,
+    -11.54
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    0.05,
+    -12.19
+   ],
+   "ai_outer": [
+    1.75,
+    0.05,
+    -10.69
+   ]
+  },
+  {
+   "id": "door.front.A12",
+   "kind": "room_front",
+   "room": "A12",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    0.0,
+    -12.66
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    0.05,
+    -12.84
+   ],
+   "ai_outer": [
+    8.61,
+    0.05,
+    -13.09
+   ]
+  },
+  {
+   "id": "door.room.A13",
+   "kind": "room_back",
+   "room": "A13",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    0.0,
+    -22.98
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    0.05,
+    -23.63
+   ],
+   "ai_outer": [
+    1.75,
+    0.05,
+    -22.13
+   ]
+  },
+  {
+   "id": "door.front.A13",
+   "kind": "room_front",
+   "room": "A13",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    0.0,
+    -24.1
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    0.05,
+    -24.28
+   ],
+   "ai_outer": [
+    8.61,
+    0.05,
+    -24.53
+   ]
+  },
+  {
+   "id": "door.room.A14",
+   "kind": "room_back",
+   "room": "A14",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    0.0,
+    -34.42
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    0.05,
+    -35.07
+   ],
+   "ai_outer": [
+    1.75,
+    0.05,
+    -33.57
+   ]
+  },
+  {
+   "id": "door.front.A14",
+   "kind": "room_front",
+   "room": "A14",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    0.0,
+    -35.54
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    0.05,
+    -35.72
+   ],
+   "ai_outer": [
+    8.61,
+    0.05,
+    -35.97
+   ]
+  },
+  {
+   "id": "door.room.A21",
+   "kind": "room_back",
+   "room": "A21",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    4.8,
+    -0.1
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    4.85,
+    -0.75
+   ],
+   "ai_outer": [
+    1.75,
+    4.85,
+    0.75
+   ]
+  },
+  {
+   "id": "door.front.A21",
+   "kind": "room_front",
+   "room": "A21",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    4.8,
+    -1.22
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    4.85,
+    -1.4
+   ],
+   "ai_outer": [
+    8.61,
+    4.85,
+    -1.65
+   ]
+  },
+  {
+   "id": "door.room.A22",
+   "kind": "room_back",
+   "room": "A22",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    4.8,
+    -11.54
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    4.85,
+    -12.19
+   ],
+   "ai_outer": [
+    1.75,
+    4.85,
+    -10.69
+   ]
+  },
+  {
+   "id": "door.front.A22",
+   "kind": "room_front",
+   "room": "A22",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    4.8,
+    -12.66
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    4.85,
+    -12.84
+   ],
+   "ai_outer": [
+    8.61,
+    4.85,
+    -13.09
+   ]
+  },
+  {
+   "id": "door.room.A23",
+   "kind": "room_back",
+   "room": "A23",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    4.8,
+    -22.98
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    4.85,
+    -23.63
+   ],
+   "ai_outer": [
+    1.75,
+    4.85,
+    -22.13
+   ]
+  },
+  {
+   "id": "door.front.A23",
+   "kind": "room_front",
+   "room": "A23",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    4.8,
+    -24.1
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    4.85,
+    -24.28
+   ],
+   "ai_outer": [
+    8.61,
+    4.85,
+    -24.53
+   ]
+  },
+  {
+   "id": "door.room.A24",
+   "kind": "room_back",
+   "room": "A24",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    4.8,
+    -34.42
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    4.85,
+    -35.07
+   ],
+   "ai_outer": [
+    1.75,
+    4.85,
+    -33.57
+   ]
+  },
+  {
+   "id": "door.front.A24",
+   "kind": "room_front",
+   "room": "A24",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    4.8,
+    -35.54
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    4.85,
+    -35.72
+   ],
+   "ai_outer": [
+    8.61,
+    4.85,
+    -35.97
+   ]
+  },
+  {
+   "id": "door.room.A31",
+   "kind": "room_back",
+   "room": "A31",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    8.4,
+    -0.1
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    8.45,
+    -0.75
+   ],
+   "ai_outer": [
+    1.75,
+    8.45,
+    0.75
+   ]
+  },
+  {
+   "id": "door.front.A31",
+   "kind": "room_front",
+   "room": "A31",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    8.4,
+    -1.22
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    8.45,
+    -1.4
+   ],
+   "ai_outer": [
+    8.61,
+    8.45,
+    -1.65
+   ]
+  },
+  {
+   "id": "door.room.A32",
+   "kind": "room_back",
+   "room": "A32",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    8.4,
+    -11.54
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    8.45,
+    -12.19
+   ],
+   "ai_outer": [
+    1.75,
+    8.45,
+    -10.69
+   ]
+  },
+  {
+   "id": "door.front.A32",
+   "kind": "room_front",
+   "room": "A32",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    8.4,
+    -12.66
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    8.45,
+    -12.84
+   ],
+   "ai_outer": [
+    8.61,
+    8.45,
+    -13.09
+   ]
+  },
+  {
+   "id": "door.room.A33",
+   "kind": "room_back",
+   "room": "A33",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    8.4,
+    -22.98
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    8.45,
+    -23.63
+   ],
+   "ai_outer": [
+    1.75,
+    8.45,
+    -22.13
+   ]
+  },
+  {
+   "id": "door.front.A33",
+   "kind": "room_front",
+   "room": "A33",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    8.4,
+    -24.1
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    8.45,
+    -24.28
+   ],
+   "ai_outer": [
+    8.61,
+    8.45,
+    -24.53
+   ]
+  },
+  {
+   "id": "door.room.A34",
+   "kind": "room_back",
+   "room": "A34",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    8.4,
+    -34.42
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    8.45,
+    -35.07
+   ],
+   "ai_outer": [
+    1.75,
+    8.45,
+    -33.57
+   ]
+  },
+  {
+   "id": "door.front.A34",
+   "kind": "room_front",
+   "room": "A34",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    8.4,
+    -35.54
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    8.45,
+    -35.72
+   ],
+   "ai_outer": [
+    8.61,
+    8.45,
+    -35.97
+   ]
+  },
+  {
+   "id": "door.room.A41",
+   "kind": "room_back",
+   "room": "A41",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    12.0,
+    -0.1
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    12.05,
+    -0.75
+   ],
+   "ai_outer": [
+    1.75,
+    12.05,
+    0.75
+   ]
+  },
+  {
+   "id": "door.front.A41",
+   "kind": "room_front",
+   "room": "A41",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    12.0,
+    -1.22
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    12.05,
+    -1.4
+   ],
+   "ai_outer": [
+    8.61,
+    12.05,
+    -1.65
+   ]
+  },
+  {
+   "id": "door.room.A42",
+   "kind": "room_back",
+   "room": "A42",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    12.0,
+    -11.54
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    12.05,
+    -12.19
+   ],
+   "ai_outer": [
+    1.75,
+    12.05,
+    -10.69
+   ]
+  },
+  {
+   "id": "door.front.A42",
+   "kind": "room_front",
+   "room": "A42",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    12.0,
+    -12.66
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    12.05,
+    -12.84
+   ],
+   "ai_outer": [
+    8.61,
+    12.05,
+    -13.09
+   ]
+  },
+  {
+   "id": "door.room.A43",
+   "kind": "room_back",
+   "room": "A43",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    12.0,
+    -22.98
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    12.05,
+    -23.63
+   ],
+   "ai_outer": [
+    1.75,
+    12.05,
+    -22.13
+   ]
+  },
+  {
+   "id": "door.front.A43",
+   "kind": "room_front",
+   "room": "A43",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    12.0,
+    -24.1
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    12.05,
+    -24.28
+   ],
+   "ai_outer": [
+    8.61,
+    12.05,
+    -24.53
+   ]
+  },
+  {
+   "id": "door.room.A44",
+   "kind": "room_back",
+   "room": "A44",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    1.3,
+    12.0,
+    -34.42
+   ],
+   "width": 0.9,
+   "rot_y": -0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    1.75,
+    12.05,
+    -35.07
+   ],
+   "ai_outer": [
+    1.75,
+    12.05,
+    -33.57
+   ]
+  },
+  {
+   "id": "door.front.A44",
+   "kind": "room_front",
+   "room": "A44",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    8.07,
+    12.0,
+    -35.54
+   ],
+   "width": 0.86,
+   "rot_y": 90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    6.9,
+    12.05,
+    -35.72
+   ],
+   "ai_outer": [
+    8.61,
+    12.05,
+    -35.97
+   ]
+  },
+  {
+   "id": "door.room.B11",
+   "kind": "room_back",
+   "room": "B11",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    0.0,
+    -41.14
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    0.05,
+    -40.49
+   ],
+   "ai_outer": [
+    45.33,
+    0.05,
+    -41.99
+   ]
+  },
+  {
+   "id": "door.front.B11",
+   "kind": "room_front",
+   "room": "B11",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    0.0,
+    -40.02
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    0.05,
+    -39.84
+   ],
+   "ai_outer": [
+    38.47,
+    0.05,
+    -39.59
+   ]
+  },
+  {
+   "id": "door.room.B12",
+   "kind": "room_back",
+   "room": "B12",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    0.0,
+    -29.7
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    0.05,
+    -29.05
+   ],
+   "ai_outer": [
+    45.33,
+    0.05,
+    -30.55
+   ]
+  },
+  {
+   "id": "door.front.B12",
+   "kind": "room_front",
+   "room": "B12",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    0.0,
+    -28.58
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    0.05,
+    -28.4
+   ],
+   "ai_outer": [
+    38.47,
+    0.05,
+    -28.15
+   ]
+  },
+  {
+   "id": "door.room.B13",
+   "kind": "room_back",
+   "room": "B13",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    0.0,
+    -18.26
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    0.05,
+    -17.61
+   ],
+   "ai_outer": [
+    45.33,
+    0.05,
+    -19.11
+   ]
+  },
+  {
+   "id": "door.front.B13",
+   "kind": "room_front",
+   "room": "B13",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    0.0,
+    -17.14
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    0.05,
+    -16.96
+   ],
+   "ai_outer": [
+    38.47,
+    0.05,
+    -16.71
+   ]
+  },
+  {
+   "id": "door.room.B14",
+   "kind": "room_back",
+   "room": "B14",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    0.0,
+    -6.82
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    0.05,
+    -6.17
+   ],
+   "ai_outer": [
+    45.33,
+    0.05,
+    -7.67
+   ]
+  },
+  {
+   "id": "door.front.B14",
+   "kind": "room_front",
+   "room": "B14",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    0.0,
+    -5.7
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    0.05,
+    -5.52
+   ],
+   "ai_outer": [
+    38.47,
+    0.05,
+    -5.27
+   ]
+  },
+  {
+   "id": "door.room.B21",
+   "kind": "room_back",
+   "room": "B21",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    4.8,
+    -41.14
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    4.85,
+    -40.49
+   ],
+   "ai_outer": [
+    45.33,
+    4.85,
+    -41.99
+   ]
+  },
+  {
+   "id": "door.front.B21",
+   "kind": "room_front",
+   "room": "B21",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    4.8,
+    -40.02
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    4.85,
+    -39.84
+   ],
+   "ai_outer": [
+    38.47,
+    4.85,
+    -39.59
+   ]
+  },
+  {
+   "id": "door.room.B22",
+   "kind": "room_back",
+   "room": "B22",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    4.8,
+    -29.7
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    4.85,
+    -29.05
+   ],
+   "ai_outer": [
+    45.33,
+    4.85,
+    -30.55
+   ]
+  },
+  {
+   "id": "door.front.B22",
+   "kind": "room_front",
+   "room": "B22",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    4.8,
+    -28.58
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    4.85,
+    -28.4
+   ],
+   "ai_outer": [
+    38.47,
+    4.85,
+    -28.15
+   ]
+  },
+  {
+   "id": "door.room.B23",
+   "kind": "room_back",
+   "room": "B23",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    4.8,
+    -18.26
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    4.85,
+    -17.61
+   ],
+   "ai_outer": [
+    45.33,
+    4.85,
+    -19.11
+   ]
+  },
+  {
+   "id": "door.front.B23",
+   "kind": "room_front",
+   "room": "B23",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    4.8,
+    -17.14
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    4.85,
+    -16.96
+   ],
+   "ai_outer": [
+    38.47,
+    4.85,
+    -16.71
+   ]
+  },
+  {
+   "id": "door.room.B24",
+   "kind": "room_back",
+   "room": "B24",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    4.8,
+    -6.82
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    4.85,
+    -6.17
+   ],
+   "ai_outer": [
+    45.33,
+    4.85,
+    -7.67
+   ]
+  },
+  {
+   "id": "door.front.B24",
+   "kind": "room_front",
+   "room": "B24",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    4.8,
+    -5.7
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    4.85,
+    -5.52
+   ],
+   "ai_outer": [
+    38.47,
+    4.85,
+    -5.27
+   ]
+  },
+  {
+   "id": "door.room.B31",
+   "kind": "room_back",
+   "room": "B31",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    8.4,
+    -41.14
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    8.45,
+    -40.49
+   ],
+   "ai_outer": [
+    45.33,
+    8.45,
+    -41.99
+   ]
+  },
+  {
+   "id": "door.front.B31",
+   "kind": "room_front",
+   "room": "B31",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    8.4,
+    -40.02
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    8.45,
+    -39.84
+   ],
+   "ai_outer": [
+    38.47,
+    8.45,
+    -39.59
+   ]
+  },
+  {
+   "id": "door.room.B32",
+   "kind": "room_back",
+   "room": "B32",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    8.4,
+    -29.7
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    8.45,
+    -29.05
+   ],
+   "ai_outer": [
+    45.33,
+    8.45,
+    -30.55
+   ]
+  },
+  {
+   "id": "door.front.B32",
+   "kind": "room_front",
+   "room": "B32",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    8.4,
+    -28.58
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    8.45,
+    -28.4
+   ],
+   "ai_outer": [
+    38.47,
+    8.45,
+    -28.15
+   ]
+  },
+  {
+   "id": "door.room.B33",
+   "kind": "room_back",
+   "room": "B33",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    8.4,
+    -18.26
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    8.45,
+    -17.61
+   ],
+   "ai_outer": [
+    45.33,
+    8.45,
+    -19.11
+   ]
+  },
+  {
+   "id": "door.front.B33",
+   "kind": "room_front",
+   "room": "B33",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    8.4,
+    -17.14
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    8.45,
+    -16.96
+   ],
+   "ai_outer": [
+    38.47,
+    8.45,
+    -16.71
+   ]
+  },
+  {
+   "id": "door.room.B34",
+   "kind": "room_back",
+   "room": "B34",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    8.4,
+    -6.82
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    8.45,
+    -6.17
+   ],
+   "ai_outer": [
+    45.33,
+    8.45,
+    -7.67
+   ]
+  },
+  {
+   "id": "door.front.B34",
+   "kind": "room_front",
+   "room": "B34",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    8.4,
+    -5.7
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    8.45,
+    -5.52
+   ],
+   "ai_outer": [
+    38.47,
+    8.45,
+    -5.27
+   ]
+  },
+  {
+   "id": "door.room.B41",
+   "kind": "room_back",
+   "room": "B41",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    12.0,
+    -41.14
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    12.05,
+    -40.49
+   ],
+   "ai_outer": [
+    45.33,
+    12.05,
+    -41.99
+   ]
+  },
+  {
+   "id": "door.front.B41",
+   "kind": "room_front",
+   "room": "B41",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    12.0,
+    -40.02
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    12.05,
+    -39.84
+   ],
+   "ai_outer": [
+    38.47,
+    12.05,
+    -39.59
+   ]
+  },
+  {
+   "id": "door.room.B42",
+   "kind": "room_back",
+   "room": "B42",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    12.0,
+    -29.7
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    12.05,
+    -29.05
+   ],
+   "ai_outer": [
+    45.33,
+    12.05,
+    -30.55
+   ]
+  },
+  {
+   "id": "door.front.B42",
+   "kind": "room_front",
+   "room": "B42",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    12.0,
+    -28.58
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    12.05,
+    -28.4
+   ],
+   "ai_outer": [
+    38.47,
+    12.05,
+    -28.15
+   ]
+  },
+  {
+   "id": "door.room.B43",
+   "kind": "room_back",
+   "room": "B43",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    12.0,
+    -18.26
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    12.05,
+    -17.61
+   ],
+   "ai_outer": [
+    45.33,
+    12.05,
+    -19.11
+   ]
+  },
+  {
+   "id": "door.front.B43",
+   "kind": "room_front",
+   "room": "B43",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    12.0,
+    -17.14
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    12.05,
+    -16.96
+   ],
+   "ai_outer": [
+    38.47,
+    12.05,
+    -16.71
+   ]
+  },
+  {
+   "id": "door.room.B44",
+   "kind": "room_back",
+   "room": "B44",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    45.78,
+    12.0,
+    -6.82
+   ],
+   "width": 0.9,
+   "rot_y": 180.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    45.33,
+    12.05,
+    -6.17
+   ],
+   "ai_outer": [
+    45.33,
+    12.05,
+    -7.67
+   ]
+  },
+  {
+   "id": "door.front.B44",
+   "kind": "room_front",
+   "room": "B44",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    39.01,
+    12.0,
+    -5.7
+   ],
+   "width": 0.86,
+   "rot_y": -90.0,
+   "open_sign": -1.0,
+   "locked": false,
+   "height": 2.07,
+   "ai_inner": [
+    40.18,
+    12.05,
+    -5.52
+   ],
+   "ai_outer": [
+    38.47,
+    12.05,
+    -5.27
+   ]
+  },
+  {
+   "id": "door.tower.A1",
+   "kind": "tower",
+   "room": "tower_A",
+   "floor": 1,
+   "wing": "A",
+   "hinge": [
+    9.44,
+    0.0,
+    2.41
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": true,
+   "height": 2.1,
+   "ai_inner": [
+    10.12,
+    0.05,
+    3.01
+   ],
+   "ai_outer": [
+    10.12,
+    0.05,
+    1.51
+   ]
+  },
+  {
+   "id": "door.tower.A2",
+   "kind": "tower",
+   "room": "tower_A",
+   "floor": 2,
+   "wing": "A",
+   "hinge": [
+    9.44,
+    4.8,
+    2.41
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    10.12,
+    4.85,
+    3.01
+   ],
+   "ai_outer": [
+    10.12,
+    4.85,
+    1.51
+   ]
+  },
+  {
+   "id": "door.tower.A3",
+   "kind": "tower",
+   "room": "tower_A",
+   "floor": 3,
+   "wing": "A",
+   "hinge": [
+    9.44,
+    8.4,
+    2.41
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    10.12,
+    8.45,
+    3.01
+   ],
+   "ai_outer": [
+    10.12,
+    8.45,
+    1.51
+   ]
+  },
+  {
+   "id": "door.tower.A4",
+   "kind": "tower",
+   "room": "tower_A",
+   "floor": 4,
+   "wing": "A",
+   "hinge": [
+    9.44,
+    12.0,
+    2.41
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    10.12,
+    12.05,
+    3.01
+   ],
+   "ai_outer": [
+    10.12,
+    12.05,
+    1.51
+   ]
+  },
+  {
+   "id": "door.tower.B1",
+   "kind": "tower",
+   "room": "tower_B",
+   "floor": 1,
+   "wing": "B",
+   "hinge": [
+    36.28,
+    0.0,
+    -43.59
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": true,
+   "height": 2.1,
+   "ai_inner": [
+    36.96,
+    0.05,
+    -44.19
+   ],
+   "ai_outer": [
+    36.96,
+    0.05,
+    -42.69
+   ]
+  },
+  {
+   "id": "door.tower.B2",
+   "kind": "tower",
+   "room": "tower_B",
+   "floor": 2,
+   "wing": "B",
+   "hinge": [
+    36.28,
+    4.8,
+    -43.59
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    36.96,
+    4.85,
+    -44.19
+   ],
+   "ai_outer": [
+    36.96,
+    4.85,
+    -42.69
+   ]
+  },
+  {
+   "id": "door.tower.B3",
+   "kind": "tower",
+   "room": "tower_B",
+   "floor": 3,
+   "wing": "B",
+   "hinge": [
+    36.28,
+    8.4,
+    -43.59
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    36.96,
+    8.45,
+    -44.19
+   ],
+   "ai_outer": [
+    36.96,
+    8.45,
+    -42.69
+   ]
+  },
+  {
+   "id": "door.tower.B4",
+   "kind": "tower",
+   "room": "tower_B",
+   "floor": 4,
+   "wing": "B",
+   "hinge": [
+    36.28,
+    12.0,
+    -43.59
+   ],
+   "width": 1.36,
+   "rot_y": 0.0,
+   "open_sign": 1.0,
+   "locked": false,
+   "height": 2.1,
+   "ai_inner": [
+    36.96,
+    12.05,
+    -44.19
+   ],
+   "ai_outer": [
+    36.96,
+    12.05,
+    -42.69
+   ]
+  }
+ ]
+}

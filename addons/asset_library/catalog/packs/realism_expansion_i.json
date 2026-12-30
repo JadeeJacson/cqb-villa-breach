@@ -1,0 +1,3478 @@
+{
+  "version": 1,
+  "pack": "realism_expansion_i",
+  "materials": [],
+  "kinds": {
+    "rolling_tool_cabinet_closed_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.7,
+        0.87,
+        0.5325
+      ],
+      "mass": 25,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/rolling_tool_cabinet_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/rolling_tool_cabinet_closed_real_lod1.gltf",
+              "distance": 4.35
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/rolling_tool_cabinet_closed_real_lod2.gltf",
+              "distance": 10.44
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.035,
+            0.09,
+            0.09
+          ],
+          "pos": [
+            -0.285,
+            0.045,
+            0.17875
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.05849999934434891,
+            0.02
+          ],
+          "pos": [
+            -0.285,
+            0.07425,
+            0.17875
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.09,
+            0.09
+          ],
+          "pos": [
+            -0.285,
+            0.045,
+            -0.21125
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.05849999934434891,
+            0.02
+          ],
+          "pos": [
+            -0.285,
+            0.07425,
+            -0.21125
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.09,
+            0.09
+          ],
+          "pos": [
+            0.285,
+            0.045,
+            0.17875
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.05849999934434891,
+            0.02
+          ],
+          "pos": [
+            0.285,
+            0.07425,
+            0.17875
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.09,
+            0.09
+          ],
+          "pos": [
+            0.285,
+            0.045,
+            -0.21125
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.05849999934434891,
+            0.02
+          ],
+          "pos": [
+            0.285,
+            0.07425,
+            -0.21125
+          ]
+        },
+        {
+          "box": [
+            0.68,
+            0.72,
+            0.48
+          ],
+          "pos": [
+            0.0,
+            0.48,
+            -0.01625
+          ]
+        },
+        {
+          "box": [
+            0.6,
+            0.1,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.22,
+            0.23275
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.014,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.24,
+            0.25375
+          ]
+        },
+        {
+          "box": [
+            0.6,
+            0.1,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.36,
+            0.23275
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.014,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.38,
+            0.25375
+          ]
+        },
+        {
+          "box": [
+            0.6,
+            0.1,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.5,
+            0.23275
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.014,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.52,
+            0.25375
+          ]
+        },
+        {
+          "box": [
+            0.6,
+            0.1,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.64,
+            0.23275
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.014,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.66,
+            0.25375
+          ]
+        },
+        {
+          "box": [
+            0.6,
+            0.1,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.76,
+            0.23275
+          ]
+        },
+        {
+          "box": [
+            0.38,
+            0.014,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.78,
+            0.25375
+          ]
+        },
+        {
+          "box": [
+            0.7,
+            0.03,
+            0.5
+          ],
+          "pos": [
+            0.0,
+            0.855,
+            -0.01625
+          ]
+        }
+      ],
+      "friction": 0.12,
+      "surfaces": [
+        {
+          "y": 0.87,
+          "rect": [
+            -0.35,
+            0.35,
+            -0.26625,
+            0.23375
+          ]
+        }
+      ]
+    },
+    "portable_workmate_bench_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.9,
+        0.7885,
+        0.6125
+      ],
+      "mass": 12,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/portable_workmate_bench_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/portable_workmate_bench_real_lod1.gltf",
+              "distance": 4.5
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/portable_workmate_bench_real_lod2.gltf",
+              "distance": 10.8
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.036,
+            0.7549999952316284,
+            0.036
+          ],
+          "pos": [
+            -0.39,
+            0.3775,
+            0.20375
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7549999952316284,
+            0.036
+          ],
+          "pos": [
+            -0.39,
+            0.3775,
+            -0.25625
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7549999952316284,
+            0.036
+          ],
+          "pos": [
+            0.39,
+            0.3775,
+            0.20375
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.7549999952316284,
+            0.036
+          ],
+          "pos": [
+            0.39,
+            0.3775,
+            -0.25625
+          ]
+        },
+        {
+          "box": [
+            0.9,
+            0.04,
+            0.56
+          ],
+          "pos": [
+            0.0,
+            0.765,
+            -0.02625
+          ]
+        },
+        {
+          "box": [
+            0.028,
+            0.5200000405311584,
+            0.4399999976158142
+          ],
+          "pos": [
+            -0.35,
+            0.445,
+            -0.02625
+          ]
+        },
+        {
+          "box": [
+            0.028,
+            0.5200000405311584,
+            0.4399999976158142
+          ],
+          "pos": [
+            0.35,
+            0.445,
+            -0.02625
+          ]
+        },
+        {
+          "box": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "pos": [
+            -0.25,
+            0.735,
+            0.28375
+          ]
+        },
+        {
+          "box": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "pos": [
+            0.25,
+            0.735,
+            0.28375
+          ]
+        }
+      ],
+      "surfaces": [
+        {
+          "y": 0.785,
+          "rect": [
+            -0.45,
+            0.45,
+            -0.30625,
+            0.25375
+          ]
+        }
+      ]
+    },
+    "folding_sawhorse_pair_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.72,
+        0.70177,
+        0.89497
+      ],
+      "mass": 8,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/folding_sawhorse_pair_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/folding_sawhorse_pair_real_lod1.gltf",
+              "distance": 4.47485
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/folding_sawhorse_pair_real_lod2.gltf",
+              "distance": 10.739640000000001
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.72,
+            0.065,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.669271,
+            0.27
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1599999964237213
+          ],
+          "pos": [
+            -0.25,
+            0.331771,
+            0.35
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1600000113248825
+          ],
+          "pos": [
+            -0.25,
+            0.331771,
+            0.19
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1599999964237213
+          ],
+          "pos": [
+            0.25,
+            0.331771,
+            0.35
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1600000113248825
+          ],
+          "pos": [
+            0.25,
+            0.331771,
+            0.19
+          ]
+        },
+        {
+          "box": [
+            0.5,
+            0.024,
+            0.024
+          ],
+          "pos": [
+            0.0,
+            0.239271,
+            0.27
+          ]
+        },
+        {
+          "box": [
+            0.72,
+            0.065,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.669271,
+            -0.27
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1600000113248825
+          ],
+          "pos": [
+            -0.25,
+            0.331771,
+            -0.19
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1599999964237213
+          ],
+          "pos": [
+            -0.25,
+            0.331771,
+            -0.35
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1600000113248825
+          ],
+          "pos": [
+            0.25,
+            0.331771,
+            -0.19
+          ]
+        },
+        {
+          "box": [
+            0.036,
+            0.6550000309944153,
+            0.1599999964237213
+          ],
+          "pos": [
+            0.25,
+            0.331771,
+            -0.35
+          ]
+        },
+        {
+          "box": [
+            0.5,
+            0.024,
+            0.024
+          ],
+          "pos": [
+            0.0,
+            0.239271,
+            -0.27
+          ]
+        }
+      ]
+    },
+    "low_mechanic_creeper_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.42,
+        0.1625,
+        0.82
+      ],
+      "mass": 4,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/low_mechanic_creeper_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/low_mechanic_creeper_real_lod1.gltf",
+              "distance": 4.1
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/low_mechanic_creeper_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.035,
+            0.054,
+            0.054
+          ],
+          "pos": [
+            -0.155,
+            0.027,
+            0.345
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.035099998116493225,
+            0.02
+          ],
+          "pos": [
+            -0.155,
+            0.04455,
+            0.345
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.054,
+            0.054
+          ],
+          "pos": [
+            -0.155,
+            0.027,
+            -0.345
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.035099998116493225,
+            0.02
+          ],
+          "pos": [
+            -0.155,
+            0.04455,
+            -0.345
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.054,
+            0.054
+          ],
+          "pos": [
+            0.155,
+            0.027,
+            0.345
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.035099998116493225,
+            0.02
+          ],
+          "pos": [
+            0.155,
+            0.04455,
+            0.345
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.054,
+            0.054
+          ],
+          "pos": [
+            0.155,
+            0.027,
+            -0.345
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.035099998116493225,
+            0.02
+          ],
+          "pos": [
+            0.155,
+            0.04455,
+            -0.345
+          ]
+        },
+        {
+          "box": [
+            0.42,
+            0.035,
+            0.82
+          ],
+          "pos": [
+            0.0,
+            0.075,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.36,
+            0.035,
+            0.63
+          ],
+          "pos": [
+            0.0,
+            0.105,
+            0.05
+          ]
+        },
+        {
+          "box": [
+            0.33,
+            0.065,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.13,
+            -0.32
+          ]
+        }
+      ]
+    },
+    "tool_tote_open_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.4,
+        0.324,
+        0.22
+      ],
+      "mass": 1,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/tool_tote_open_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/tool_tote_open_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/tool_tote_open_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.4,
+            0.012,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.006,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.17,
+            0.22
+          ],
+          "pos": [
+            -0.194,
+            0.085,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.17,
+            0.22
+          ],
+          "pos": [
+            0.194,
+            0.085,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.4,
+            0.17,
+            0.012
+          ],
+          "pos": [
+            0.0,
+            0.085,
+            0.104
+          ]
+        },
+        {
+          "box": [
+            0.4,
+            0.17,
+            0.012
+          ],
+          "pos": [
+            0.0,
+            0.085,
+            -0.104
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.18,
+            0.018
+          ],
+          "pos": [
+            -0.18,
+            0.23,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.18,
+            0.018
+          ],
+          "pos": [
+            0.18,
+            0.23,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.36000001430511475,
+            0.028,
+            0.028
+          ],
+          "pos": [
+            0.0,
+            0.31,
+            0.0
+          ]
+        }
+      ]
+    },
+    "wall_tool_shadowboard_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.8,
+        0.6,
+        0.0825
+      ],
+      "mass": 5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/wall_tool_shadowboard_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/wall_tool_shadowboard_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/wall_tool_shadowboard_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.8,
+            0.6,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.3,
+            -0.02875
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.01,
+            0.054999999701976776
+          ],
+          "pos": [
+            -0.25,
+            0.36,
+            0.01375
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.01,
+            0.054999999701976776
+          ],
+          "pos": [
+            0.05,
+            0.36,
+            0.01375
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.01,
+            0.054999999701976776
+          ],
+          "pos": [
+            0.25,
+            0.36,
+            0.01375
+          ]
+        }
+      ]
+    },
+    "bench_vise_closed_real": {
+      "tier": "fixed",
+      "mount": "surface",
+      "size": [
+        0.22,
+        0.2075,
+        0.253
+      ],
+      "mass": 5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/bench_vise_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bench_vise_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bench_vise_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.22,
+            0.05,
+            0.17
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            -0.0415
+          ]
+        },
+        {
+          "box": [
+            0.15,
+            0.13,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.1,
+            -0.0415
+          ]
+        },
+        {
+          "box": [
+            0.18,
+            0.055,
+            0.035
+          ],
+          "pos": [
+            0.0,
+            0.18,
+            -0.0015
+          ]
+        },
+        {
+          "box": [
+            0.18,
+            0.055,
+            0.035
+          ],
+          "pos": [
+            0.0,
+            0.18,
+            -0.0815
+          ]
+        },
+        {
+          "box": [
+            0.028,
+            0.028,
+            0.19999998807907104
+          ],
+          "pos": [
+            0.0,
+            0.1,
+            0.0185
+          ]
+        },
+        {
+          "box": [
+            0.20000000298023224,
+            0.016,
+            0.016
+          ],
+          "pos": [
+            0.0,
+            0.1,
+            0.1185
+          ]
+        }
+      ]
+    },
+    "portable_cable_reel_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.234,
+        0.29497,
+        0.26
+      ],
+      "mass": 2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/portable_cable_reel_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/portable_cable_reel_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/portable_cable_reel_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.02,
+            0.26,
+            0.26
+          ],
+          "pos": [
+            -0.11,
+            0.137972,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.26,
+            0.26
+          ],
+          "pos": [
+            0.11,
+            0.137972,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.2,
+            0.21,
+            0.21
+          ],
+          "pos": [
+            0.0,
+            0.137972,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.024,
+            0.13500000536441803,
+            0.11999999731779099
+          ],
+          "pos": [
+            -0.1,
+            0.075472,
+            0.06
+          ]
+        },
+        {
+          "box": [
+            0.024,
+            0.13500000536441803,
+            0.11999999731779099
+          ],
+          "pos": [
+            0.1,
+            0.075472,
+            0.06
+          ]
+        },
+        {
+          "box": [
+            0.20000000298023224,
+            0.024,
+            0.024
+          ],
+          "pos": [
+            0.0,
+            0.282972,
+            0.0
+          ]
+        }
+      ]
+    },
+    "cordless_drill_body_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.095,
+        0.1725,
+        0.2225
+      ],
+      "mass": 1.4,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/cordless_drill_body_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/cordless_drill_body_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/cordless_drill_body_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.085,
+            0.085,
+            0.16
+          ],
+          "pos": [
+            0.0,
+            0.13,
+            -0.03125
+          ]
+        },
+        {
+          "box": [
+            0.064,
+            0.064,
+            0.065
+          ],
+          "pos": [
+            0.0,
+            0.13,
+            0.07875
+          ]
+        },
+        {
+          "box": [
+            0.055,
+            0.105,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.067,
+            -0.06625
+          ]
+        },
+        {
+          "box": [
+            0.095,
+            0.036,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.018,
+            -0.05125
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.018,
+            0.012
+          ],
+          "pos": [
+            0.0,
+            0.094,
+            -0.02025
+          ]
+        }
+      ]
+    },
+    "cordless_battery_pack_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.09,
+        0.0685,
+        0.1
+      ],
+      "mass": 0.5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/cordless_battery_pack_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/cordless_battery_pack_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/cordless_battery_pack_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.09,
+            0.052,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.026,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.052,
+            0.014,
+            0.075
+          ],
+          "pos": [
+            0.0,
+            0.059,
+            0.0
+          ]
+        }
+      ]
+    },
+    "socket_set_case_closed_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.302,
+        0.15502,
+        0.22
+      ],
+      "mass": 1.6,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/socket_set_case_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/socket_set_case_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/socket_set_case_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.3,
+            0.065,
+            0.21
+          ],
+          "pos": [
+            0.0,
+            0.0325,
+            -0.004
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.03,
+            0.012
+          ],
+          "pos": [
+            -0.1,
+            0.038,
+            0.104
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.03,
+            0.012
+          ],
+          "pos": [
+            0.1,
+            0.038,
+            0.104
+          ]
+        }
+      ]
+    },
+    "ratchet_handle_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.054,
+        0.039,
+        0.272
+      ],
+      "mass": 0.3,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/ratchet_handle_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/ratchet_handle_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/ratchet_handle_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.02,
+            0.02,
+            0.17499999701976776
+          ],
+          "pos": [
+            0.0,
+            0.014,
+            0.0035
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.028,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.014,
+            0.076
+          ]
+        },
+        {
+          "box": [
+            0.054,
+            0.025,
+            0.054
+          ],
+          "pos": [
+            0.0,
+            0.016,
+            -0.109
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.012,
+            0.012
+          ],
+          "pos": [
+            0.0,
+            0.033,
+            -0.109
+          ]
+        }
+      ]
+    },
+    "allen_key_folded_set_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.1,
+        0.0327,
+        0.0334
+      ],
+      "mass": 0.15,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/allen_key_folded_set_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/allen_key_folded_set_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/allen_key_folded_set_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.1,
+            0.026,
+            0.033
+          ],
+          "pos": [
+            0.0,
+            0.013,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.08500000089406967,
+            0.0054,
+            0.0054
+          ],
+          "pos": [
+            -0.0025,
+            0.03,
+            0.014
+          ]
+        },
+        {
+          "box": [
+            0.08500000089406967,
+            0.0054,
+            0.0054
+          ],
+          "pos": [
+            -0.0025,
+            0.03,
+            0.007
+          ]
+        },
+        {
+          "box": [
+            0.08500000089406967,
+            0.0054,
+            0.0054
+          ],
+          "pos": [
+            -0.0025,
+            0.03,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.08500000089406967,
+            0.0054,
+            0.0054
+          ],
+          "pos": [
+            -0.0025,
+            0.03,
+            -0.007
+          ]
+        },
+        {
+          "box": [
+            0.08500000089406967,
+            0.0054,
+            0.0054
+          ],
+          "pos": [
+            -0.0025,
+            0.03,
+            -0.014
+          ]
+        }
+      ]
+    },
+    "steel_claw_hammer_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.144,
+        0.05,
+        0.2875
+      ],
+      "mass": 0.6,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/steel_claw_hammer_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/steel_claw_hammer_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/steel_claw_hammer_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.033,
+            0.035,
+            0.17
+          ],
+          "pos": [
+            0.0,
+            0.02,
+            0.05875
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.018,
+            0.17000000178813934
+          ],
+          "pos": [
+            0.0,
+            0.023,
+            -0.04125
+          ]
+        },
+        {
+          "box": [
+            0.12,
+            0.05,
+            0.045
+          ],
+          "pos": [
+            -0.012,
+            0.025,
+            -0.12125
+          ]
+        },
+        {
+          "box": [
+            0.014,
+            0.014,
+            0.044999994337558746
+          ],
+          "pos": [
+            0.045,
+            0.018,
+            -0.10375
+          ]
+        },
+        {
+          "box": [
+            0.014,
+            0.014,
+            0.044999994337558746
+          ],
+          "pos": [
+            0.065,
+            0.018,
+            -0.10375
+          ]
+        }
+      ]
+    },
+    "bent_nose_pliers_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.07383,
+        0.03562,
+        0.20669
+      ],
+      "mass": 0.25,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/bent_nose_pliers_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bent_nose_pliers_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bent_nose_pliers_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.018,
+            0.018,
+            0.11500000208616257
+          ],
+          "pos": [
+            -0.02,
+            0.009,
+            0.044606
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.012,
+            0.06499999761581421
+          ],
+          "pos": [
+            -0.011,
+            0.011,
+            -0.045394
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.020999999716877937,
+            0.02199999988079071
+          ],
+          "pos": [
+            -0.01,
+            0.0215,
+            -0.088894
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.018,
+            0.11500000208616257
+          ],
+          "pos": [
+            0.02,
+            0.009,
+            0.044606
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.012,
+            0.06499999761581421
+          ],
+          "pos": [
+            0.011,
+            0.011,
+            -0.045394
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.020999999716877937,
+            0.02199999988079071
+          ],
+          "pos": [
+            0.01,
+            0.0215,
+            -0.088894
+          ]
+        },
+        {
+          "box": [
+            0.07,
+            0.03,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.01,
+            0.002106
+          ]
+        }
+      ]
+    },
+    "utility_knife_retracted_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.035,
+        0.0305,
+        0.145
+      ],
+      "mass": 0.08,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/utility_knife_retracted_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/utility_knife_retracted_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/utility_knife_retracted_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.035,
+            0.024,
+            0.145
+          ],
+          "pos": [
+            0.0,
+            0.012,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.008,
+            0.003,
+            0.004
+          ],
+          "pos": [
+            0.0,
+            0.012,
+            -0.069
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.007,
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.027,
+            0.02
+          ]
+        }
+      ]
+    },
+    "torpedo_spirit_level_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.23,
+        0.043,
+        0.035
+      ],
+      "mass": 0.18,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/torpedo_spirit_level_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/torpedo_spirit_level_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/torpedo_spirit_level_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.23,
+            0.034,
+            0.035
+          ],
+          "pos": [
+            0.0,
+            0.017,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.055,
+            0.005,
+            0.027
+          ],
+          "pos": [
+            0.0,
+            0.036,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.044,
+            0.006,
+            0.014
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.004,
+            0.027
+          ],
+          "pos": [
+            -0.085,
+            0.036,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.004,
+            0.027
+          ],
+          "pos": [
+            0.085,
+            0.036,
+            0.0
+          ]
+        }
+      ]
+    },
+    "steel_tape_measure_closed_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.065,
+        0.063,
+        0.0395
+      ],
+      "mass": 0.14,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/steel_tape_measure_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/steel_tape_measure_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/steel_tape_measure_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.065,
+            0.058,
+            0.034
+          ],
+          "pos": [
+            0.0,
+            0.029,
+            -0.00275
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.01,
+            0.007
+          ],
+          "pos": [
+            0.0,
+            0.012,
+            0.01625
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.008,
+            0.014
+          ],
+          "pos": [
+            0.0,
+            0.059,
+            0.00725
+          ]
+        }
+      ]
+    },
+    "compact_digital_multimeter_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.075,
+        0.053,
+        0.145
+      ],
+      "mass": 0.25,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/compact_digital_multimeter_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/compact_digital_multimeter_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/compact_digital_multimeter_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.075,
+            0.04,
+            0.145
+          ],
+          "pos": [
+            0.0,
+            0.02,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.055,
+            0.003,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.042,
+            -0.041
+          ]
+        },
+        {
+          "box": [
+            0.003,
+            0.002,
+            0.018
+          ],
+          "pos": [
+            0.0,
+            0.052,
+            0.003
+          ]
+        }
+      ]
+    },
+    "test_leads_coiled_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.12188,
+        0.0156,
+        0.1305
+      ],
+      "mass": 0.05,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/test_leads_coiled_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/test_leads_coiled_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/test_leads_coiled_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.012,
+            0.012,
+            0.085
+          ],
+          "pos": [
+            -0.024941,
+            0.006,
+            -0.02275
+          ]
+        },
+        {
+          "box": [
+            0.012,
+            0.012,
+            0.085
+          ],
+          "pos": [
+            0.025059,
+            0.006,
+            -0.02275
+          ]
+        },
+        {
+          "box": [
+            0.13,
+            0.028,
+            0.18
+          ],
+          "pos": [
+            5.9e-05,
+            0.012,
+            0.02225
+          ]
+        }
+      ]
+    },
+    "spring_clamp_pair_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.11773,
+        0.019,
+        0.09437
+      ],
+      "mass": 0.15,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/spring_clamp_pair_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/spring_clamp_pair_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/spring_clamp_pair_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.017000000923871994,
+            0.014,
+            0.08500000089406967
+          ],
+          "pos": [
+            -0.0435,
+            0.0085,
+            0.003314
+          ]
+        },
+        {
+          "box": [
+            0.017000000923871994,
+            0.014,
+            0.08500000089406967
+          ],
+          "pos": [
+            -0.0365,
+            0.0085,
+            0.003314
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.019,
+            0.016
+          ],
+          "pos": [
+            -0.04,
+            0.0095,
+            -0.039186
+          ]
+        },
+        {
+          "box": [
+            0.017000000923871994,
+            0.014,
+            0.08500000089406967
+          ],
+          "pos": [
+            0.0365,
+            0.0085,
+            0.003314
+          ]
+        },
+        {
+          "box": [
+            0.017000000923871994,
+            0.014,
+            0.08500000089406967
+          ],
+          "pos": [
+            0.0435,
+            0.0085,
+            0.003314
+          ]
+        },
+        {
+          "box": [
+            0.025,
+            0.019,
+            0.016
+          ],
+          "pos": [
+            0.04,
+            0.0095,
+            -0.039186
+          ]
+        },
+        {
+          "box": [
+            0.12,
+            0.026,
+            0.11
+          ],
+          "pos": [
+            0.0,
+            0.0095,
+            0.000814
+          ]
+        }
+      ]
+    },
+    "c_clamp_closed_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.1125,
+        0.032,
+        0.165
+      ],
+      "mass": 0.45,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/c_clamp_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/c_clamp_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/c_clamp_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.025,
+            0.032,
+            0.15
+          ],
+          "pos": [
+            -0.04375,
+            0.016,
+            -0.0075
+          ]
+        },
+        {
+          "box": [
+            0.1,
+            0.032,
+            0.025
+          ],
+          "pos": [
+            0.00125,
+            0.016,
+            0.0545
+          ]
+        },
+        {
+          "box": [
+            0.1,
+            0.032,
+            0.025
+          ],
+          "pos": [
+            0.00125,
+            0.016,
+            -0.0695
+          ]
+        },
+        {
+          "box": [
+            0.014,
+            0.014,
+            0.125
+          ],
+          "pos": [
+            0.02625,
+            0.016,
+            0.015
+          ]
+        },
+        {
+          "box": [
+            0.05999999865889549,
+            0.01,
+            0.01
+          ],
+          "pos": [
+            0.02625,
+            0.016,
+            0.0775
+          ]
+        }
+      ]
+    },
+    "bench_parts_sorter_closed_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.322,
+        0.0685,
+        0.231
+      ],
+      "mass": 0.6,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/bench_parts_sorter_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bench_parts_sorter_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/bench_parts_sorter_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.32,
+            0.065,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.0325,
+            -0.0045
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.025,
+            0.012
+          ],
+          "pos": [
+            -0.1,
+            0.045,
+            0.1095
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.025,
+            0.012
+          ],
+          "pos": [
+            0.1,
+            0.045,
+            0.1095
+          ]
+        }
+      ]
+    },
+    "thread_fastener_box_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.122,
+        0.055,
+        0.093
+      ],
+      "mass": 0.3,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/thread_fastener_box_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/thread_fastener_box_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/thread_fastener_box_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.12,
+            0.055,
+            0.09
+          ],
+          "pos": [
+            0.0,
+            0.0275,
+            -0.0005
+          ]
+        }
+      ]
+    },
+    "work_gloves_pair_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.2295,
+        0.027,
+        0.182
+      ],
+      "mass": 0.12,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/work_gloves_pair_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/work_gloves_pair_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/work_gloves_pair_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.075,
+            0.027,
+            0.1
+          ],
+          "pos": [
+            -0.05425,
+            0.0135,
+            0.0085
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            -0.08125,
+            0.0115,
+            -0.0595
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            -0.06325,
+            0.0115,
+            -0.0635
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            -0.04525,
+            0.0115,
+            -0.0595
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            -0.02725,
+            0.0115,
+            -0.0555
+          ]
+        },
+        {
+          "box": [
+            0.027,
+            0.023,
+            0.05
+          ],
+          "pos": [
+            -0.10125,
+            0.0115,
+            -0.0095
+          ]
+        },
+        {
+          "box": [
+            0.078,
+            0.022,
+            0.035
+          ],
+          "pos": [
+            -0.05425,
+            0.0115,
+            0.0735
+          ]
+        },
+        {
+          "box": [
+            0.075,
+            0.027,
+            0.1
+          ],
+          "pos": [
+            0.07575,
+            0.0135,
+            0.0085
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            0.04875,
+            0.0115,
+            -0.0595
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            0.06675,
+            0.0115,
+            -0.0635
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            0.08475,
+            0.0115,
+            -0.0595
+          ]
+        },
+        {
+          "box": [
+            0.015,
+            0.023,
+            0.055
+          ],
+          "pos": [
+            0.10275,
+            0.0115,
+            -0.0555
+          ]
+        },
+        {
+          "box": [
+            0.027,
+            0.023,
+            0.05
+          ],
+          "pos": [
+            0.02875,
+            0.0115,
+            -0.0095
+          ]
+        },
+        {
+          "box": [
+            0.078,
+            0.022,
+            0.035
+          ],
+          "pos": [
+            0.07575,
+            0.0115,
+            0.0735
+          ]
+        }
+      ]
+    },
+    "safety_goggles_opaque_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.164,
+        0.045,
+        0.14634
+      ],
+      "mass": 0.08,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/safety_goggles_opaque_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/safety_goggles_opaque_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/safety_goggles_opaque_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.15,
+            0.045,
+            0.055
+          ],
+          "pos": [
+            0.0,
+            0.0225,
+            0.045668
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.01,
+            0.05000000074505806
+          ],
+          "pos": [
+            -0.077,
+            0.0185,
+            0.045668
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.01,
+            0.05000000074505806
+          ],
+          "pos": [
+            0.077,
+            0.0185,
+            0.045668
+          ]
+        },
+        {
+          "box": [
+            0.16,
+            0.045,
+            0.14
+          ],
+          "pos": [
+            0.0,
+            0.0205,
+            0.015668
+          ]
+        }
+      ]
+    },
+    "ear_defenders_folded_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.15,
+        0.055,
+        0.12662
+      ],
+      "mass": 0.2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/ear_defenders_folded_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/ear_defenders_folded_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/ear_defenders_folded_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.04,
+            0.055,
+            0.08
+          ],
+          "pos": [
+            -0.055,
+            0.0275,
+            0.023308
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.04,
+            0.07
+          ],
+          "pos": [
+            -0.035,
+            0.0275,
+            0.023308
+          ]
+        },
+        {
+          "box": [
+            0.04,
+            0.055,
+            0.08
+          ],
+          "pos": [
+            0.055,
+            0.0275,
+            0.023308
+          ]
+        },
+        {
+          "box": [
+            0.01,
+            0.04,
+            0.07
+          ],
+          "pos": [
+            0.035,
+            0.0275,
+            0.023308
+          ]
+        },
+        {
+          "box": [
+            0.15,
+            0.06,
+            0.13
+          ],
+          "pos": [
+            0.0,
+            0.0295,
+            -0.011692
+          ]
+        }
+      ]
+    },
+    "hard_hat_plain_real": {
+      "tier": "pickup",
+      "mount": "surface",
+      "size": [
+        0.25,
+        0.137,
+        0.291
+      ],
+      "mass": 0.3,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/hard_hat_plain_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/hard_hat_plain_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/hard_hat_plain_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.21,
+            0.14,
+            0.25
+          ],
+          "pos": [
+            0.0,
+            0.067,
+            -0.0195
+          ]
+        },
+        {
+          "box": [
+            0.25,
+            0.022,
+            0.29
+          ],
+          "pos": [
+            0.0,
+            0.011,
+            0.0005
+          ]
+        },
+        {
+          "box": [
+            0.016,
+            0.016,
+            0.1599999964237213
+          ],
+          "pos": [
+            0.0,
+            0.117,
+            -0.0195
+          ]
+        }
+      ]
+    },
+    "worksite_portable_lamp_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.3,
+        0.41078,
+        0.22
+      ],
+      "mass": 2.2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/worksite_portable_lamp_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/worksite_portable_lamp_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/worksite_portable_lamp_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.3,
+            0.036,
+            0.22
+          ],
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.20000000298023224,
+            0.018
+          ],
+          "pos": [
+            -0.105,
+            0.13,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.20000000298023224,
+            0.018
+          ],
+          "pos": [
+            0.105,
+            0.13,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.24,
+            0.17,
+            0.07
+          ],
+          "pos": [
+            0.0,
+            0.22,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.2,
+            0.13,
+            0.005
+          ],
+          "pos": [
+            0.0,
+            0.22,
+            0.04
+          ]
+        }
+      ]
+    },
+    "tripod_work_light_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.49851,
+        1.45438,
+        0.5719
+      ],
+      "mass": 5,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/tripod_work_light_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/tripod_work_light_real_lod1.gltf",
+              "distance": 7.2719000000000005
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/tripod_work_light_real_lod2.gltf",
+              "distance": 17.45256
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.3199999928474426,
+            0.2550000250339508,
+            0.024
+          ],
+          "pos": [
+            0.081777,
+            0.136885,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.1599999964237213,
+            0.2550000250339508,
+            0.277128130197525
+          ],
+          "pos": [
+            -0.158223,
+            0.136885,
+            -0.138564
+          ]
+        },
+        {
+          "box": [
+            0.1599999964237213,
+            0.2550000250339508,
+            0.277128130197525
+          ],
+          "pos": [
+            -0.158223,
+            0.136885,
+            0.138564
+          ]
+        },
+        {
+          "box": [
+            0.032,
+            1.1700000762939453,
+            0.032
+          ],
+          "pos": [
+            -0.078223,
+            0.759385,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.34,
+            0.22,
+            0.08
+          ],
+          "pos": [
+            -0.078223,
+            1.344385,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.3,
+            0.18,
+            0.005
+          ],
+          "pos": [
+            -0.078223,
+            1.344385,
+            0.044
+          ]
+        }
+      ]
+    },
+    "air_compressor_closed_real": {
+      "tier": "pushable",
+      "mount": "floor",
+      "size": [
+        0.494,
+        0.614,
+        0.37
+      ],
+      "mass": 14,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "body_and_blast_ready",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/air_compressor_closed_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/air_compressor_closed_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/air_compressor_closed_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.035,
+            0.08,
+            0.08
+          ],
+          "pos": [
+            -0.163,
+            0.04,
+            0.145
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.052000001072883606,
+            0.02
+          ],
+          "pos": [
+            -0.163,
+            0.066,
+            0.145
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.08,
+            0.08
+          ],
+          "pos": [
+            -0.163,
+            0.04,
+            -0.145
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.052000001072883606,
+            0.02
+          ],
+          "pos": [
+            -0.163,
+            0.066,
+            -0.145
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.08,
+            0.08
+          ],
+          "pos": [
+            0.177,
+            0.04,
+            0.145
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.052000001072883606,
+            0.02
+          ],
+          "pos": [
+            0.177,
+            0.066,
+            0.145
+          ]
+        },
+        {
+          "box": [
+            0.035,
+            0.08,
+            0.08
+          ],
+          "pos": [
+            0.177,
+            0.04,
+            -0.145
+          ]
+        },
+        {
+          "box": [
+            0.02,
+            0.052000001072883606,
+            0.02
+          ],
+          "pos": [
+            0.177,
+            0.066,
+            -0.145
+          ]
+        },
+        {
+          "box": [
+            0.45,
+            0.3,
+            0.3
+          ],
+          "pos": [
+            0.007,
+            0.22,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.25,
+            0.16,
+            0.22
+          ],
+          "pos": [
+            0.007,
+            0.43,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.09,
+            0.05,
+            0.1
+          ],
+          "pos": [
+            0.177,
+            0.41,
+            0.0
+          ]
+        },
+        {
+          "box": [
+            0.028,
+            0.2800000309944153,
+            0.028
+          ],
+          "pos": [
+            -0.233,
+            0.46,
+            -0.1
+          ]
+        },
+        {
+          "box": [
+            0.47999998927116394,
+            0.028,
+            0.028
+          ],
+          "pos": [
+            0.007,
+            0.6,
+            -0.1
+          ]
+        }
+      ]
+    },
+    "wall_first_response_box_real": {
+      "tier": "fixed",
+      "mount": "wall",
+      "size": [
+        0.3,
+        0.4,
+        0.156
+      ],
+      "mass": 2,
+      "interaction_mode": "composable",
+      "tags": [
+        "realism",
+        "realism_expansion_i",
+        "workshop",
+        "installed_fixed",
+        "original_unbranded"
+      ],
+      "parts": [
+        {
+          "model": "res://addons/asset_library/models/realism_expansion_i/wall_first_response_box_real.gltf",
+          "lods": [
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/wall_first_response_box_real_lod1.gltf",
+              "distance": 4
+            },
+            {
+              "model": "res://addons/asset_library/models/realism_expansion_i/lod/wall_first_response_box_real_lod2.gltf",
+              "distance": 10
+            }
+          ]
+        }
+      ],
+      "collision": [
+        {
+          "box": [
+            0.3,
+            0.4,
+            0.13
+          ],
+          "pos": [
+            0.0,
+            0.2,
+            -0.013
+          ]
+        },
+        {
+          "box": [
+            0.27,
+            0.37,
+            0.012
+          ],
+          "pos": [
+            0.0,
+            0.2,
+            0.058
+          ]
+        },
+        {
+          "box": [
+            0.018,
+            0.05,
+            0.014
+          ],
+          "pos": [
+            0.09,
+            0.2,
+            0.071
+          ]
+        }
+      ]
+    }
+  }
+}

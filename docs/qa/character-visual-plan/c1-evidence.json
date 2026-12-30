@@ -1,0 +1,40 @@
+{
+  "source_commit": "2c6cba5df90f153d0acf911edb76ad306c17af7e",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "isolated project, neutral visual comparison only",
+  "source_blob": "8ce67624ba3bb4d2ca20a4ac188fe38ceaaab97e",
+  "asset_sha256": "08d3dcb5fba5f1c498cfb42e75b2b68af9c5d78d8c3715a6bea69ef84ba44b57",
+  "source_bytes": 6671104,
+  "filtered_bytes": 1279976,
+  "identical_accessor_payloads": 1287,
+  "triangles": 13744,
+  "joints": 53,
+  "neutral_clips": [
+    "Idle_Loop",
+    "Idle_Talking_Loop",
+    "Walk_Formal_Loop",
+    "Walk_Loop"
+  ],
+  "asset_source_guard": true,
+  "existing_output_guard": true,
+  "engine_contract": {
+    "checks": 79,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0,
+    "early_pose_max_delta_rad": 0.79725,
+    "settled_pose_max_delta_rad": 0.000691
+  },
+  "preview": {
+    "renderer": "Blender Cycles CPU",
+    "resolution": [
+      640,
+      640
+    ],
+    "samples": 48,
+    "source_asset": true,
+    "native_godot": false
+  },
+  "gpu_measured": false,
+  "production_character_changed": false
+}

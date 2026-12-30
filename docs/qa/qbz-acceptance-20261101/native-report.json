@@ -1,0 +1,68 @@
+{
+  "assets": {
+    "ak": {
+      "bounds_min": [
+        -0.0309999994933605,
+        -0.154500007629395,
+        -0.510999977588654
+      ],
+      "bounds_size": [
+        0.0900000035762787,
+        0.324500024318695,
+        0.861249983310699
+      ],
+      "mesh_count": 102,
+      "textured_surfaces": 98,
+      "triangles": 25576
+    },
+    "ar": {
+      "bounds_min": [
+        -0.0429999977350235,
+        -0.154500007629395,
+        -0.550000011920929
+      ],
+      "bounds_size": [
+        0.085999995470047,
+        0.325500011444092,
+        0.865000009536743
+      ],
+      "mesh_count": 184,
+      "textured_surfaces": 175,
+      "triangles": 28494
+    },
+    "qbz": {
+      "bounds_min": [
+        -0.0319999977946281,
+        -0.223749995231628,
+        -0.479999989271164
+      ],
+      "bounds_size": [
+        0.0759999975562096,
+        0.293750017881393,
+        0.952600002288818
+      ],
+      "mesh_count": 208,
+      "textured_surfaces": 204,
+      "triangles": 42332
+    },
+    "smg": {
+      "bounds_min": [
+        -0.0684999972581863,
+        -0.263000011444092,
+        -0.412499994039536
+      ],
+      "bounds_size": [
+        0.108499996364117,
+        0.451472848653793,
+        0.729499936103821
+      ],
+      "mesh_count": 77,
+      "textured_surfaces": 77,
+      "triangles": 14552
+    }
+  },
+  "checks": 7462,
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "scope": "independent asset and preview only; not production or human reload"
+}

@@ -1,0 +1,1259 @@
+{
+ "version": 1,
+ "map_key": "tv_station",
+ "status": "m3",
+ "coordinate_system": {
+  "unit": "metre",
+  "up": "Y",
+  "north": "-Z"
+ },
+ "profile": {
+  "radius": 0.3,
+  "height": 1.75,
+  "nav_radius": 0.375,
+  "nav_height": 1.8,
+  "cell_size": 0.1,
+  "cell_height": 0.05,
+  "max_climb": 0.25,
+  "max_slope": 40
+ },
+ "floors": [
+  {
+   "id": "f1",
+   "label": "1F",
+   "elevation": 0.0
+  },
+  {
+   "id": "f2",
+   "label": "2F",
+   "elevation": 3.4
+  },
+  {
+   "id": "f3",
+   "label": "3F",
+   "elevation": 6.8
+  },
+  {
+   "id": "f4",
+   "label": "楼顶",
+   "elevation": 10.2
+  }
+ ],
+ "rooms": [
+  {
+   "id": "street",
+   "floor": "f1",
+   "label": "门前街道",
+   "purpose": "street",
+   "bounds": [
+    -6,
+    38,
+    22,
+    34
+   ],
+   "outdoor": true
+  },
+  {
+   "id": "lobby",
+   "floor": "f1",
+   "label": "大厅",
+   "purpose": "lobby",
+   "bounds": [
+    0,
+    10,
+    12.5,
+    22
+   ]
+  },
+  {
+   "id": "security",
+   "floor": "f1",
+   "label": "安检厅",
+   "purpose": "security_checkpoint",
+   "bounds": [
+    10,
+    16,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "guard",
+   "floor": "f1",
+   "label": "保安值班室",
+   "purpose": "guard_room",
+   "bounds": [
+    16,
+    22,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "storage1",
+   "floor": "f1",
+   "label": "器材库",
+   "purpose": "storage",
+   "bounds": [
+    22,
+    32,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "corridor1",
+   "floor": "f1",
+   "label": "1F 走廊",
+   "purpose": "corridor",
+   "bounds": [
+    10,
+    32,
+    12.5,
+    15
+   ]
+  },
+  {
+   "id": "stairwell1",
+   "floor": "f1",
+   "label": "楼梯间 1F",
+   "purpose": "stairwell",
+   "bounds": [
+    0,
+    3,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "office1f",
+   "floor": "f1",
+   "label": "行政办公室",
+   "purpose": "office",
+   "bounds": [
+    3,
+    10,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "meeting1",
+   "floor": "f1",
+   "label": "会议室",
+   "purpose": "meeting",
+   "bounds": [
+    10,
+    21,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "utility",
+   "floor": "f1",
+   "label": "配电线缆间",
+   "purpose": "utility",
+   "bounds": [
+    21,
+    32,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell2",
+   "floor": "f2",
+   "label": "楼梯间 2F",
+   "purpose": "stairwell",
+   "bounds": [
+    0,
+    3,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "corridor2",
+   "floor": "f2",
+   "label": "2F 走廊",
+   "purpose": "corridor",
+   "bounds": [
+    0,
+    32,
+    12.5,
+    15
+   ]
+  },
+  {
+   "id": "newsroom",
+   "floor": "f2",
+   "label": "新闻编辑部",
+   "purpose": "newsroom",
+   "bounds": [
+    0,
+    12,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "voice_booth",
+   "floor": "f2",
+   "label": "录音棚",
+   "purpose": "voice_booth",
+   "bounds": [
+    12,
+    16,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "equipment",
+   "floor": "f2",
+   "label": "设备间",
+   "purpose": "equipment",
+   "bounds": [
+    12,
+    16,
+    19,
+    22
+   ]
+  },
+  {
+   "id": "control_room",
+   "floor": "f2",
+   "label": "导播间",
+   "purpose": "control_room",
+   "bounds": [
+    16,
+    22,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "studio",
+   "floor": "f2",
+   "label": "新闻演播厅",
+   "purpose": "studio",
+   "bounds": [
+    22,
+    32,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "office2",
+   "floor": "f2",
+   "label": "制片办公室",
+   "purpose": "office",
+   "bounds": [
+    3,
+    10,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "greenscreen",
+   "floor": "f2",
+   "label": "绿幕棚",
+   "purpose": "greenscreen",
+   "bounds": [
+    10,
+    21,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "edit",
+   "floor": "f2",
+   "label": "剪辑室",
+   "purpose": "edit_suite",
+   "bounds": [
+    21,
+    32,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "stairwell3",
+   "floor": "f3",
+   "label": "楼梯间 3F",
+   "purpose": "stairwell",
+   "bounds": [
+    0,
+    3,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "office3a",
+   "floor": "f3",
+   "label": "行政办公室",
+   "purpose": "office",
+   "bounds": [
+    3,
+    10,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "makeup",
+   "floor": "f3",
+   "label": "化妆间",
+   "purpose": "makeup",
+   "bounds": [
+    10,
+    21,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "archive",
+   "floor": "f3",
+   "label": "档案室",
+   "purpose": "archive",
+   "bounds": [
+    21,
+    32,
+    5,
+    12.5
+   ]
+  },
+  {
+   "id": "corridor3",
+   "floor": "f3",
+   "label": "3F 走廊",
+   "purpose": "corridor",
+   "bounds": [
+    0,
+    32,
+    12.5,
+    15
+   ]
+  },
+  {
+   "id": "wardrobe",
+   "floor": "f3",
+   "label": "服装道具库",
+   "purpose": "wardrobe",
+   "bounds": [
+    0,
+    12,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "server",
+   "floor": "f3",
+   "label": "机房·总控室",
+   "purpose": "server_room",
+   "bounds": [
+    12,
+    22,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "office3b",
+   "floor": "f3",
+   "label": "编务办公室",
+   "purpose": "office",
+   "bounds": [
+    22,
+    32,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "stairwell_r",
+   "floor": "f4",
+   "label": "楼梯间 楼顶",
+   "purpose": "stairwell",
+   "bounds": [
+    0,
+    3,
+    5,
+    12.5
+   ],
+   "outdoor": true
+  },
+  {
+   "id": "roof_w",
+   "floor": "f4",
+   "label": "楼顶西侧",
+   "purpose": "roof",
+   "bounds": [
+    0,
+    3,
+    12.5,
+    22
+   ],
+   "outdoor": true
+  },
+  {
+   "id": "roof",
+   "floor": "f4",
+   "label": "楼顶",
+   "purpose": "roof",
+   "bounds": [
+    3,
+    32,
+    5,
+    22
+   ],
+   "outdoor": true
+  }
+ ],
+ "portals": [
+  {
+   "id": "d_front",
+   "kind": "door",
+   "from": "street",
+   "to": "lobby",
+   "bidirectional": true,
+   "start": [
+    5.0,
+    0.0,
+    22.6
+   ],
+   "end": [
+    5.0,
+    0.0,
+    21.4
+   ],
+   "width": 1.6,
+   "height": 2.1
+  },
+  {
+   "id": "o_lobby_corr",
+   "kind": "opening",
+   "from": "lobby",
+   "to": "corridor1",
+   "bidirectional": true,
+   "start": [
+    9.4,
+    0.0,
+    13.75
+   ],
+   "end": [
+    10.6,
+    0.0,
+    13.75
+   ],
+   "width": 1.6,
+   "height": 2.4
+  },
+  {
+   "id": "d_security",
+   "kind": "door",
+   "from": "lobby",
+   "to": "security",
+   "bidirectional": true,
+   "start": [
+    9.4,
+    0.0,
+    17.5
+   ],
+   "end": [
+    10.6,
+    0.0,
+    17.5
+   ],
+   "width": 1.2,
+   "height": 2.1
+  },
+  {
+   "id": "d_sec_corr",
+   "kind": "door",
+   "from": "corridor1",
+   "to": "security",
+   "bidirectional": true,
+   "start": [
+    14.0,
+    0.0,
+    14.4
+   ],
+   "end": [
+    14.0,
+    0.0,
+    15.6
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_guard",
+   "kind": "door",
+   "from": "corridor1",
+   "to": "guard",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    0.0,
+    14.4
+   ],
+   "end": [
+    19.0,
+    0.0,
+    15.6
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_storage1",
+   "kind": "door",
+   "from": "corridor1",
+   "to": "storage1",
+   "bidirectional": true,
+   "start": [
+    27.0,
+    0.0,
+    14.4
+   ],
+   "end": [
+    27.0,
+    0.0,
+    15.6
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_meeting1",
+   "kind": "door",
+   "from": "corridor1",
+   "to": "meeting1",
+   "bidirectional": true,
+   "start": [
+    15.5,
+    0.0,
+    13.1
+   ],
+   "end": [
+    15.5,
+    0.0,
+    11.9
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_utility",
+   "kind": "door",
+   "from": "corridor1",
+   "to": "utility",
+   "bidirectional": true,
+   "start": [
+    26.5,
+    0.0,
+    13.1
+   ],
+   "end": [
+    26.5,
+    0.0,
+    11.9
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_office1f",
+   "kind": "door",
+   "from": "lobby",
+   "to": "office1f",
+   "bidirectional": true,
+   "start": [
+    6.5,
+    0.0,
+    13.1
+   ],
+   "end": [
+    6.5,
+    0.0,
+    11.9
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "o_stair1",
+   "kind": "opening",
+   "from": "lobby",
+   "to": "stairwell1",
+   "bidirectional": true,
+   "start": [
+    1.5,
+    0.0,
+    13.1
+   ],
+   "end": [
+    1.5,
+    0.0,
+    11.9
+   ],
+   "width": 1.2,
+   "height": 2.4
+  },
+  {
+   "id": "o_stair2",
+   "kind": "opening",
+   "from": "stairwell2",
+   "to": "corridor2",
+   "bidirectional": true,
+   "start": [
+    1.5,
+    3.4,
+    11.9
+   ],
+   "end": [
+    1.5,
+    3.4,
+    13.1
+   ],
+   "width": 1.2,
+   "height": 2.4
+  },
+  {
+   "id": "d_newsroom",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "newsroom",
+   "bidirectional": true,
+   "start": [
+    3.0,
+    3.4,
+    14.4
+   ],
+   "end": [
+    3.0,
+    3.4,
+    15.6
+   ],
+   "width": 1.2,
+   "height": 2.1
+  },
+  {
+   "id": "d_voice",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "voice_booth",
+   "bidirectional": true,
+   "start": [
+    14.0,
+    3.4,
+    14.4
+   ],
+   "end": [
+    14.0,
+    3.4,
+    15.6
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_equipment",
+   "kind": "door",
+   "from": "equipment",
+   "to": "control_room",
+   "bidirectional": true,
+   "start": [
+    15.4,
+    3.4,
+    20.5
+   ],
+   "end": [
+    16.6,
+    3.4,
+    20.5
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_control",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "control_room",
+   "bidirectional": true,
+   "start": [
+    19.0,
+    3.4,
+    14.4
+   ],
+   "end": [
+    19.0,
+    3.4,
+    15.6
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_studio",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "studio",
+   "bidirectional": true,
+   "start": [
+    27.0,
+    3.4,
+    14.4
+   ],
+   "end": [
+    27.0,
+    3.4,
+    15.6
+   ],
+   "width": 1.4,
+   "height": 2.1
+  },
+  {
+   "id": "d_ctrl_studio",
+   "kind": "door",
+   "from": "control_room",
+   "to": "studio",
+   "bidirectional": true,
+   "start": [
+    21.4,
+    3.4,
+    21.0
+   ],
+   "end": [
+    22.6,
+    3.4,
+    21.0
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_office2",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "office2",
+   "bidirectional": true,
+   "start": [
+    6.5,
+    3.4,
+    13.1
+   ],
+   "end": [
+    6.5,
+    3.4,
+    11.9
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_green",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "greenscreen",
+   "bidirectional": true,
+   "start": [
+    15.5,
+    3.4,
+    13.1
+   ],
+   "end": [
+    15.5,
+    3.4,
+    11.9
+   ],
+   "width": 1.2,
+   "height": 2.1
+  },
+  {
+   "id": "d_edit",
+   "kind": "door",
+   "from": "corridor2",
+   "to": "edit",
+   "bidirectional": true,
+   "start": [
+    26.5,
+    3.4,
+    13.1
+   ],
+   "end": [
+    26.5,
+    3.4,
+    11.9
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "o_stair3",
+   "kind": "opening",
+   "from": "stairwell3",
+   "to": "corridor3",
+   "bidirectional": true,
+   "start": [
+    1.5,
+    6.8,
+    11.9
+   ],
+   "end": [
+    1.5,
+    6.8,
+    13.1
+   ],
+   "width": 1.2,
+   "height": 2.4
+  },
+  {
+   "id": "d_office3a",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "office3a",
+   "bidirectional": true,
+   "start": [
+    6.5,
+    6.8,
+    13.1
+   ],
+   "end": [
+    6.5,
+    6.8,
+    11.9
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "d_makeup",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "makeup",
+   "bidirectional": true,
+   "start": [
+    15.5,
+    6.8,
+    13.1
+   ],
+   "end": [
+    15.5,
+    6.8,
+    11.9
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_archive",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "archive",
+   "bidirectional": true,
+   "start": [
+    26.5,
+    6.8,
+    13.1
+   ],
+   "end": [
+    26.5,
+    6.8,
+    11.9
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_wardrobe",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "wardrobe",
+   "bidirectional": true,
+   "start": [
+    6.0,
+    6.8,
+    14.4
+   ],
+   "end": [
+    6.0,
+    6.8,
+    15.6
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_server",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "server",
+   "bidirectional": true,
+   "start": [
+    17.0,
+    6.8,
+    14.4
+   ],
+   "end": [
+    17.0,
+    6.8,
+    15.6
+   ],
+   "width": 1.0,
+   "height": 2.1
+  },
+  {
+   "id": "d_office3b",
+   "kind": "door",
+   "from": "corridor3",
+   "to": "office3b",
+   "bidirectional": true,
+   "start": [
+    27.5,
+    6.8,
+    14.4
+   ],
+   "end": [
+    27.5,
+    6.8,
+    15.6
+   ],
+   "width": 0.9,
+   "height": 2.1
+  },
+  {
+   "id": "o_stair_r",
+   "kind": "opening",
+   "from": "stairwell_r",
+   "to": "roof_w",
+   "bidirectional": true,
+   "start": [
+    1.5,
+    10.2,
+    11.9
+   ],
+   "end": [
+    1.5,
+    10.2,
+    13.1
+   ],
+   "width": 1.2,
+   "height": 2.4
+  },
+  {
+   "id": "o_roof",
+   "kind": "opening",
+   "from": "roof_w",
+   "to": "roof",
+   "bidirectional": true,
+   "start": [
+    2.4,
+    10.2,
+    17.25
+   ],
+   "end": [
+    3.6,
+    10.2,
+    17.25
+   ],
+   "width": 1.6,
+   "height": 2.4
+  },
+  {
+   "id": "s_main",
+   "kind": "stairs",
+   "from": "stairwell1",
+   "to": "stairwell2",
+   "bidirectional": true,
+   "start": [
+    0.8,
+    0.0,
+    11.9
+   ],
+   "end": [
+    0.8,
+    3.4,
+    6.1
+   ],
+   "width": 1.2,
+   "height": 2.2,
+   "volume": {
+    "min": [
+     0.2,
+     0.0,
+     6.5
+    ],
+    "max": [
+     1.4,
+     5.4,
+     11.5
+    ]
+   }
+  },
+  {
+   "id": "s_23",
+   "kind": "stairs",
+   "from": "stairwell2",
+   "to": "stairwell3",
+   "bidirectional": true,
+   "start": [
+    0.8,
+    3.4,
+    11.9
+   ],
+   "end": [
+    0.8,
+    6.8,
+    6.1
+   ],
+   "width": 1.2,
+   "height": 2.2,
+   "volume": {
+    "min": [
+     0.2,
+     3.4,
+     6.5
+    ],
+    "max": [
+     1.4,
+     8.8,
+     11.5
+    ]
+   }
+  },
+  {
+   "id": "s_3r",
+   "kind": "stairs",
+   "from": "stairwell3",
+   "to": "stairwell_r",
+   "bidirectional": true,
+   "start": [
+    0.8,
+    6.8,
+    11.9
+   ],
+   "end": [
+    0.8,
+    10.2,
+    6.1
+   ],
+   "width": 1.2,
+   "height": 2.2,
+   "volume": {
+    "min": [
+     0.2,
+     6.8,
+     6.5
+    ],
+    "max": [
+     1.4,
+     12.2,
+     11.5
+    ]
+   }
+  }
+ ],
+ "anchors": [
+  {
+   "id": "a_start",
+   "room": "street",
+   "role": "player_start",
+   "purpose": "player_start",
+   "position": [
+    0.6,
+    0.0,
+    28.0
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a_buddy",
+   "room": "street",
+   "role": "buddy_start",
+   "purpose": "buddy_start",
+   "position": [
+    2.8,
+    0.0,
+    28.0
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a_entry",
+   "room": "lobby",
+   "role": "entry",
+   "purpose": "entry",
+   "position": [
+    5.0,
+    0.0,
+    18.675
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a_guard",
+   "room": "security",
+   "role": "hold",
+   "purpose": "hold",
+   "position": [
+    14.2,
+    0.0,
+    19.55
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a_cover",
+   "room": "meeting1",
+   "role": "cover",
+   "purpose": "cover",
+   "position": [
+    15.5,
+    0.0,
+    8.0
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "a_tape",
+   "room": "newsroom",
+   "role": "objective",
+   "purpose": "母带",
+   "position": [
+    9.6,
+    3.4,
+    18.15
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "a_console",
+   "room": "control_room",
+   "role": "interaction",
+   "purpose": "主控台",
+   "position": [
+    16.6,
+    3.4,
+    16.75
+   ],
+   "facing": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "a_studio",
+   "room": "studio",
+   "role": "hold",
+   "purpose": "hold",
+   "position": [
+    23.0,
+    3.4,
+    16.75
+   ],
+   "facing": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "a_server",
+   "room": "server",
+   "role": "interaction",
+   "purpose": "总控服务器",
+   "position": [
+    17.0,
+    6.8,
+    17.8
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "a_roof",
+   "room": "roof",
+   "role": "hold",
+   "purpose": "hold",
+   "position": [
+    20.4,
+    10.2,
+    13.5
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "r_main",
+   "from": "a_start",
+   "to": "a_tape"
+  },
+  {
+   "id": "r_control",
+   "from": "a_entry",
+   "to": "a_console"
+  },
+  {
+   "id": "r_studio",
+   "from": "a_entry",
+   "to": "a_studio"
+  },
+  {
+   "id": "r_server",
+   "from": "a_entry",
+   "to": "a_server"
+  },
+  {
+   "id": "r_roof",
+   "from": "a_entry",
+   "to": "a_roof"
+  }
+ ],
+ "generator": {
+  "tool": "procedural-city/site/sitegen.py",
+  "source": "procedural-city/site/examples/tv_station.site.yaml"
+ }
+}

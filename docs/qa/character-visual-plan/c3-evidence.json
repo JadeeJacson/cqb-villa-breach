@@ -1,0 +1,37 @@
+{
+  "source_commit": "a8d6c6726600035cdb19de233d4fa8bda81cb451",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source_git_blob": "07cd2d7315a758d00f679c027c9e9aaa63183165",
+  "asset_sha256": "fd5ce1adfff53ac9643875b76d31c66ec9b0d909ec250bab30ff189ea1ee19df",
+  "license": "CC BY-NC-SA 4.0 local only",
+  "source_bytes": 834996,
+  "filtered_bytes": 435296,
+  "rig_joints": 50,
+  "mesh_count": 1,
+  "clips": [
+    "Idle",
+    "Walk"
+  ],
+  "contract": {
+    "checks": 62,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "c1_regression": {
+    "checks": 79,
+    "failures": 0
+  },
+  "offline_preview": {
+    "real_asset": true,
+    "renderer": "Blender CPU",
+    "resolution": [
+      640,
+      360
+    ],
+    "samples": 24,
+    "decision": "not promoted; simplified untextured arms, insufficient realistic art quality"
+  },
+  "native_gpu_measured": false,
+  "production_changed": false
+}

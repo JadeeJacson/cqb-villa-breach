@@ -1,0 +1,516 @@
+{
+ "version": 1,
+ "map_key": "classroom",
+ "note": "放学后教学楼 v7：四玩法全开（清剿/解救/守点/突袭）。教室前后各一门（72 樘门）；4F/B3F 锚点恢复（MST 缝合器全分量连通，17 敌 3 人质）。教室深处锚点待课桌 nav 修复。 par 已按导航实测 546.6m × villa 口径校准（diag_route.gd）。 2026-11-11 几何账已跑 map_audit --audit-maps 4 并分类入账（241 条候选、跨层查询归因 442/767、硬堵 0、not_assessed，见 docs/qa/map-audit-20261111/README.md）；par 仍未实机校准。",
+ "entry": "start.player",
+ "buddy": "start.buddy",
+ "exit": "exit.front",
+ "hold": "objective.hold.corridor_a1",
+ "charge": "objective.charge.corridor_b2",
+ "anchors": {
+  "start.player": [
+   23.54,
+   0.05,
+   14.5
+  ],
+  "start.buddy": [
+   22.4,
+   0.05,
+   14.5
+  ],
+  "exit.front": [
+   24.6,
+   0.05,
+   15.5
+  ],
+  "objective.hold.corridor_a1": [
+   9.12,
+   0.05,
+   -4.5
+  ],
+  "objective.charge.corridor_b2": [
+   37.96,
+   4.85,
+   -9.0
+  ],
+  "ingress.court.north": [
+   23.54,
+   0.05,
+   -40.0
+  ],
+  "ingress.corridor_a2": [
+   9.12,
+   4.85,
+   -34.0
+  ],
+  "enemy.corr.a1.mid": [
+   9.12,
+   0.05,
+   -13.5
+  ],
+  "enemy.corr.a1.deep": [
+   9.12,
+   0.05,
+   -22.5
+  ],
+  "enemy.corr.a1.end": [
+   9.12,
+   0.05,
+   -31.5
+  ],
+  "enemy.corr.b1.mid": [
+   37.96,
+   0.05,
+   -13.5
+  ],
+  "enemy.corr.b1.deep": [
+   37.96,
+   0.05,
+   -27.0
+  ],
+  "enemy.tower.a1": [
+   9.5,
+   0.05,
+   7.0
+  ],
+  "enemy.tower.b1": [
+   38.0,
+   0.05,
+   7.0
+  ],
+  "enemy.arcade.a": [
+   11.5,
+   0.05,
+   -10.0
+  ],
+  "enemy.arcade.b": [
+   35.6,
+   0.05,
+   -25.0
+  ],
+  "enemy.corr.a2.west": [
+   9.12,
+   4.85,
+   -9.0
+  ],
+  "enemy.corr.a2.east": [
+   9.12,
+   4.85,
+   -27.0
+  ],
+  "enemy.corr.b2.mid": [
+   37.96,
+   4.85,
+   -18.0
+  ],
+  "enemy.corr.a3.mid": [
+   9.12,
+   8.45,
+   -18.0
+  ],
+  "enemy.corr.a3.east": [
+   9.12,
+   8.45,
+   -31.5
+  ],
+  "enemy.corr.b2.east": [
+   37.96,
+   4.85,
+   -31.5
+  ],
+  "hostage.corr.a1": [
+   9.12,
+   0.05,
+   -18.0
+  ],
+  "hostage.corr.b2": [
+   37.96,
+   4.85,
+   -13.0
+  ],
+  "ev.a1.approach": [
+   8.2,
+   0.05,
+   -10.0
+  ],
+  "ev.b2.approach": [
+   37.0,
+   4.85,
+   -22.0
+  ],
+  "ev.court.approach": [
+   23.54,
+   0.05,
+   -4.0
+  ],
+  "room.door.A11": [
+   1.75,
+   0.05,
+   -0.75
+  ],
+  "room.door.A12": [
+   1.75,
+   0.05,
+   -12.19
+  ],
+  "room.door.A13": [
+   1.75,
+   0.05,
+   -23.63
+  ],
+  "room.door.A14": [
+   1.75,
+   0.05,
+   -35.07
+  ],
+  "room.door.A21": [
+   1.75,
+   4.85,
+   -0.75
+  ],
+  "room.door.A22": [
+   1.75,
+   4.85,
+   -12.19
+  ],
+  "room.door.A23": [
+   1.75,
+   4.85,
+   -23.63
+  ],
+  "room.door.A24": [
+   1.75,
+   4.85,
+   -35.07
+  ],
+  "room.door.A31": [
+   1.75,
+   8.45,
+   -0.75
+  ],
+  "room.door.A32": [
+   1.75,
+   8.45,
+   -12.19
+  ],
+  "room.door.A33": [
+   1.75,
+   8.45,
+   -23.63
+  ],
+  "room.door.A34": [
+   1.75,
+   8.45,
+   -35.07
+  ],
+  "room.door.A41": [
+   1.75,
+   12.05,
+   -0.75
+  ],
+  "room.door.A42": [
+   1.75,
+   12.05,
+   -12.19
+  ],
+  "room.door.A43": [
+   1.75,
+   12.05,
+   -23.63
+  ],
+  "room.door.A44": [
+   1.75,
+   12.05,
+   -35.07
+  ],
+  "room.door.B11": [
+   45.33,
+   0.05,
+   -40.49
+  ],
+  "room.door.B12": [
+   45.33,
+   0.05,
+   -29.05
+  ],
+  "room.door.B13": [
+   45.33,
+   0.05,
+   -17.61
+  ],
+  "room.door.B14": [
+   45.33,
+   0.05,
+   -6.17
+  ],
+  "room.door.B21": [
+   45.33,
+   4.85,
+   -40.49
+  ],
+  "room.door.B22": [
+   45.33,
+   4.85,
+   -29.05
+  ],
+  "room.door.B23": [
+   45.33,
+   4.85,
+   -17.61
+  ],
+  "room.door.B24": [
+   45.33,
+   4.85,
+   -6.17
+  ],
+  "room.door.B31": [
+   45.33,
+   8.45,
+   -40.49
+  ],
+  "room.door.B32": [
+   45.33,
+   8.45,
+   -29.05
+  ],
+  "room.door.B33": [
+   45.33,
+   8.45,
+   -17.61
+  ],
+  "room.door.B34": [
+   45.33,
+   8.45,
+   -6.17
+  ],
+  "room.door.B41": [
+   45.33,
+   12.05,
+   -40.49
+  ],
+  "room.door.B42": [
+   45.33,
+   12.05,
+   -29.05
+  ],
+  "room.door.B43": [
+   45.33,
+   12.05,
+   -17.61
+  ],
+  "room.door.B44": [
+   45.33,
+   12.05,
+   -6.17
+  ],
+  "enemy.corr.a4.mid": [
+   9.12,
+   12.05,
+   -13.5
+  ],
+  "hostage.corr.b3": [
+   37.96,
+   8.45,
+   -13.0
+  ],
+  "enemy.corr.b3.mid": [
+   37.96,
+   8.45,
+   -27.0
+  ],
+  "patrol.a1a": [
+   9.12,
+   0.05,
+   -2.0
+  ],
+  "patrol.a1b": [
+   9.12,
+   0.05,
+   -32.0
+  ],
+  "patrol.a2a": [
+   9.12,
+   4.85,
+   -4.0
+  ],
+  "patrol.a2b": [
+   9.12,
+   4.85,
+   -33.0
+  ],
+  "patrol.b1a": [
+   37.96,
+   0.05,
+   -2.0
+  ],
+  "patrol.b1b": [
+   37.96,
+   0.05,
+   -33.0
+  ]
+ },
+ "enemies": [
+  {
+   "anchor": "room.door.A11",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.a1.deep",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "patrol.a1a",
+   "behavior": "patrol",
+   "route": "a1"
+  },
+  {
+   "anchor": "room.door.B11",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "patrol.b1a",
+   "behavior": "patrol",
+   "route": "b1"
+  },
+  {
+   "anchor": "enemy.tower.a1",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.tower.b1",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.arcade.a",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.arcade.b",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "room.door.A21",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "patrol.a2a",
+   "behavior": "patrol",
+   "route": "a2"
+  },
+  {
+   "anchor": "enemy.corr.b2.mid",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.a3.mid",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.a3.east",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.b2.east",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.a4.mid",
+   "behavior": "hold"
+  },
+  {
+   "anchor": "enemy.corr.b3.mid",
+   "behavior": "hold"
+  }
+ ],
+ "hostages": [
+  "hostage.corr.a1",
+  "room.door.B21",
+  "hostage.corr.b3"
+ ],
+ "ingress": [
+  "ingress.court.north",
+  "ingress.corridor_a2"
+ ],
+ "evidence": [
+  {
+   "label": "值班记录",
+   "approach": "ev.a1.approach",
+   "position": [
+    8.0,
+    0.2,
+    -10.0
+   ]
+  },
+  {
+   "label": "通联设备",
+   "approach": "ev.b2.approach",
+   "position": [
+    36.9,
+    5.05,
+    -22.0
+   ]
+  },
+  {
+   "label": "遗留背包",
+   "approach": "ev.court.approach",
+   "position": [
+    23.54,
+    0.2,
+    -4.0
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "op": 0,
+   "initial_mult": 1.0,
+   "par": [
+    215.0,
+    290.0,
+    380.0
+   ]
+  },
+  {
+   "op": 1,
+   "initial_mult": 1.0,
+   "par": [
+    150.0,
+    205.0,
+    265.0
+   ]
+  },
+  {
+   "op": 2,
+   "initial_mult": 1.0,
+   "hold_seconds": 150.0,
+   "par": [
+    130.0,
+    175.0,
+    230.0
+   ]
+  },
+  {
+   "op": 3,
+   "initial_mult": 1.0,
+   "par": [
+    170.0,
+    235.0,
+    305.0
+   ]
+  }
+ ],
+ "patrols": {
+  "a1": [
+   "patrol.a1a",
+   "patrol.a1b"
+  ],
+  "a2": [
+   "patrol.a2a",
+   "patrol.a2b"
+  ],
+  "b1": [
+   "patrol.b1a",
+   "patrol.b1b"
+  ]
+ }
+}

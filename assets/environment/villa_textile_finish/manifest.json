@@ -1,0 +1,37 @@
+{
+  "source": "assets/environment/villa_living/material_linen.gltf",
+  "source_sha256": "0abcc540d36432fca9a5b952942c1dd776adcd3ae9e27623c3713f15b729c2fa",
+  "source_asset": "https://polyhaven.com/a/rough_linen",
+  "source_license": "CC0-1.0",
+  "recipe": "build_villa_rug_finish.py / symmetric full-face woven border in metres",
+  "dimensions_metres": [
+    3.65,
+    3.9
+  ],
+  "files": {
+    "living_rug_albedo.jpg": {
+      "sha256": "7923851682a1a5afe3750fe9faf54a098b725e41b49115644ab9800e8a1762f4",
+      "bytes": 884752,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "living_rug_normal.jpg": {
+      "sha256": "59c3e054ff70e5b3b9bfed4f07818f8a5b96a23c749a2af7f0b43d2bf2a562af",
+      "bytes": 367807,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "living_rug_orm.jpg": {
+      "sha256": "089bd367ba34812e6e24018fd91b12f6db756cc0b2e87cbb1b2d72ef00f16087",
+      "bytes": 118214,
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  }
+}

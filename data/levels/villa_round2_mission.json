@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "entry": "service.front",
+  "buddy": "probe.entry",
+  "exit": "service.front",
+  "hold": "probe.living",
+  "charge": "m1.lounge",
+  "ingress": [
+    "service.rear",
+    "service.side",
+    "m1.rear_west"
+  ],
+  "hostages": [
+    "m1.bath",
+    "b1.a.target"
+  ],
+  "enemies": [
+    {
+      "anchor": "service.kitchen",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.bedroom_b",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "b1.a.wine",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.study",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.master",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "b1.a.utility",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "service.bench",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.north_bedroom",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "b1.a.hall",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.storage",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.closet",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "b1.a.store",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.courtyard",
+      "behavior": "hold"
+    },
+    {
+      "anchor": "m1.terrace",
+      "behavior": "hold"
+    }
+  ],
+  "evidence": [
+    {
+      "label": "书房交易名单",
+      "position": [
+        -5,
+        0.95,
+        -10.35
+      ],
+      "approach": "m1.study"
+    },
+    {
+      "label": "主卧通联记录",
+      "position": [
+        -3.45,
+        4.45,
+        -2.3
+      ],
+      "approach": "m1.master"
+    },
+    {
+      "label": "地下休息室账本",
+      "position": [
+        -6.1,
+        -2.3,
+        -3.2
+      ],
+      "approach": "b1.a.lounge"
+    }
+  ]
+}

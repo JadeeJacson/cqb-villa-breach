@@ -1,0 +1,61 @@
+extends Node
+const Timeline=preload("res://scripts/characters/actions/restraint_timeline.gd")
+var checks:=0
+var failed:=0
+func ok(value:bool,label:String) -> void:
+    checks+=1
+    if not value:failed+=1;push_error(label)
+    print("RESTRAINT_CHECK ",label,": ",value)
+func _ready() -> void:
+    var t:=Timeline.new(17)
+    ok(t.begin_surrender(true),"start armed surrender")
+    t.advance(.2);ok(t.phase()=="lower_weapon","lower gun first")
+    var before:float=t.clock
+    ok(not t.begin_surrender(true) and t.clock==before,"repeated intent never restarts")
+    t.advance(2.0)
+    ok(t.release_pending and t.phase()=="release_wait","slow frame cannot skip actual drop")
+    ok(t.sample().raise==0.0 and t.sample().one_knee==0.0,"hands and knees wait for real weapon release")
+    t.advance(1.0);ok(t.phase()=="release_wait","waiting is not silently acknowledged")
+    ok(t.acknowledge_weapon_release(),"physical release acknowledged once")
+    ok(not t.acknowledge_weapon_release(),"duplicate drop acknowledgement rejected")
+    t.advance(.40);ok(t.phase()=="raise_hands","hands rise after gun release")
+    t.advance(.50);ok(t.phase()=="one_knee" and t.sample().both_knees==0.0,"one knee precedes double kneel")
+    t.advance(1.20);ok(t.phase()=="both_knees" and t.sample().one_knee==1.0,"second knee only after first settles")
+    t.advance(1.5);ok(t.phase()=="surrender_hold","stable full kneel")
+    ok(absf(t.glance_yaw())<.00001,"first full kneel does not snap to an overdue random glance")
+    var max_yaw:=0.0;var max_tremble:=0.0;var changes:=0;var previous:float=t.glance_yaw()
+    seed(3939);var expected:=randf();seed(3939)
+    for i in 1200:
+        t.advance(1.0/60)
+        var s:Dictionary=t.sample();max_yaw=maxf(max_yaw,absf(s.glance_yaw));max_tremble=maxf(max_tremble,absf(s.tremble_roll))
+        if absf(s.glance_yaw-previous)>.0001:changes+=1
+        previous=s.glance_yaw
+    ok(is_equal_approx(randf(),expected),"decorative RNG never consumes global gameplay RNG")
+    ok(changes>30 and max_yaw<=deg_to_rad(32.01),"independent bounded left-right observation")
+    ok(max_tremble>0 and max_tremble<=deg_to_rad(.66),"small rotational tremble without body translation")
+    ok(t.begin_cuff(false),"arrest begins from surrender")
+    ok(t.phase()=="hands_down" and t.bound,"drop hands before moving behind")
+    t.advance(.7);ok(t.phase()=="hands_behind","hands join behind during cuffing")
+    t.advance(1);ok(t.phase()=="cuffed_hold" and t.sample().hands_behind==1.0,"cuff sequence reaches restrained hold")
+    ok(not t.begin_surrender(true),"bound prisoner cannot restart armed surrender")
+    ok(not t.begin_cuff(false),"duplicate cuff does not restart")
+    var early:=Timeline.new(9);early.begin_surrender(true);early.advance(.1);early.begin_cuff(true);early.advance(2)
+    ok(early.release_pending and early.sample().hands_behind==0.0,"early arrest cannot hide held rifle behind back")
+    early.acknowledge_weapon_release();early.advance(2)
+    ok(early.phase()=="cuffed_hold","early arrest completes after physical drop")
+    for cut:float in [.1,.6,1.5,2.8,5.0]:
+        var c:=Timeline.new(9);c.begin_surrender(true);c.advance(cut);c.interrupt();c.advance(10)
+        ok(c.phase()=="none" and not c.release_pending,"death/rearm interruption cancels pending release at"+str(cut))
+    var h:=Timeline.new(2);h.initialize_hostage()
+    ok(h.phase()=="hostage_kneeling_bound" and h.bound,"hostage starts kneeling rear-bound")
+    ok(h.rescue_hostage() and h.bound,"rescue preserves cuffs")
+    h.advance(1.0);ok(h.phase()=="hostage_rising_bound" and h.bound,"hostage rises while hands remain bound")
+    h.advance(1.2);ok(h.phase()=="hostage_standing_bound" and h.bound,"rescued hostage stands without uncuffing")
+    ok(not h.rescue_hostage(),"duplicate rescue does not replay rise")
+    before=h.clock;ok(not h.advance(-1) and h.clock==before,"invalid delta rejected without changing pose time")
+    ok(not h.advance(INF),"nonfinite time rejected")
+    var a:=Timeline.new(81);var b:=Timeline.new(81);a.begin_surrender(false);b.begin_surrender(false)
+    for i in 600:a.advance(1.0/60)
+    for i in 300:b.advance(1.0/30)
+    ok(absf(a.glance_yaw()-b.glance_yaw())<.0001,"fixed local RNG glance agrees30/60Hz")
+    print("[RESTRAINT-TIMELINE] checks=%d failed=%d"%[checks,failed]);get_tree().quit(failed)

@@ -1,0 +1,259 @@
+{
+  "interface_version": "realism-ak-v1",
+  "unit": "metre",
+  "axes": {
+    "source": "+X right, +Y forward, +Z up",
+    "runtime": "+X right, -Z forward, +Y up"
+  },
+  "origin": "new grip-region origin, not carbine-v1.0 interchangeable",
+  "root_transform": "identity / scale 1",
+  "family": "ak",
+  "anchors": {
+    "WPN_Grip_R": {
+      "parent": "WPN_Body",
+      "position": [
+        0.022,
+        -0.005,
+        0.018
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Support_L": {
+      "parent": "WPN_Body",
+      "position": [
+        -0.027,
+        0.018,
+        -0.255
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Magwell": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.02,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineSeated": {
+      "parent": "WPN_Body",
+      "position": [
+        0.0,
+        -0.04,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineOut": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        -0.28,
+        -0.108
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_Muzzle": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.054,
+        -0.511
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_StockContact": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.013,
+        0.347
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightRear": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.15,
+        -0.046
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_SightFront": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.15,
+        -0.447
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_MagazineGrip": {
+      "parent": "WPN_Magazine",
+      "position": [
+        -0.024,
+        -0.04,
+        -0.025
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_OpticSocket": {
+      "parent": "WPN_Body",
+      "position": [
+        0,
+        0.1066,
+        -0.015
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "WPN_EjectionPort": {
+      "parent": "WPN_Body",
+      "position": [
+        0.029,
+        0.078,
+        -0.045
+      ],
+      "rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "magazine_installed": [
+    0.0,
+    -0.04,
+    -0.108
+  ],
+  "display_pull_vector": [
+    0,
+    -1,
+    0
+  ],
+  "display_pull_distance": 0.24,
+  "display_path_scope": "art separation only, not real assembly or character reload approval",
+  "source_bounds": {
+    "body": {
+      "min": [
+        -0.03099999949336052,
+        -0.3502500057220459,
+        -0.10499999672174454
+      ],
+      "max": [
+        0.05900000035762787,
+        0.5109999775886536,
+        0.17000000178813934
+      ],
+      "size": [
+        0.08999999985098839,
+        0.8612499833106995,
+        0.2749999985098839
+      ]
+    },
+    "magazine_seated": {
+      "min": [
+        -0.02019999921321869,
+        0.07902473211288452,
+        -0.15450000762939453
+      ],
+      "max": [
+        0.02019999921321869,
+        0.22450000047683716,
+        0.03700000047683716
+      ],
+      "size": [
+        0.04039999842643738,
+        0.14547526836395264,
+        0.1915000081062317
+      ]
+    }
+  },
+  "mesh_count": 102,
+  "triangles": 25576,
+  "modules": [
+    "core.gltf",
+    "foreend.gltf",
+    "furniture.gltf",
+    "magazine.gltf",
+    "optic.gltf"
+  ],
+  "appearance_notes": "reference-driven wood rifle exterior with extended handguard, receiver-mounted rail and open reflex; original artistic proportions",
+  "attachment_slots": {
+    "optic": {
+      "anchor": "WPN_OpticSocket",
+      "default": "embedded",
+      "compatible": [
+        "none",
+        "embedded",
+        "sq01_frameless",
+        "sq02_thinframe"
+      ]
+    }
+  },
+  "effects": {
+    "casing_ejection_anchor": "WPN_EjectionPort",
+    "ejection_local_direction": [
+      1,
+      0,
+      0
+    ]
+  }
+}
