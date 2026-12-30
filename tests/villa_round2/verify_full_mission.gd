@@ -15,11 +15,17 @@ func check(v: bool,message: String) -> void:
     checks+=1
     print("[FULL-OK] " if v else "[FULL-FAIL] ",message)
     if not v:failures+=1
-func ready_scene() -> Node:
+func ready_scene(expect_menu: bool = false) -> Node:
     var deadline:=Time.get_ticks_msec()+45000
     while Time.get_ticks_msec()<deadline:
         var scene:=get_tree().current_scene
-        if is_instance_valid(scene) and scene.get("level_ready")==true:return scene
+        if is_instance_valid(scene):
+            if expect_menu:
+                var menu := scene.get("menu") as MainMenu
+                if scene.scene_file_path == "res://scenes/main.tscn" and menu != null and menu.visible and not scene.get("level_ready"):
+                    return scene
+            elif scene.get("level_ready") == true:
+                return scene
         await get_tree().physics_frame
     return null
 func _run() -> void:

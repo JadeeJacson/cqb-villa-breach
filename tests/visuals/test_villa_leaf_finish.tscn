@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://tests/visuals/test_villa_leaf_finish.gd" id="1"]
-
-[node name="VillaLeafFinish" type="Node"]
-script=ExtResource("1")

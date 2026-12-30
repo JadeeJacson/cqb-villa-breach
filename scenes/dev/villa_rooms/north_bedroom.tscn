@@ -1,4 +1,0 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/world/villa_rooms/preview_batch1.gd" id="1"]
-[node name="StandaloneNorthBedroom" type="Node3D"]
-script = ExtResource("1")

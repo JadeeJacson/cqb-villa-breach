@@ -1,4 +1,0 @@
-# Godot extracts images/import settings from these self-contained glTF files.
-parts/*.png
-parts/*.png.import
-parts/*.gltf.import

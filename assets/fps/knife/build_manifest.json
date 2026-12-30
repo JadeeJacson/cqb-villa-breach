@@ -1,9 +1,0 @@
-{
-  "original_asset": true,
-  "generator": "tools/weapons/build_dagger.py",
-  "mesh_count": 46,
-  "triangles": 696,
-  "materials": 6,
-  "height_m": 0.331,
-  "sha256": "a0830f48ff11aac6e67c841476c27be6cb08b649e848951b795de25ac1b9b80a"
-}

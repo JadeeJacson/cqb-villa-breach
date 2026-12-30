@@ -1,4 +1,0 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/motel_furniture_scan_contract.gd" id="1"]
-[node name="MotelFurnitureScanContract" type="Node3D"]
-script = ExtResource("1")

@@ -1,4 +1,0 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/villa_exterior/verify_villa_practicals.gd" id="1"]
-[node name="VerifyVillaPracticals" type="Node3D"]
-script = ExtResource("1")

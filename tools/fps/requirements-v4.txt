@@ -1,7 +1,0 @@
-# Offline v4 asset authoring only. Not runtime/Godot dependencies.
-numpy==2.5.3
-scipy==1.18.1
-scikit-image==0.26.0
-trimesh==5.1.1
-fast-simplification==0.2.0
-Pillow==12.3.0

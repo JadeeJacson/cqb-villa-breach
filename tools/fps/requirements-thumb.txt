@@ -1,3 +1,0 @@
-# Offline experimental thumb candidate generator only; not Godot/runtime dependencies.
-numpy>=1.26,<3
-scipy>=1.11,<2

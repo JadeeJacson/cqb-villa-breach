@@ -1,5 +1,0 @@
-class_name Enemy
-extends Node
-var last_hit_head := false
-var last_hit_surrendered := false
-var last_hit_by_player := false

@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://tests/smg/verify_vk9_timeline.gd" id="1"]
-
-[node name="Vk9TimelineTest" type="Node"]
-script = ExtResource("1")
