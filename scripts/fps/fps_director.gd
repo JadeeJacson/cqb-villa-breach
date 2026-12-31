@@ -36,6 +36,8 @@ const SPECIAL_VIEW_PATH := "res://scripts/fps/special/fps_special_view.gd"
 const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_g17_view.gd"
 const PISTOL_V4_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
 const PistolProfile := preload("res://scripts/fps/pistol/fps_pistol_profile.gd")
+const WeaponSpecs = preload("res://scripts/weapons/weapon_data.gd")
+const AK47_VIEW_PATH := "res://scripts/fps/ak/fps_ak47_view.gd"
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
 const LEGACY_FOV := 50.0
@@ -130,10 +132,16 @@ func _is_special() -> bool:
     return weapon != null and String(weapon.data.model_kind) in ["sawed", "launcher"]
 
 
+func _is_ak47() -> bool:
+    # SCAR-L and the isolated V4 labs share the old AK family route.
+    return view != null and view.has_method("ak47_profile")
+
 func _snapshot_reload() -> bool:
-    return _is_cs01() or _is_ar() or _is_smg() or _is_special()
+    return _is_ak47() or _is_cs01() or _is_ar() or _is_smg() or _is_special()
 
 func _snapshot_profile(feel_mult: float = 1.0) -> Dictionary:
+    if _is_ak47():
+        return view.ak47_profile(weapon.data, feel_mult)
     if _is_special():
         return SpecialProfile.make(weapon.data, feel_mult)
     if _is_smg():
@@ -141,6 +149,8 @@ func _snapshot_profile(feel_mult: float = 1.0) -> Dictionary:
     return ArProfile.make(weapon.data, feel_mult) if _is_ar() else Cs01Profile.make(weapon.data, feel_mult)
 
 func _charge_key() -> String:
+    if _is_ak47():
+        return "ak47_needs_charge"
     if _is_special():
         return "special_needs_charge"
     if _is_smg():
@@ -180,10 +190,17 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(_view_path(String(weapon.data.view_family)))
+        var path := _view_path(String(weapon.data.view_family))
+        if "id" in weapon.data and WeaponSpecs.classic_ak(String(weapon.data.id)):
+            path = AK47_VIEW_PATH
+        var script = load(path)
         if script == null:
             return false
         v = script.new()
+        if path == AK47_VIEW_PATH:
+            if "optic" in weapon.data:
+                v.optic_kind = weapon.data.optic
+            v.flashlight = "flash_mounted" in weapon.data and weapon.data.flash_mounted
         if String(weapon.data.view_family) == "special" and "family" in v:
             v.family = String(weapon.data.id)
         if String(weapon.data.view_family) == "ar" and "family" in v:
@@ -408,7 +425,9 @@ func _build_profile() -> void:
     pipe.presentation_poses = {}
     pipe.handling = pipe.HANDLING.get(String(d.id) if "id" in d else "",Vector3.ZERO)
     if _snapshot_reload():
-        _profile = _snapshot_profile()
+        _profile = _snapshot_profile(GDQ_RELOAD_MULT if _is_ak47() and gdq_on else 1.0)
+        if _is_ak47():
+            pipe.presentation_poses = {"authored_actions": true}
         view.profile = _profile
         _reload_speed = 1.0
         _view_fov = float(_profile.view_fov)
@@ -524,6 +543,10 @@ func _connect_bus() -> void:
 #  对 WeaponManager 的入口
 # ============================================================
 
+func active_view_fov() -> float:
+    return _view_fov
+
+
 func is_managed() -> bool:
     return _managed and not _dead
 
@@ -547,6 +570,10 @@ func set_dead(v: bool) -> void:
         return
     _dead = v
     if v:
+        # A partially closed action survives a swap, never a fresh life/loadout.
+        for cached in _slots.values():
+            if cached.view.has_method("ak47_profile"):
+                cached.weapon.remove_meta("ak47_needs_charge")
         if sm != null and not sm.dead:
             sm.die()
         _leave()
@@ -636,7 +663,7 @@ func _enter() -> void:
         pipe.handling = PistolProfile.G17_HANDLING_SD if sd else PistolProfile.G17_HANDLING
         pipe.presentation_poses["tuck_scale"] = 0.84 if sd else 0.56
         pipe.presentation_poses["near_start"] = 0.24 if sd else 0.62
-    pipe.reset(not pipe.presentation_poses.get("baked_pistol", false))
+    pipe.reset(not pipe.presentation_poses.get("baked_pistol", false) and not _is_ak47())
     _serial += 1
     _new_machine()
     sm.slot = slot
@@ -644,6 +671,8 @@ func _enter() -> void:
     view.transform = pipe.xf
     if pipe.presentation_poses.get("baked_pistol", false):
         view.sync_state(0.0, sm.snapshot(), int(weapon.ammo_in_mag))
+    elif _is_ak47():
+        view.sync_fps_snapshot(sm.snapshot(), 0.0)
     else:
         view.sample(0.0)
 
@@ -1069,6 +1098,10 @@ func _begin_view_reload() -> void:
 
 
 func _cancel_view_reload(committed: bool) -> void:
+    if _is_ak47():
+        weapon.is_reloading = false
+        view.cancel_ak_reload(committed or bool(sm.snapshot().charge_only), _reload_action_rate * RELOAD_REWIND)
+        return
     if _snapshot_reload():
         weapon.is_reloading = false
         view.reset_demo()

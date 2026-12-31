@@ -157,9 +157,12 @@ func _bootstrap() -> void:
     # 听声那一步要的是响枪：测试局强制无抑制器，收尾时再还原他自己的装备选择
     # 三个槽的枪一起钉回默认：制作人自己玩的时候可能已经换成 VK-9/M490，
     # 那不该变成回归的起点（下面按 id 取枪的那批判据认的都是默认那三把）
-    _loadout_backup = [GameState.suppressor, GameState.optic, GameState.loadout_guns.duplicate()]
+    _loadout_backup = [GameState.suppressor, GameState.optic, GameState.loadout_guns.duplicate(),
+        GameState.gun_attachments.duplicate(true)]
     GameState.suppressor = false
     GameState.optic = WeaponData.OPTIC_DOT
+    # The optical-window fixture must explicitly equip the red dot on the AK.
+    GameState.gun_attachments = {"ak": {"optic": WeaponData.OPTIC_DOT, "suppressor": false}}
     var def_guns: Array[String] = []
     for g in WeaponData.DEFAULT_LOADOUT:
         def_guns.append(String(g))
@@ -7545,7 +7548,8 @@ func _complete() -> void:
     for action in InputMap.get_actions():
         Input.action_release(action)
     GameState.records = _records_backup
-    if _loadout_backup.size() == 3:
+    if _loadout_backup.size() == 4:
+        GameState.gun_attachments = _loadout_backup[3]
         GameState.suppressor = bool(_loadout_backup[0])
         GameState.optic = int(_loadout_backup[1])
         # 三槽的枪也要还回去：测试里为了验解锁会临时换 loadout，

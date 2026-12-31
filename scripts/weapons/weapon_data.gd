@@ -55,7 +55,17 @@ var less_lethal := false
 
 const OPTIC_DOT := 0
 const OPTIC_SCOPE := 1
-## 瞄具：0 红点、1 三倍镜
+const OPTIC_IRON := 2
+
+static func classic_ak(gun_id: String) -> bool:
+    return gun_id == "ak" and OS.get_environment("CQB_AK_V4") != "1"
+
+static func optic_name(kind: int) -> String:
+    if kind == OPTIC_IRON:
+        return "机械瞄具"
+    return "三倍镜" if kind == OPTIC_SCOPE else "红点"
+
+## 0 红点、1 三倍镜、2 AK 机械瞄具。
 var optic := OPTIC_DOT
 ## D3 战术侧挂（手电）：装了的光束从枪口出（SpotLight3D 挂 _muzzle 下），
 ## 开关镜像玩家的 flashlight_on（T 键心智模型不变）；阴影关（影子预算纪律）

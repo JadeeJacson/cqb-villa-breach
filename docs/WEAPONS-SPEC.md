@@ -8,6 +8,7 @@
 - [WEAPON-ROUTING-2026-10-25](#weapon-routing-2026-10-25)
 - [WEAPON-ASSET-CONTRACT-V1](#weapon-asset-contract-v1)
 - [WEAPON-REALISM-V1-INTERFACE](#weapon-realism-v1-interface)
+- [AK 第一人称模型与动作](#ak47-classic)
 - [P17 第一人称 G17 V2](#p17-g17-v2)
 - [WEAPON-PISTOL-V1](#weapon-pistol-v1)
 - [WEAPON-SHOTGUN-REALISM-V1](#weapon-shotgun-realism-v1)
@@ -30,11 +31,11 @@
 
 | 武器 id | model_kind | 生产第一人称路径 | 装填/枪机 | 显式不适用 |
 | --- | --- | --- | --- | --- |
-| ak | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 摇滚弹匣 | — |
+| ak | rifle | [AK 经典外观](#ak47-classic) + `fps_ak47_view` | 两段换弹，空仓拉柄 | `CQB_AK_V4=1` 回退 |
 | ar15 | rifle | **AR 专属**：`fps_ar_view`（family=ar）+ `fps_ar_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
 | br01 | rifle | **AR 专属**：`fps_ar_view`（family=br01）+ `fps_ar_profile` | 上膛 ✓ | — |
 | qbz | rifle | **AR 专属**：`fps_ar_view`（family=qbz）+ `fps_ar_profile`；realism_v1/qbz 自带翻起式机械瞄具 + 嵌入折射镜 | 上膛 ✓ | 视图只支持 sq01 系附件镜 |
-| scar_l | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖，与 ak 同路） | 摇滚弹匣 | scar_l_v1 世界模型是 NPC 级单文件资产（无 WPN 锚点/模块），不进 AR 专属视图 |
+| scar_l | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 摇滚弹匣 | scar_l_v1 世界模型是 NPC 级单文件资产（无 WPN 锚点/模块），不进 AR 专属视图 |
 | cs01 | smg | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
 | vk9 | smg | **VK9 专属**：`fps_smg_view`（realism_v1/smg 模型 + V4 手）+ snapshot 换弹 + 上膛 | 上膛 ✓ | 挂附件瞄具时隐藏自带觇孔 |
 | m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、64°→72° 视图） | 泵动 ✓ 管式 ✓ | — |
@@ -251,6 +252,26 @@ GIF20fps/240帧与MP4原30fps/360帧均由同一真实帧序列生成，原生�
 - 换弹为 GDScript 标定时间轴 + IK，不是 Blender 烘焙；未借用旧第三人称换弹。详见 `docs/FPS-HANDS-RELOAD-STAGE3.md` 与 `docs/qa/fps-hands-reload/`。
 - 武器接口影响：弹匣在换弹时换父节点（保持世界姿态），读取既有接口挂点，未改 `interface.json`。
 
+
+---
+
+<a id="ak47-classic"></a>
+
+## AK 第一人称模型与动作
+
+在主武器槽选 **AKM**（内部 ID 为 `ak`）。首选机械瞄具可以看到参考录屏中的照门与准星。已保存的红点和三倍镜选择会继续生效，点装备面板里的「瞄具」即可切换。机械瞄具和红点随枪可用，三倍镜沿用解锁条件。按 **I** 检视两侧，右键可中断检视进入瞄准。
+
+这套木护木、金属弧匣和徒手模型只替换玩家第一人称视图。枪表、命中、伤害、射速、世界模型与 NPC 保持原样。视图相机单独使用约 56.02° 的垂直视场角。切到 P17 或其他枪时由各自的视图配置恢复取景。启动前设置环境变量 `CQB_AK_V4=1` 可切回旧版，SCAR-L 仍用 V4。
+
+| 动作 | 原始片段时长 | 游戏中的控制 |
+| --- | --- | --- |
+| 双侧检视 | 5.05 秒 | 左手释放护木、翻枪、托回、重新握持。中断时插值回到下一姿势 |
+| 战术换弹 | 2.25 秒 | 新匣顶出旧匣，挂入、压实、回握 |
+| 空仓换弹 | 2.70 秒 | 装入后绕到另一侧拉柄。已提交时切枪，下次可单独完成拉柄 |
+
+导演从状态机读取进度。默认换弹时间随手感档位、配件和技能倍率变化。两种动作均由 `mag_hook` 触发一次库存结算。之前取消时倒放，之后取消时保留已装入的弹匣。抛壳由游戏发出，导入模型的演示弹壳在游戏里隐藏。手腕始终根据掌心局部坐标定位，避免独立动画轨道压缩后分离。
+
+资源为 `assets/fps/ak/classic/ak47.gltf` 和同目录四个二进制缓冲区。更新时使用 `python tools/art/pack_fps_viewmodel.py input.glb assets/fps/ak/classic/ak47.gltf`，并在 Godot 4.7.2 导入。测试套件 `fps_ak47` 覆盖双侧检视、瞄具、30/60/120 Hz 换弹、打断、复位与库存。手腕关节、侧面反光和贴墙收枪的最终观感仍需在本机显卡上核对。
 
 ---
 

@@ -34,7 +34,7 @@ func run() -> void:
     _check_npc_damage_sourcing()
     _check_gun_contracts()
     var routes := {
-        "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
+        "ak": "res://scripts/fps/ak/fps_ak47_view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
         "br01": "res://scripts/fps/ar/fps_ar_view.gd",
         "qbz": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -138,6 +138,15 @@ func _check_attachment_applicability() -> void:
     GameState.set_gun_optic("ar15", Data.OPTIC_SCOPE)
     check(int(GameState.attachments_for("ar15")["optic"]) == Data.OPTIC_DOT,
         "setter forces dot on a fixed-optic gun")
+    var old_global: int = GameState.optic
+    GameState.optic = Data.OPTIC_DOT
+    GameState.gun_attachments.erase("ak")
+    check(int(GameState.attachments_for("ak").optic) == Data.OPTIC_IRON, "new AK uses iron sights")
+    GameState.set_gun_optic("ak", Data.OPTIC_DOT)
+    check(int(GameState.attachments_for("ak").optic) == Data.OPTIC_DOT, "explicit red dot overrides irons")
+    GameState.set_gun_optic("scar_l", Data.OPTIC_IRON)
+    check(int(GameState.attachments_for("scar_l").optic) == Data.OPTIC_DOT, "iron option stays AK-only")
+    GameState.optic = old_global
     GameState.set_gun_optic("ak", Data.OPTIC_SCOPE)
     check(int(GameState.attachments_for("ak")["optic"]) == Data.OPTIC_SCOPE,
         "setter still allows scope on a free-optic gun")
