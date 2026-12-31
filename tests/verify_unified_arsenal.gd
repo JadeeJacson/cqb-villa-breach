@@ -24,9 +24,9 @@ func check(ok: bool, label: String) -> void:
 func run() -> void:
     # 2026-11-17 军备末阶修复：ar_longrail 注册进 CATALOG（原为目录外的迁移身份），
     # 枪表 12→13、主武器 7→8。下面的配件集合断言同口径更新。
-    check(Data.CATALOG.size() == 13, "thirteen distinct weapons")
-    check(Data.ids_for_slot(0).size() == 8 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "8/3/2 slot distribution")
-    check(GameState.gun_choices(0).size() == 8 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
+    check(Data.CATALOG.size() == 14, "fourteen distinct weapons")
+    check(Data.ids_for_slot(0).size() == 9 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "9/3/2 slot distribution")
+    check(GameState.gun_choices(0).size() == 9 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
     _check_cold_load_attachments()
@@ -35,6 +35,7 @@ func run() -> void:
     _check_gun_contracts()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
+        "m4a1": "res://scripts/fps/m4a1/view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
         "br01": "res://scripts/fps/ar/fps_ar_view.gd",
         "qbz": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -122,9 +123,9 @@ func _check_attachment_applicability() -> void:
             sup_ok_ids.append(id)
         if Data.make(id).fixed_optic:
             fixed_ids.append(id)
-    check(sup_ok_ids == ["ak", "ar15", "ar_longrail", "vk9", "br01", "qbz", "scar_l", "cs01", "p17"],
+    check(sup_ok_ids == ["ak", "ar15", "ar_longrail", "vk9", "br01", "qbz", "scar_l", "cs01", "m4a1", "p17"],
         "suppressor applicability set is exactly the nine mountable guns")
-    check(fixed_ids == ["ar15", "ar_longrail", "br01", "qbz", "cs01", "m490", "ir40"],
+    check(fixed_ids == ["ar15", "ar_longrail", "br01", "qbz", "cs01", "m4a1", "m490", "ir40"],
         "fixed-optic set matches the legacy forced-dot list (catalog guns)")
     check(Data.fixed_optic_of("ar_longrail") and not Data.fixed_optic_of("scar_l"),
         "ar_longrail fixed, scar_l free (inheritance exception holds)")
@@ -178,6 +179,7 @@ func _check_gun_contracts() -> void:
     # 是有意的克隆（靠视图/模型区分），基函数改值时这两行会一起变红提醒。
     var rows := {
         "ak": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ak"],
+        "m4a1": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "m4a1"],
         "ar15": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
         "vk9": [19.0, 1050.0, 32, 96, 1.72, 12.0, "smg_shot", "smg"],
         "br01": [32.0, 650.0, 20, 80, 2.3, 34.0, "rifle_shot", "ar"],

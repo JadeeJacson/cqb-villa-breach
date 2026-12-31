@@ -14,7 +14,7 @@ const SEAT := Vector3(0,-9,-110)
 const HANDLE := Vector3(0,21,43)
 const PORT := Vector3(16,1,-102)
 const ANCHORS := {
-    "WPN_Grip_R": Vector3(0,-74,-19), "WPN_Support_L": Vector3(0,-10,-324),
+    "WPN_Grip_R": Vector3(0,-74,-19), "WPN_Support_L": Vector3(0,0,-251),
     "WPN_Magwell": Vector3(0,-59,-110), "WPN_MagazineSeated": SEAT,
     "WPN_MagazineOut": Vector3(0,-103,-110), "WPN_Muzzle": Vector3(0,0,-568),
     "WPN_StockContact": Vector3(0,-23,238), "WPN_SightRear": SIGHT,

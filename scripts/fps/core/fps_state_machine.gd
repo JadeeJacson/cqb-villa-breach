@@ -341,6 +341,8 @@ func _update_ads() -> void:
     if want and action == Action.INSPECT:
         _cancel(&"ads")
     var allowed := not bool(profile.get("ads_disabled", false)) and not sprinting and not (action in ADS_BLOCKED)
+    if _is_reload(action) and profile.get("reload_ads", false) and not sprinting:
+        allowed = not bool(profile.get("ads_disabled", false))
     ads = move_toward(ads, 1.0 if (want and allowed) else 0.0, TICK * maxf(float(_inp.get("ads_speed_scale", 1.0)), 0.01) / maxf(float(profile.get("ads_time", 0.16)), 0.01))
 
 
@@ -462,7 +464,8 @@ func _execute(kind: StringName, arg: Variant) -> void:
         &"interact":
             _begin(Action.INTERACT, &"interact", "interact")
         &"inspect":
-            _begin(Action.INSPECT, &"inspect", "inspect")
+            var empty_check := profile.has("inspect_empty") and _mag() == 0
+            _begin(Action.INSPECT, &"inspect_empty" if empty_check else &"inspect", "inspect")
         &"switch":
             _pending_slot = int(arg)
             if action != Action.HOLSTER:

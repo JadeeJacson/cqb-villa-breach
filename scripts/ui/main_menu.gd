@@ -923,6 +923,9 @@ func _refresh_loadout() -> void:
         if sup_ok and sup_fits else ("抑制器　装不上" if sup_ok else "抑制器　未解锁")
     _optic_btn.text = ("瞄具　三倍镜" if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具　红点") \
         if scope_ok and not optic_fixed else ("瞄具　固定红点" if scope_ok else "瞄具　未解锁")
+    if gear_id == "m4a1":
+        _optic_btn.text = "瞄具　机械瞄具"
+        _gear_cap.text += "  ·  K 检视"
     _flash_btn.text = "战术手电　%s" % ("已装" if bool(gear_att["flashlight"]) else "未装")
     _mag_btn.text = "弹匣　%s" % {"std": "标准", "extended": "扩容", "quick": "快拔"}.get(
         String(gear_att.get("mag", "std")), "标准")

@@ -83,6 +83,7 @@ var parts := {}
 const HANDLING := {
     "ak":Vector3(1.15,1.22,33.0),
     "ar15":Vector3(.94,.94,39.0),
+    "m4a1":Vector3(.86,.91,42.0),
     "ar_longrail":Vector3(.94,.94,39.0),
     "m870":Vector3(1.58,1.48,29.0),
     "m870_realism":Vector3(1.58,1.48,29.0),
@@ -291,6 +292,8 @@ func _action_target(a: int, p: float) -> Dictionary:
     var zero := {"pos": Vector3.ZERO, "rot": Vector3.ZERO}
     var r: Dictionary
     var env := 0.0
+    if presentation_poses.get("internal_draw_inspect",false) and a in [A_DRAW,A_INSPECT]:
+        return {"pos":Vector3.ZERO,"rot":Vector3.ZERO,"env":1.0-smoothstep(.8,1.0,p)}
     match a:
         A_DRAW:
             env = _low_start * (1.0 - _ease_out_cubic(p))
