@@ -320,6 +320,9 @@ func _action_target(a: int, p: float) -> Dictionary:
             r = _lerp_pose(zero, INSPECT_TURN, env)
         _:
             r = zero
+    # Preserve the action envelope and movement springs. The G17 already bakes these poses.
+    if presentation_poses.get("baked_pistol", false) and a in [A_DRAW, A_HOLSTER, A_INSPECT]:
+        r = zero
     r["env"] = env
     return r
 

@@ -29,10 +29,7 @@ static func load_checked(optic_id: String = "none") -> Dictionary:
 
 static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
     var errors: Array[String] = []
-    var required := ["WPN_Grip_R", "WPN_Support_L", "WPN_Magwell", "WPN_MagazineSeated", "WPN_MagazineOut", "WPN_MagazineGrip", "WPN_Muzzle", "WPN_EjectionPort", "WPN_OpticSocket", "WPN_ChargeHandle", "WPN_SightRear", "WPN_SightFront"]
-    for label in required:
-        if not contract.get("anchors", {}).has(label):
-            errors.append("missing contract entry " + label)
+    errors.append_array(validate_anchors(root, contract))
     if not root.transform.is_equal_approx(Transform3D.IDENTITY):
         errors.append("pistol root not identity")
     for label in ["WPN_Body", "WPN_Slide", "WPN_Barrel", "WPN_Magazine", "WPN_Trigger", "WPN_SlideRelease"]:
@@ -41,6 +38,15 @@ static func validate(root: Node3D, contract: Dictionary) -> Array[String]:
     var body := Shared.find_named(root, "WPN_Body")
     if body != null and not body.transform.is_equal_approx(Transform3D.IDENTITY):
         errors.append("body not identity")
+    return errors
+
+# The baked view animates the body root, while all twelve local sockets stay invariant.
+static func validate_anchors(root: Node3D, contract: Dictionary) -> Array[String]:
+    var errors: Array[String] = []
+    var required := ["WPN_Grip_R", "WPN_Support_L", "WPN_Magwell", "WPN_MagazineSeated", "WPN_MagazineOut", "WPN_MagazineGrip", "WPN_Muzzle", "WPN_EjectionPort", "WPN_OpticSocket", "WPN_ChargeHandle", "WPN_SightRear", "WPN_SightFront"]
+    for label in required:
+        if not contract.get("anchors", {}).has(label):
+            errors.append("missing contract entry " + label)
     for label in contract.get("anchors", {}).keys():
         var anchor := Shared.find_named(root, String(label))
         var row: Dictionary = contract["anchors"][label]

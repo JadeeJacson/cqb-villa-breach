@@ -1,0 +1,404 @@
+extends "res://scripts/fps/pistol/pistol_presentation.gd"
+## P17 first-person presentation. The FSM supplies time, Weapon confirms shots and
+## magazine commits. This scene never advances a second action or changes inventory.
+const Machine = preload("res://scripts/fps/core/fps_state_machine.gd")
+const WeaponSpecs = preload("res://scripts/weapons/weapon_data.gd")
+const SCENE := "res://assets/fps/pistol/g17_v2.gltf"
+const REQUIRED := ["Idle","Draw","Holster","AimIn","AimOut","AimIdle","Fire","Last",
+    "AimFire","AimLast","Locked","AimLocked","Reload","ReloadEmpty","AimReloadEmpty",
+    "Inspect","ChamberCheck","CheckLocked"]
+const LEFT_WRIST := Vector3(-0.028, -0.009, 0.055)
+const RIGHT_WRIST := Vector3(0.015, -0.043, 0.080)
+const INSPECT_TIME := 4.60
+const CHECK_TIME := 1.95
+const RESET_TIME := 0.16
+var suppressed := false
+var extended := false
+var _scope: Node3D
+var _scope_lens: Dictionary
+var _light_mount: Node3D
+var clip := ""
+var clip_time := 0.0
+var _check_chamber := false
+var _last_round := false
+var _fire_ads := false
+var _reload_ads := false
+var _times := Profile.make()
+var _outgoing := false
+var _previous_action := Machine.Action.NONE
+var _last_progress := 0.0
+var _home: Transform3D
+var _aim: Transform3D
+var _support: Node3D
+var _left: Node3D
+var _right: Node3D
+var _round: Node3D
+var _can: Node3D
+var _long: Node3D
+var _flush: Node3D
+var _muzzle: Node3D
+var _tip: Node3D
+var _trigger: Node3D
+var _rear: Node3D
+var _socket: Node3D
+var _digits: Array[Node3D] = []
+var _open: Array[Basis] = []
+var _from: Dictionary = {}
+var _mix_time := RESET_TIME
+var _was_recovering := false
+
+func _ready() -> void:
+    var scene := load(SCENE) as PackedScene
+    if scene == null:
+        failure = "Missing G17 scene"
+        return
+    arms = scene.instantiate() as Node3D
+    # Never take over the player's camera, even for the first frame.
+    for cam in arms.find_children("*", "Camera3D", true, false):
+        cam.free()
+    add_child(arms)
+    var players := arms.find_children("*", "AnimationPlayer", true, false)
+    if players.size() != 1:
+        failure = "Missing or ambiguous G17 animation player"
+        return
+    animation = players[0]
+    animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    for item in REQUIRED:
+        for prefix in ["", "SD_"]:
+            if not animation.has_animation(prefix + item):
+                failure = "Missing G17 clip " + prefix + item
+                return
+    var nodes := {}
+    var contract = JSON.parse_string(FileAccess.get_file_as_string(Asset.BASE + "interface.json"))
+    if not contract is Dictionary or contract.get("interface_version") != "realism-pistol-v1":
+        failure = "Invalid pistol interface"
+        return
+    for key in ["WPN_Body","WPN_Magazine","WPN_Slide","WPN_Trigger","WPN_Barrel",
+            "Forearm_L","Forearm_R","Hand_L","Option_Long","Option_Suppressor",
+            "Option_Flush","FX_Muzzle_Long","FX_Casing","Round_Display"]:
+        nodes[key] = Shared.find_named(arms, key)
+        if nodes[key] == null:
+            failure = "Missing G17 node " + key
+            return
+    weapon = nodes.WPN_Body
+    var errors := Asset.validate_anchors(weapon, contract)
+    if not errors.is_empty():
+        failure = str(errors)
+        return
+    magazine = nodes.WPN_Magazine
+    slide = nodes.WPN_Slide
+    barrel = nodes.WPN_Barrel
+    _trigger = nodes.WPN_Trigger
+    _left = nodes.Forearm_L
+    _right = nodes.Forearm_R
+    _support = nodes.Hand_L
+    _round = nodes.Round_Display
+    _long = nodes.Option_Long
+    _flush = nodes.Option_Flush
+    _can = nodes.Option_Suppressor
+    _tip = nodes.FX_Muzzle_Long
+    # Weapon.try_fire already ejects one case from WPN_EjectionPort.
+    nodes.FX_Casing.hide()
+    _muzzle = Shared.find_named(weapon, "WPN_Muzzle")
+    _rear = Shared.find_named(weapon, "WPN_SightRear")
+    _socket = Shared.find_named(weapon, "WPN_OpticSocket")
+    seated_transform = Shared.find_named(weapon, "WPN_MagazineSeated").transform
+    for d in _support.find_children("Finger_L*", "Node3D", true, false):
+        _digits.append(d)
+    var thumb := Shared.find_named(_support, "Thumb_L")
+    if _digits.size() != 12 or thumb == null:
+        failure = "Incomplete G17 support hand"
+        return
+    _digits.append(thumb)
+    _layers(arms)
+    if not set_optic(optic_id):
+        failure = "Unsupported G17 optic " + optic_id
+        return
+    _seek("Inspect", 2.45)
+    for d in _digits:
+        _open.append(d.basis)
+    _seek("AimIdle", 0.0)
+    _aim = weapon.transform
+    _seek("Idle", 0.0)
+    _home = weapon.transform
+    sample(0.0)
+
+func _seek(name_key: String, seconds: float) -> void:
+    # In the source takes the long magazine and suppressor appear together.
+    # On a mixed loadout follow the magazine for motion that touches its base.
+    var long_take := extended if name_key in ["Reload", "ReloadEmpty", "AimReloadEmpty", "Inspect"] else suppressed
+    var key := ("SD_" if long_take else "") + name_key
+    if key != clip:
+        clip = key
+        animation.play(clip, 0.0)
+    clip_time = clampf(seconds, 0, animation.current_animation_length)
+    animation.seek(clip_time, true)
+
+func configure_pistol(data, on: bool) -> Vector3:
+    extended = int(data.mag_size) > int(_times.capacity)
+    var sight := "none"
+    if "optic" in data:
+        sight = "scope" if int(data.optic) == WeaponSpecs.OPTIC_SCOPE else "sq02_thinframe"
+    if OS.get_environment("CQB_PISTOL_OPTIC") == "none":
+        sight = "none"
+    if sight != optic_id and not set_optic(sight):
+        push_warning("Cannot mount P17 optic " + sight)
+    var has_light: bool = "flash_mounted" in data and bool(data.flash_mounted)
+    if has_light and _light_mount == null:
+        # The existing Weapon node owns and toggles the actual spotlight at the muzzle.
+        _light_mount = Node3D.new()
+        _light_mount.name = "PistolLightMount"
+        weapon.add_child(_light_mount)
+        var kit = load("res://scripts/weapons/gun_kit.gd")
+        kit.build_flash_mount(_light_mount, "pistol")
+        var base := _light_mount.get_child(0) as Node3D
+        base.position = _muzzle.position + Vector3(0, -0.041, 0.039)
+        _layers(_light_mount)
+    if _light_mount != null:
+        _light_mount.visible = has_light
+    return set_suppressed(on)
+
+func set_optic(id: String) -> bool:
+    if not super.set_optic("none" if id == "scope" else id):
+        return false
+    if id == "scope":
+        if _scope == null:
+            _scope = Node3D.new()
+            _scope.name = "PistolScope"
+            _socket.add_child(_scope)
+            var kit = load("res://scripts/weapons/gun_kit.gd")
+            # Rest the rings on the slide. Keep the rear aperture at the socket.
+            var cfg: Dictionary = kit.OPTICS.scope
+            var origin := Vector3(0, cfg.tube_r + cfg.ring_r_add, cfg.back_off)
+            _scope_lens = kit.build_optic(true, _scope, origin)
+            _layers(_scope)
+        optic_id = id
+    if _scope != null:
+        _scope.visible = id == "scope"
+    return true
+
+func set_suppressed(on: bool) -> Vector3:
+    suppressed = on
+    _attachments()
+    return _muzzle.to_local(_tip.global_position) if on else Vector3.ZERO
+
+func _attachments() -> void:
+    # Authored epsilon scales only encode visibility. Keep sockets at unit scale.
+    for part in [_can, _long, _flush, _round]:
+        part.scale = Vector3.ONE
+    _can.visible = suppressed
+    _long.visible = extended
+    _flush.visible = not extended
+    _round.visible = _ammo > 0 or (_reloading() and clip_time >= 0.78)
+
+func inspection_duration(quick: bool) -> float:
+    _check_chamber = quick
+    return CHECK_TIME if quick or components.locked else INSPECT_TIME
+
+func enter(ammo_now: int) -> void:
+    super.enter(ammo_now)
+    _from.clear()
+    _previous_action = Machine.Action.NONE
+    _last_progress = 0.0
+    _outgoing = false
+    _was_recovering = false
+    amount = 0.0
+
+func confirmed_shot(ammo_after: int) -> void:
+    super.confirmed_shot(ammo_after)
+    if _trigger_t == 0.0:
+        _last_round = ammo_after == 0
+        _fire_ads = amount >= 0.5
+
+func begin_reload(empty: bool) -> void:
+    super.begin_reload(empty)
+    _reload_ads = empty and amount >= 0.5
+
+func _reloading() -> bool:
+    return int(snapshot.get("action", 0)) in [Machine.Action.RELOAD_TAC, Machine.Action.RELOAD_EMPTY]
+
+func _reload_time(t: float, empty: bool) -> float:
+    # Retarget the authored two-second take to the same markers that commit inventory.
+    var r: Dictionary = _times["reload_empty" if empty else "reload_tac"]
+    var m: Dictionary = r.markers
+    var source := [0.0, m.mag_release, m.mag_stow, m.mag_draw, m.mag_seat]
+    var dest := [0.0, 0.315, 0.68, 0.78, 1.264]
+    if empty:
+        source.append(m.slide_release)
+        dest.append(1.54)
+    source.append(r.dur)
+    dest.append(2.0)
+    for i in range(1, source.size()):
+        if t <= source[i]:
+            return remap(t, source[i-1], source[i], dest[i-1], dest[i])
+    return 2.0
+
+func _sight_target() -> Transform3D:
+    var lens := _rear.position
+    if optic_id == "scope":
+        lens = _socket.position + _scope_lens.lens.position
+    elif optic != null:
+        lens = _socket.position + optic.lens_center
+    return Transform3D(Basis.IDENTITY, Vector3(-lens.x, -lens.y, -Profile.EYE_RELIEF_M - lens.z))
+
+func _pose(action: int, t: float, p: float, ads: float) -> void:
+    var hip := Transform3D(_home.basis, Profile.HIP_POSITION)
+    var aimed := _sight_target()
+    var target := hip.interpolate_with(aimed, ads)
+    arms.transform = Transform3D.IDENTITY
+    if _reloading():
+        var empty := action == Machine.Action.RELOAD_EMPTY
+        var at := _reload_time(t, empty)
+        # Both takes share the middle pose. End at hip because reload cancels ADS.
+        var from_ads := _reload_ads and empty and at < 1.0
+        var take := "ReloadEmpty" if empty else "Reload"
+        _seek("AimReloadEmpty" if from_ads else take, at)
+        var active := smoothstep(0.0, 0.37, at) * (1.0 - smoothstep(1.55, 2.0, at))
+        var anchor := aimed * _aim.affine_inverse() if from_ads else target * _home.affine_inverse()
+        arms.transform = anchor.interpolate_with(Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.145)), active)
+    elif action == Machine.Action.INSPECT:
+        var inspect := "CheckLocked" if components.locked else ("ChamberCheck" if _check_chamber else "Inspect")
+        _seek(inspect, p * (INSPECT_TIME if inspect == "Inspect" else CHECK_TIME))
+        var active := smoothstep(0.0, 0.18, p) * (1.0 - smoothstep(0.83, 1.0, p))
+        # The authored close-ups need less forward shift than the common 75 degree hip frame.
+        arms.position = (hip.origin - _home.origin).lerp(Vector3(0, 0, 0.112), active)
+    elif action in [Machine.Action.DRAW, Machine.Action.HOLSTER]:
+        _seek("Draw" if action == Machine.Action.DRAW else "Holster", p * 0.4)
+        arms.position = hip.origin - _home.origin
+    elif recovery_t >= 0.0:
+        # Resume at the seated pose. The slide itself waits for the recovery latch.
+        _seek("ReloadEmpty", lerpf(1.264, 2.0, recovery_t / 0.40))
+        arms.position = target.origin - _home.origin
+    elif _trigger_t < 0.4 and action in [Machine.Action.NONE, Machine.Action.FIRE]:
+        var shot := "Last" if _last_round else "Fire"
+        _seek(("Aim" if _fire_ads else "") + shot, _trigger_t)
+        var ref := _aim if _fire_ads else _home
+        # Most recoil comes from the director. Preserve only a little local hand lag.
+        var local_kick := ref.affine_inverse() * weapon.transform
+        arms.transform = target * Transform3D.IDENTITY.interpolate_with(local_kick, 0.23) * weapon.transform.affine_inverse()
+    elif amount > 0.0 and amount < 1.0:
+        _seek("AimOut" if _outgoing else "AimIn", (1.0 - amount if _outgoing else amount) * 0.30)
+        arms.position = (hip.origin - _home.origin).lerp(aimed.origin - _aim.origin, ads)
+    elif amount >= 1.0:
+        _seek("AimLocked" if components.locked else "AimIdle", 0.0)
+        arms.transform = aimed * weapon.transform.affine_inverse()
+    else:
+        var label := "Locked" if components.locked else "Idle"
+        var key := ("SD_" if suppressed else "") + label
+        _seek(label, fposmod(motion_clock, animation.get_animation(key).length))
+        arms.position = hip.origin - _home.origin
+
+func cancel_action(_was_committed: bool) -> void:
+    super.cancel_action(_was_committed)
+    if magazine != null:
+        magazine.visible = true
+
+func _remember() -> void:
+    # Store view-space contacts rather than blending the hand and cuff independently.
+    _from = {"body":arms.transform * weapon.transform, "hand":arms.transform * _support.transform,
+        "left":_support.basis.inverse() * _left.basis, "right":weapon.basis.inverse() * _right.basis,
+        "mag":magazine.transform}
+    for d in _digits:
+        _from[d] = d.basis
+    _mix_time = 0.0
+
+func _settle() -> void:
+    if _from.is_empty():
+        return
+    var k := smoothstep(0.0, RESET_TIME, _mix_time)
+    var inv := arms.transform.affine_inverse()
+    var l := (_from.left as Basis).slerp(_support.basis.inverse() * _left.basis, k)
+    var r := (_from.right as Basis).slerp(weapon.basis.inverse() * _right.basis, k)
+    weapon.transform = inv * (_from.body as Transform3D).interpolate_with(arms.transform * weapon.transform, k)
+    _support.transform = inv * (_from.hand as Transform3D).interpolate_with(arms.transform * _support.transform, k)
+    _left.transform = Transform3D(_support.basis * l, _support.transform * LEFT_WRIST)
+    _right.transform = Transform3D(weapon.basis * r, weapon.transform * RIGHT_WRIST)
+    magazine.transform = (_from.mag as Transform3D).interpolate_with(magazine.transform, k)
+    for d in _digits:
+        d.basis = (_from[d] as Basis).slerp(d.basis, k)
+    if k >= 1.0:
+        _from.clear()
+
+func _support_action(a: int, p: float) -> void:
+    var throwing := a == Machine.Action.THROW
+    var track := Actions.sample({"a":a, "p":p})
+    var key := "R" if throwing else "L"
+    if not track.has(key):
+        return
+    var pose: Dictionary = track[key]
+    var offset: Vector3 = pose.pos
+    var turn: Vector3 = pose.rot
+    if throwing:
+        offset.x = -offset.x - 0.07 * smoothstep(0, 0.18, p) * (1 - smoothstep(0.5, 1.0, p))
+        # Keep the rearward windup clear of the eye with the shorter pistol arm offset.
+        offset.z = minf(offset.z, 0.018)
+        offset.x -= 0.042 * smoothstep(0.0, 0.15, p) * (1.0 - smoothstep(0.35, 0.78, p))
+        turn.x = clampf(turn.x, -9.0, 16.0)
+        turn.y = -turn.y
+        turn.z = -turn.z
+    # The old IK poses are wrist goals. Rotate the entire support chain about the cuff.
+    var rotation := Basis.from_euler(turn * (PI / 180.0) * (0.60 if throwing else 0.24))
+    var pivot := _left.position
+    var move := Transform3D(rotation, pivot + offset - rotation * pivot)
+    _support.transform = move * _support.transform
+    _left.transform = move * _left.transform
+    var opening := float(pose.open)
+    if throwing and p < 0.30 / 0.85:
+        opening *= 0.38
+    for i in _digits.size():
+        _digits[i].basis = _digits[i].basis.slerp(_open[i], opening)
+
+func sync_state(delta: float, snap: Dictionary, ammo_now: int) -> void:
+    if not is_finite(delta) or delta < 0:
+        return
+    _mix_time += delta
+    super.sync_state(delta, snap, ammo_now)
+
+func sample(value: float) -> void:
+    if not failure.is_empty() or animation == null:
+        return
+    var a := int(snapshot.get("action", 0))
+    var p := float(snapshot.get("action_p", 0.0))
+    var t := float(snapshot.get("action_t", 0.0))
+    var interrupted := a != _previous_action and _last_progress < 0.99 and _previous_action in [
+        Machine.Action.INSPECT, Machine.Action.RELOAD_TAC, Machine.Action.RELOAD_EMPTY,
+        Machine.Action.INTERACT, Machine.Action.THROW, Machine.Action.DRAW, Machine.Action.HOLSTER]
+    if interrupted or (recovery_t >= 0 and not _was_recovering):
+        _remember()
+    _previous_action = a
+    _last_progress = p
+    _was_recovering = recovery_t >= 0
+    if not is_equal_approx(value, amount):
+        _outgoing = value < amount
+    amount = clampf(value, 0, 1)
+    _pose(a, t, p, smoothstep(0.0, 1.0, amount))
+    _attachments()
+    var inspecting := a == Machine.Action.INSPECT
+    if not inspecting:
+        _check_chamber = false
+    # Only an inspection can temporarily pull the slide without changing its latch.
+    if not inspecting or components.locked or components.time < components.CYCLE:
+        var motion: Dictionary = components.sample()
+        slide.position = motion.slide
+        barrel.position = motion.barrel
+    if a in [Machine.Action.THROW, Machine.Action.INTERACT]:
+        _support_action(a, p)
+    _settle()
+    # Rotation and translation tracks interpolate independently between baked samples.
+    # Reattach both cuffs at the current wrist pivots, retaining authored forearm twist.
+    _left.position = _support.transform * LEFT_WRIST
+    _right.position = weapon.transform * RIGHT_WRIST
+    if trigger_pull > 0:
+        _trigger.rotation.x = minf(_trigger.rotation.x, -0.12 * trigger_pull)
+    var prop := a == Machine.Action.THROW and p >= 0.20 and p < 0.30 / 0.85
+    if prop or hand_prop != null:
+        _show_prop(prop)
+        if prop:
+            hand_prop.transform = arms.transform * _support.transform
+    contact_error.L = _left.position.distance_to(_support.transform * LEFT_WRIST)
+    contact_error.R = _right.position.distance_to(weapon.transform * RIGHT_WRIST)
+    if optic_id == "scope":
+        _scope_lens.mat.albedo_color.a = _scope_lens.alpha * smoothstep(0.30, 0.85, amount)
+    elif optic != null:
+        optic.camera = camera
+        optic.update_optic()

@@ -293,7 +293,10 @@ var ads_active: bool:
 ## 近战：当前武器快速前捅动画
 func notify_interact() -> void:
     # Cosmetic bridge only; existing Player door/cuff/evidence rules remain authoritative.
-    if m870_director!=null:m870_director.on_interact()
+    if director == rifle_director and rifle_director != null:
+        rifle_director.on_interact()
+    elif m870_director != null:
+        m870_director.on_interact()
 
 func melee_jab() -> void:
     if weapons.is_empty():

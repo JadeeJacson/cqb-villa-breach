@@ -33,7 +33,8 @@ const SMG_VIEW_PATH := "res://scripts/fps/smg/fps_smg_view.gd"
 const SpecialProfile = preload("res://scripts/fps/special/fps_special_profile.gd")
 const SPECIAL_VIEW_PATH := "res://scripts/fps/special/fps_special_view.gd"
 
-const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
+const PISTOL_VIEW_PATH := "res://scripts/fps/pistol/fps_g17_view.gd"
+const PISTOL_V4_PATH := "res://scripts/fps/pistol/fps_pistol_view.gd"
 const PistolProfile := preload("res://scripts/fps/pistol/fps_pistol_profile.gd")
 const VIEW_PATH := "res://scripts/fps/ak/fps_ak_v4_view.gd"
 const VIEW_FOV := 75.0               # V4 手臂是按 75° 标定的；旧视图相机固定 50°
@@ -108,6 +109,11 @@ const VIEW_BY_FAMILY := {
     "pistol": PISTOL_VIEW_PATH, "knife": KNIFE_VIEW_PATH,
 }
 
+static func _view_path(family: String) -> String:
+    if family == "pistol" and OS.get_environment("CQB_PISTOL_V4") == "1":
+        return PISTOL_V4_PATH
+    return String(VIEW_BY_FAMILY.get(family, VIEW_PATH))
+
 func has_slot(index: int) -> bool:
     return _slots.has(index)
 
@@ -174,7 +180,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
     if view_factory.is_valid():
         v = view_factory.call()
     else:
-        var script = load(String(VIEW_BY_FAMILY.get(String(weapon.data.view_family), VIEW_PATH)))
+        var script = load(_view_path(String(weapon.data.view_family)))
         if script == null:
             return false
         v = script.new()
@@ -227,7 +233,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
                 pv = load(SPECIAL_VIEW_PATH).new()
                 pv.family = String(wm.weapons[i].data.id)
             else:
-                pv = load(KNIFE_VIEW_PATH).new() if kind == "knife" else (pistol_factory.call() if pistol_factory.is_valid() else load(PISTOL_VIEW_PATH).new())
+                pv = load(KNIFE_VIEW_PATH).new() if kind == "knife" else (pistol_factory.call() if pistol_factory.is_valid() else load(_view_path("pistol")).new())
             pv.automatic = false
             pv.camera = rig.vm_cam
             rig.holder.add_child(pv)
@@ -326,12 +332,17 @@ func _apply_suppressor() -> void:
     if muzzle == null:
         return
     var on := _is_suppressed()
-    if on and suppressor == null:
-        suppressor = make_suppressor(_vm_layers(gun))
-        muzzle.add_child(suppressor)
-    if suppressor != null:
-        suppressor.visible = on
-    var tip := Vector3(0, 0, -SUPPRESSOR_LEN) if on else Vector3.ZERO
+    var tip := Vector3.ZERO
+    if view.has_method("configure_pistol"):
+        # Authored devices own their mesh and provide the exit point in muzzle space.
+        tip = view.configure_pistol(weapon.data, on)
+    else:
+        if on and suppressor == null:
+            suppressor = make_suppressor(_vm_layers(gun))
+            muzzle.add_child(suppressor)
+        if suppressor != null:
+            suppressor.visible = on
+        tip = Vector3(0, 0, -SUPPRESSOR_LEN) if on else Vector3.ZERO
     if fx != null:
         fx.suppressed = on
         fx.position = tip
@@ -407,6 +418,9 @@ func _build_profile() -> void:
         return
     if view.has_method("sync_state"):
         _profile = PistolProfile.make()
+        if view.has_method("inspection_duration"):
+            _profile.presentation_poses["baked_pistol"] = true
+            _profile.inspect.dur = view.inspection_duration(false)
         _profile["capacity"] = int(d.mag_size)
         _profile["fire_interval"] = maxf(0.11, 60.0 / maxf(float(d.rpm), 1.0))
         pipe.presentation_poses = _profile.get("presentation_poses", {})
@@ -547,6 +561,9 @@ func handle_input(event: InputEvent) -> bool:
     # 检视对全部托管枪开放（原先只接匕首：状态机与各枪 profile 的 inspect
     # 时长早就定义好了，生产输入没接通，其余 10 把枪按 I 无反应——P4-2 F2）。
     if InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
+        if view.has_method("inspection_duration") and sm.can_request(&"inspect") == "":
+            var quick: bool = event is InputEventWithModifiers and event.alt_pressed
+            sm.profile.inspect.dur = view.inspection_duration(quick)
         sm.request(&"inspect")
         return true
     if event.is_action_pressed("fire"):
@@ -572,6 +589,13 @@ func try_switch(index: int) -> bool:
         return true
     sm.request(&"switch", index)
     return true
+
+
+func on_interact() -> bool:
+    # The player already resolved the world interaction. Don't queue a stale hand gesture.
+    if not is_managed() or not pipe.presentation_poses.get("baked_pistol", false):
+        return false
+    return sm.can_request(&"interact") == "" and sm.request(&"interact")
 
 
 func on_melee() -> bool:
@@ -604,13 +628,16 @@ func _enter() -> void:
         view.reset_demo()
     rig.vm_cam.fov = _view_fov
     _apply_suppressor()
-    pipe.reset(true)
+    pipe.reset(not pipe.presentation_poses.get("baked_pistol", false))
     _serial += 1
     _new_machine()
     sm.slot = slot
     sm.start_draw()
     view.transform = pipe.xf
-    view.sample(0.0)
+    if pipe.presentation_poses.get("baked_pistol", false):
+        view.sync_state(0.0, sm.snapshot(), int(weapon.ammo_in_mag))
+    else:
+        view.sample(0.0)
 
 
 func _leave() -> void:
@@ -670,7 +697,8 @@ func tick(delta: float) -> void:
         "fire": _pressed("fire") or _fire_latch,
     }
     _fire_latch = false
-    if view.has_method("fire_ready") and not view.fire_ready():
+    # Empty clicks still go through the FSM's dry-fire / auto-reload path.
+    if view.has_method("fire_ready") and not view.fire_ready() and weapon.ammo_in_mag > 0:
         inp["fire"] = false
     var frame_machine = sm
     var evs: Array = sm.step(delta, inp)
