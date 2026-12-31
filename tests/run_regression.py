@@ -475,9 +475,10 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
-        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures",
+        if name in {"verify", "loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures",
                     "mall_loading_exit", "mall_production_entry", "mall_scene_transition"}:
-            # 用模拟帧时间复现界面时序与场景切换，不能把无界 headless 帧率当 60 Hz。
+            # verify 也按 60 Hz 数帧（例如 240 帧听声窗口），同时用模拟秒限制整局。
+            # 固定步长让低帧率机器上的操作、场景切换和超时计时使用同一时钟。
             suite_args = ["--fixed-fps", "60", *suite_args]
         if name == "mall_production_entry":
             suite_args += ["--", "--mall"]
