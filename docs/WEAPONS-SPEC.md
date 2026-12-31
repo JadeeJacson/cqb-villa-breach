@@ -8,6 +8,7 @@
 - [WEAPON-ROUTING-2026-10-25](#weapon-routing-2026-10-25)
 - [WEAPON-ASSET-CONTRACT-V1](#weapon-asset-contract-v1)
 - [WEAPON-REALISM-V1-INTERFACE](#weapon-realism-v1-interface)
+- [P17 第一人称 G17 V2](#p17-g17-v2)
 - [WEAPON-PISTOL-V1](#weapon-pistol-v1)
 - [WEAPON-SHOTGUN-REALISM-V1](#weapon-shotgun-realism-v1)
 - [WEAPON-SMG-REALISM-V1](#weapon-smg-realism-v1)
@@ -40,7 +41,7 @@
 | m870_realism | shotgun | **M870 专属**：`realism_m870_model` 适配器 + 同一导演/视图，带 hip/ads 呈现偏移 | 泵动 ✓ 管式 ✓ | 与 m870_user 为两套独立美术 |
 | m490 | sawed | **特殊视图**：`fps_special_view`（family=m490，special_v1 模型 + M870 手部参考系）+ 折转铰链 | 折转 ✓ | 无独立装填手部时间轴（复用 M870 掌心参考） |
 | ir40 | launcher | **特殊视图**：`fps_special_view`（family=ir40）+ 五巢转轮逐发推进 | 转轮 ✓ | 同上 |
-| p17 | pistol | 手枪视图 + `PistolProfile` | 滑套 ✓ | — |
+| p17 | pistol | [G17 V2](#p17-g17-v2) + `PistolProfile` | 滑套 ✓ | `CQB_PISTOL_V4=1` 回退 |
 | 匕首 | knife | 刀视图 + `KnifeProfile` | — | — |
 
 ## 口径与解锁
@@ -250,6 +251,29 @@ GIF20fps/240帧与MP4原30fps/360帧均由同一真实帧序列生成，原生�
 - 换弹为 GDScript 标定时间轴 + IK，不是 Blender 烘焙；未借用旧第三人称换弹。详见 `docs/FPS-HANDS-RELOAD-STAGE3.md` 与 `docs/qa/fps-hands-reload/`。
 - 武器接口影响：弹匣在换弹时换父节点（保持世界姿态），读取既有接口挂点，未改 `interface.json`。
 
+
+---
+
+<a id="p17-g17-v2"></a>
+
+## P17 第一人称 G17 V2
+
+P17 默认加载 `assets/fps/pistol/g17_v2.gltf`。单独持有手枪和从主武器切到副武器共用 `fps_g17_view.gd`。存档、弹药、命中、声音和 NPC 外观沿用原系统。下文 V1 记录供旧版和模型实验室对照。
+
+运行时资源包括同目录下的 `g17_v2.gltf` 与四个 `g17_v2_*.bin` 文件。原始 GLB 更新时运行 `python tools/art/pack_fps_viewmodel.py input.glb assets/fps/pistol/g17_v2.gltf`，再由 Godot 4.7.2 导入。该工具保留每段网格、贴图和动画的字节内容，导入后无需运行脚本。
+
+| 操作或状态 | 画面和结算 |
+|---|---|
+| 拔枪、收枪、腰射、瞄准 | 动作由导演时钟采样。行走、冲刺、贴墙、近战和后坐继续走公共姿态管线。 |
+| 射击、最后一发 | 只在 Weapon 确认后播放。空仓保持滑套后定，切枪再切回也保留。弹壳由 Weapon 生成一次。 |
+| 战术换弹、空仓换弹 | 基准时钟 1.40 秒装入弹匣，空仓在 1.76 秒释放滑套。两者之间打断会先补完复位，再允许射击。 |
+| 默认 I、Alt + I | I 完整检视，Alt + I 快速查膛。空仓自动采用挂机检查。检视不会换弹或改变库存。 |
+| 互动、投掷 | 左手离枪执行动作。世界交互、投掷物数量与释放时点仍由原系统管理。 |
+| 装备 | 红点使用 SQ02，倍镜与手电座沿用 GunKit。普通和快换弹匣用短底板，扩容用长底板。消音器独立控制外观、枪口焰和枪口位置。 |
+
+启动前设置 `CQB_PISTOL_V4=1` 可对照旧版。只想看参考视频的机械瞄具时设置 `CQB_PISTOL_OPTIC=none`，它只影响视图。退出并清除对应的环境变量即可恢复默认。
+
+Godot 4.7.2 导入后，运行 `python tools/run_pistol_fps_checks.py --godot <Godot路径> --output <仓库外目录>`。其中 `tests/verify_fps_g17.gd` 使用实际 GLB 和导演，替身武器记录弹药提交与射击次数。真实 Player 与 WeaponManager 的切枪和动作时钟由 `tests/run_regression.py` 的 `fps_policy` 套件覆盖。实机复核应包括窄门贴墙、快速中断检视、连续切枪、不同配件下的瞄准遮挡与换弹手腕姿态。
 
 ---
 

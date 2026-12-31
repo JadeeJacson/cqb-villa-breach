@@ -171,6 +171,7 @@ SPECS = {
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
+    "fps_g17": ("verify_fps_g17.gd", 120, 7800, r"\[G17\] checks=(\d+) failed=(\d+)"),
     "fps_state": ("verify_fps_state.tscn", 90, 218, r"\[FPS-STATE\] checks=(\d+) failed=(\d+)"),
     "fps_pose": ("verify_fps_pose.tscn", 90, 62, r"\[FPS-POSE\] checks=(\d+) failed=(\d+)"),
     "fps_director": ("verify_fps_director.tscn", 90, 103, r"\[FPS-DIRECTOR\] checks=(\d+) failed=(\d+)"),

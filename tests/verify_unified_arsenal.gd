@@ -43,7 +43,7 @@ func run() -> void:
         "vk9": "res://scripts/fps/smg/fps_smg_view.gd",
         "m490": "res://scripts/fps/special/fps_special_view.gd",
         "ir40": "res://scripts/fps/special/fps_special_view.gd",
-        "p17": "res://scripts/fps/pistol/fps_pistol_view.gd",
+        "p17": "res://scripts/fps/pistol/fps_g17_view.gd",
     }
     for id in routes:
         await _check_director(id, routes[id])

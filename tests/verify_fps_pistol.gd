@@ -117,7 +117,9 @@ func test_director(world:Node,real_rifle:bool=false) -> void:
     director.set_gdq(real_rifle);wm.director=director
     wm.current_index=1;director.on_weapon_changed()
     check(director.is_managed() and director.slot==1,"pistol managed slot")
-    check(rig.vm_cam.fov==68.0,"pistol FOV profile")
+    var baked := real_rifle and OS.get_environment("CQB_PISTOL_V4") != "1"
+    check(director.view.get_script().resource_path == (Director.PISTOL_VIEW_PATH if baked else Director.PISTOL_V4_PATH),"production / fallback pistol route")
+    check(rig.vm_cam.fov==Profile.Frame.VM_FOV and rig.vm_cam.fov==75.0,"pistol FOV follows the common frame")
     check(director._bolt==null,"no duplicate slide writer")
     check(director.pipe.presentation_poses.has("throw"),"pistol pose override lives in sole pipeline")
     for i in 30:director.tick(1.0/60)
@@ -151,7 +153,11 @@ func test_director(world:Node,real_rifle:bool=false) -> void:
         director.sm.request(&"melee")
         for i in 60:director.tick(1.0/60)
         check(wm.weapons[1].finishes-finishes_before==(1 if cancel_t>1.4 else 0),"cancel inventory commit boundary "+str(cancel_t))
-        check(director.view.magazine.visible and not director.view.spare.visible,"cancel magazines restored")
+        if baked:
+            check(director.view.magazine.visible and director.view.magazine.transform.is_equal_approx(director.view.seated_transform)
+                and director.view.find_children("WPN_Magazine", "Node3D", true, false).size()==1, "baked magazine restored at its seat")
+        else:
+            check(director.view.magazine.visible and not director.view.spare.visible,"cancel magazines restored")
         check(director.view.components.locked==(cancel_t<1.4),"cancel slide semantics "+str(cancel_t))
     wm.current_index=0;director.on_weapon_changed()
     check(director.slot==0 and director.is_managed(),"switch to rifle restores cache")
