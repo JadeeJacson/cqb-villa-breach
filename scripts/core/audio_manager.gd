@@ -868,7 +868,51 @@ func _put_shot(key: String, samples: PackedFloat32Array, far_cut: float) -> void
     _bank[key + "_far"] = _make_stream(_dull(samples, far_cut))
 
 
+# Short contacts for the P17 rig. Build these once, outside the action loop.
+func _build_p17_contacts() -> void:
+    var latch := _mix([
+        _noise(0.024, 6000.0, 184.0, 0.67, 1300.0),
+        _tone(0.035, 1350.0, 145.0, 0.15, 890.0),
+        _delayed(_noise(0.042, 2400.0, 92.0, 0.38, 350.0), 0.018)])
+    var seat := _mix([
+        _noise(0.060, 2800.0, 75.0, 0.74, 160.0),
+        _tone(0.075, 330.0, 61.0, 0.32, 142.0),
+        _delayed(latch, 0.017)])
+    var stop := _mix([
+        _noise(0.043, 7400.0, 140.0, 0.83, 920.0),
+        _tone(0.066, 2070.0, 88.0, 0.16, 1540.0),
+        _delayed(_noise(0.043, 2950.0, 104.0, 0.57), 0.009)])
+    _bank["p17_latch"] = _make_stream(latch)
+    _bank["p17_seat"] = _make_stream(seat)
+    _bank["p17_glove"] = _make_stream(_mix([
+        _noise(0.084, 1550.0, 36.0, 0.41, 400.0),
+        _delayed(_noise(0.090, 2400.0, 37.0, 0.26, 450.0), 0.045)]))
+    _bank["p17_pull"] = _make_stream(_mix([
+        _noise(0.095, 4100.0, 34.0, 0.42, 1400.0),
+        _delayed(_noise(0.094, 2800.0, 35.0, 0.36, 660.0), 0.060),
+        _delayed(latch, 0.184)]))
+    _bank["p17_return"] = _make_stream(_mix([
+        _noise(0.082, 3400.0, 39.0, 0.49, 700.0), _delayed(stop, 0.067)]))
+    # One sample per confirmed shot. A locked slide has no forward impact.
+    for sd in [false, true]:
+        var key := "p17_sd" if sd else "p17_fire"
+        var report := _mix([
+            _noise(0.125, 1700.0, 47.0, 0.46, 210.0),
+            _tone(0.11, 118.0, 41.0, 0.32, 68.0),
+            _delayed(_noise(0.092, 900.0, 36.0, 0.20, 160.0), 0.016)
+        ]) if sd else _mix([
+            _noise(0.105, 5800.0, 55.0, 0.96, 500.0),
+            _tone(0.100, 159.0, 42.0, 0.55, 65.0),
+            _delayed(_noise(0.150, 1920.0, 30.0, 0.43, 250.0), 0.011)])
+        var rear := _delayed(_noise(0.040, 4300.0, 130.0, 0.25, 650.0), 0.035)
+        var forward := _delayed(_noise(0.050, 5200.0, 112.0, 0.31, 970.0), 0.105)
+        var cutoff := 560.0 if sd else 900.0
+        _put_shot(key, _mix([report, rear, forward]), cutoff)
+        _put_shot(key + "_last", _mix([report, rear]), cutoff)
+
+
 func _build_bank() -> void:
+    _build_p17_contacts()
     # --- 枪声：每条都存「近」「远」两版（近处炸耳、远处沉闷，切点见 FAR_SHOT_MIN_M）---
     # cutoff 越低越闷；手枪那声脆响的能量几乎全在高频上，所以远处切得最狠。
     _put_shot("pistol_shot", _mix([

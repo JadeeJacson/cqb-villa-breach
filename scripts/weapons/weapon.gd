@@ -33,6 +33,8 @@ var m870_managed := false
 ## FPS 管线接管步枪槽时由 director 置位：弹道/弹药/音效仍走这里，
 ## 但旧 rig 的视图后坐不再叠加（P4 清单「旧 rig 抖动叠加」项，2026-10-31 处理）。
 var fps_managed := false
+## Nonempty while the new pistol view supplies its own near-field smoke and report.
+var fps_shot_fx := ""
 ## 压枪弹道状态（P0）：连发序号 + 距上一发时长（停火 0.35s 归零重启弹道）。
 var spray_index := 0
 var _since_shot := 99.0
@@ -345,7 +347,11 @@ func try_fire(spread_deg: float) -> bool:
     # 压制：子弹从活着的敌人身边 1.3m 内掠过 → 惊惧缩头
     _suppress_near_misses(muzzle_world, from + base_dir * 60.0)
 
-    AudioManager.play_3d(data.sound_key, muzzle_world, -4.0, randf_range(0.97, 1.03), 70.0)
+    var shot_sound: String = data.sound_key
+    var custom_fx := fps_managed and not fps_shot_fx.is_empty()
+    if custom_fx:
+        shot_sound = fps_shot_fx + ("_last" if ammo_in_mag == 0 else "")
+    AudioManager.play_3d(shot_sound, muzzle_world, -4.0, randf_range(0.97, 1.03), 70.0)
     # 枪声按半径广播：装了抑制器就只剩 9m，隔壁房间听不见
     SoundBus.ping(muzzle_world,
         SoundBus.GUNSHOT_SUPPRESSED if data.suppressed else SoundBus.GUNSHOT,
@@ -366,7 +372,8 @@ func try_fire(spread_deg: float) -> bool:
     if not bool(data.suppressed):   # 消音器：不出枪口火光、不亮焰光灯
         Effects.muzzle_flash(muzzle_world)
     # P4 枪口余烟：焰光之后一小口灰烟；抑制器口径小、烟也小
-    Effects.muzzle_smoke(muzzle_world, base_dir, 0.5 if bool(data.suppressed) else 1.0)
+    if not custom_fx:
+        Effects.muzzle_smoke(muzzle_world, base_dir, 0.5 if bool(data.suppressed) else 1.0)
     if _m870 != null:
         if not m870_managed:_m870.begin_cycle()
     else:

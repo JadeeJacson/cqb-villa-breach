@@ -7,9 +7,12 @@ uniform float intensity = 2.2;
 uniform float rot = 0.0;
 uniform float fan_flip = 0.0;
 
+// Replacing the model basis for a billboard also discards the mesh scale.
+uniform float billboard_scale = 1.0;
+
 void vertex() {
 	if (mode == 0) {
-		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * billboard_scale, INV_VIEW_MATRIX[1] * billboard_scale, INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 	}
 }
 
@@ -26,7 +29,7 @@ void fragment() {
 		float spikes = pow(abs(cos(a * 3.0)), 8.0);
 		core = exp(-r * r * 12.0);
 		s = core * 1.2 + spikes * exp(-r * 3.4) * 0.85;
-		s *= smoothstep(1.0, 0.7, r);
+		s *= 1.0 - smoothstep(0.7, 1.0, r);
 	} else {
 		float u = mix(UV.y, 1.0 - UV.y, fan_flip);
 		float v = abs(UV.x * 2.0 - 1.0);

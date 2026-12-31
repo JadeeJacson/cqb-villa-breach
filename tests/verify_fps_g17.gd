@@ -1,5 +1,5 @@
 extends SceneTree
-## Production director / imported GLB. The fake weapon counts slot changes, shots and commits.
+## Production director / imported glTF. The fake weapon counts slot changes, shots and commits.
 const Director = preload("res://scripts/fps/fps_director.gd")
 const Fixtures = preload("res://tests/verify_fps_director.gd")
 const Machine = preload("res://scripts/fps/core/fps_state_machine.gd")
@@ -11,13 +11,25 @@ class Data extends Fixtures.FakeData:
     var flash_mounted := false
     var optic := 0
 
+class PlayerFixture extends Fixtures.FakePlayer:
+    var long_gun_clearance := 0.0
+
+class GunFixture extends Fixtures.FakeWeapon:
+    var fps_shot_fx := ""
+    var reject := false
+    var reload_time_scale := 1.0
+
+    func try_fire(spread: float) -> bool:
+        return false if reject else super.try_fire(spread)
+
+var sounds: Array[String] = []
 var checks := 0
 var failed := 0
 var world := Node3D.new()
 var wm := Fixtures.FakeWm.new()
-var gun := Fixtures.FakeWeapon.new()
+var gun := GunFixture.new()
 var rig := Fixtures.FakeRig.new()
-var player := Fixtures.FakePlayer.new()
+var player := PlayerFixture.new()
 var director := Director.new()
 var keys := {}
 var view: G17
@@ -50,6 +62,7 @@ func run() -> void:
     wm.weapons.append(gun)
     wm.add_child(director)
     director.input_source = func(action: String) -> bool: return keys.get(action, false)
+    director.sfx = func(key: String, _db: float, _pitch: float): sounds.append(key)
     wm.director = director
     check(director.setup(wm, player, rig), "P17 as the first managed slot")
     director.on_weapon_changed()
@@ -68,6 +81,8 @@ func run() -> void:
                 test_reload(hz, true)
         gun.data.mag_size = 17
         test_interrupts()
+        test_feedback()
+        test_audio_bank()
     world.free()
     print("[G17] checks=%d failed=%d" % [checks, failed])
     quit(1 if failed else 0)
@@ -79,6 +94,7 @@ func advance(count: int, hz: int = 60) -> void:
 
 func fresh(rounds: int) -> void:
     keys.clear()
+    sounds.clear()
     gun._fire_cd = 0.0
     gun.ammo_in_mag = rounds
     gun.mags.assign([gun.data.mag_size, gun.data.mag_size])
@@ -133,11 +149,19 @@ func test_inputs() -> void:
     check(view.slide.position.z > 0.01, "press check is shown")
     advance(100)
     check(gun.ammo_in_mag==12 and gun.finishes==commits and not view.components.locked, "inspection does not commit or lock")
+    check(sounds == ["p17_latch","p17_seat","p17_pull","p17_return"], "inspection sounds follow magazine and slide")
+    sounds.clear()
     inspect(true)
     advance(50)
     check(view.clip=="ChamberCheck" and view.slide.position.z>0.03, "quick chamber check")
+    var open := view.slide.position.z
     keys.aim=true
-    advance(18)
+    advance(1)
+    check(is_equal_approx(view.slide.position.z, open), "no snap when cancelling an open chamber check")
+    advance(2)
+    check(view.slide.position.z > 0 and view.slide.position.z < open, "slide springs back between frames")
+    advance(15)
+    check(sounds == ["p17_pull","p17_return"], "open check closes once on interruption")
     check(view.clip=="AimIdle" and view.slide.position.is_zero_approx(), "ADS interrupts check")
     keys.fire=true
     advance(2)
@@ -197,6 +221,7 @@ func test_variant(sd: bool) -> void:
     fresh(1)
     var prefix := "SD_" if sd else ""
     check(view.clip==prefix+"Idle","variant idle")
+    check(gun.fps_shot_fx == ("p17_sd" if sd else "p17_fire"), "sound follows suppressor")
     check(view._can.visible==sd and not view._long.visible and view._flush.visible,"standard magazine independent of suppressor")
     check(director.suppressor==null and director.fx.suppressed==sd,"no second suppressor")
     var exit_point: Vector3 = view._tip.global_position if sd else view._muzzle.global_position
@@ -211,6 +236,7 @@ func test_variant(sd: bool) -> void:
     advance(56)
     check(view.clip==prefix+"CheckLocked" and not view._round.visible and view.components.locked,"empty inspection")
     advance(75)
+    check(sounds == ["p17_glove","p17_glove"], "empty check never pretends to release the slide")
     var shots:=gun.shots
     keys.fire=true
     advance(3)
@@ -255,6 +281,10 @@ func test_reload(hz: int, empty: bool) -> void:
         var right_angle := view._right.global_basis.z.angle_to(view.weapon.global_basis.z)
         check(maxf(left_angle, right_angle) < deg_to_rad(30.0), "no inverted wrist during reload")
         check(view.weapon.transform.is_finite() and view._support.transform.is_finite(),"valid sample")
+    var expected := ["p17_latch","p17_glove","p17_seat"]
+    if empty:
+        expected.append("p17_return")
+    check(sounds == expected, "one cue per contact at " + str(hz))
     check(peak>0.12 and view.magazine.transform.is_equal_approx(view.seated_transform), "extracted and returned")
     check(view.fire_ready() and gun.ammo_in_mag==gun.data.mag_size,"reload ends ready")
 
@@ -263,13 +293,23 @@ func test_interrupts() -> void:
     director.sm.request(&"reload")
     advance(90)
     check(view.needs_release and view.components.locked and not view.fire_ready(),"committed but locked")
+    sounds.clear()
     director.set_dead(true)
     director.set_dead(false)
     director.on_weapon_changed()
     advance(6)
     check(view.components.locked and not view.fire_ready(),"re-entry cannot skip release")
-    advance(54)
+    advance(12)
+    check(view.components.locked and sounds.is_empty(), "do not play recovery while drawing")
+    advance(42)
+    check(sounds == ["p17_return"], "interrupted empty reload recovers exactly once")
     check(view.fire_ready() and not view.components.locked,"interrupt visibly recovers")
+    fresh(9)
+    inspect(true)
+    advance(6)
+    keys.aim = true
+    advance(135)
+    check(sounds.is_empty(), "early cancel never plays future chamber cues")
     fresh(9)
     inspect(false)
     advance(80)
@@ -279,3 +319,79 @@ func test_interrupts() -> void:
     check(view.to_local(view._left.global_position).distance_to(before)<0.05,"inspection interrupt starts at previous cuff")
     advance(20)
     check(view.magazine.transform.is_equal_approx(view.seated_transform) and gun.ammo_in_mag==9,"no ghost magazine after cancel")
+
+func test_feedback() -> void:
+    var near := []
+    var kicks := []
+    for sd in [false, true]:
+        gun.data.suppressed = sd
+        fresh(4)
+        var fx = director.fx
+        check(fx.compact, "P17 uses compact presentation")
+        fx.reset()
+        var shots: int = fx.shots
+        keys.fire = true
+        advance(1, 30)
+        keys.clear()
+        check(fx.shots == shots + 1 and gun.ammo_in_mag == 3, "single report per confirmed shot")
+        check(fx.is_flashing() != sd and fx._light.visible != sd, "first frame flash / suppression")
+        check(fx.active_puffs() == 1, "one wisp on each shot")
+        var puff: Dictionary = fx._puffs[posmod(fx._puff_i - 1, fx._puffs.size())]
+        var node := puff.n as MeshInstance3D
+        check(node.top_level and node.global_position.distance_to(gun._muzzle.global_position) < 0.060, "smoke spawns near the current tip")
+        var size: float = node.material_override.get_shader_parameter("billboard_scale")
+        check(size > 0.018 and size < 0.065, "initial smoke size survives billboarding")
+        if not sd:
+            var width: float = fx._star_mat.get_shader_parameter("billboard_scale")
+            check(width > 0.35 and width < 0.70, "compact flash")
+        kicks.append(director.pipe._kr.x)
+        var start := node.global_position
+        view.position.x += 0.12
+        check(node.global_position.is_equal_approx(start), "smoke detached from weapon")
+        view.position.x -= 0.12
+        advance(5)
+        check(node.global_position.y > start.y and not fx.is_flashing(), "smoke rises after light decays")
+        advance(32)
+        check(fx.active_puffs() == 0 and not node.visible, "puff expires")
+        player.long_gun_clearance = 1.0
+        advance(18)
+        near.append(director.pipe.parts.spring_pos.z)
+        keys.aim = true
+        advance(20)
+        check(absf(director.pipe.parts.spring_pos.z) < 0.0001, "wall retract never offsets ADS")
+        player.long_gun_clearance = 0.0
+        keys.clear()
+        advance(30)
+    check(near[0] > 0.022 and near[0] < near[1] and near[1] < 0.054, "longer version tucks further at a wall")
+    check(kicks[0] > kicks[1] and kicks[1] > 0.1, "distinct visual impulses")
+    fresh(4)
+    var before: int = director.fx.shots
+    gun.reject = true
+    keys.fire = true
+    advance(1, 15)
+    check(gun.ammo_in_mag == 4 and director.fx.shots == before and director.pipe._kr.is_zero_approx(), "rejected shot cannot kick or flash")
+    gun.reject = false
+    fresh(0)
+    gun.reload_time_scale = 0.5
+    check(director.sm.request(&"reload"), "fast reload")
+    advance(5, 10)
+    check(sounds == ["p17_latch","p17_glove"], "fast reload markers survive skipped frames")
+    advance(7, 10)
+    check(sounds == ["p17_latch","p17_glove","p17_seat","p17_return"], "fast reload no missing or repeated cues")
+    gun.reload_time_scale = 1.0
+
+func test_audio_bank() -> void:
+    var bank = root.get_node("AudioManager")
+    for cue in G17.Profile.G17_AUDIO.values():
+        check(bank.has_key(cue[0]), "contact sample " + cue[0])
+    for key in ["p17_fire", "p17_sd"]:
+        for suffix in ["", "_last"]:
+            var name_key: String = key + suffix
+            check(bank.has_key(name_key) and bank.has_key(name_key + "_far"), "both distance variants " + name_key)
+            var sample: AudioStreamWAV = bank.stream_for(name_key, 0.0)
+            var data := sample.data
+            var peak := 0
+            for i in range(0, data.size(), 2):
+                peak = maxi(peak, absi(data.decode_s16(i)))
+            check(peak > 1000 and peak < 32767, "audible sample without clipping")
+        check(bank.stream_for(key, 0.0).data != bank.stream_for(key + "_last", 0.0).data, "no forward slide impact on the last shot")

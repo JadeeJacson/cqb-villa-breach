@@ -20,6 +20,7 @@ const PUFF_EVERY := 2             # 连射时每 N 发出一团烟，别糊满�
 const SUPP_PUFF_SIZE := 0.045     # 消音器口余烟（米）
 const SUPP_PUFF_A := Vector2(0.12, 0.05)   # 余烟不透明度：腰射 / ADS
 
+var compact := false             # Short P17 flash, independent smoke after venting.
 var shots := 0
 var suppressed := false           # 由导演按 weapon.data.suppressed 设置
 var _t := 1.0e9
@@ -73,6 +74,7 @@ func setup(layer_mask: int) -> void:
         pn.material_override = pm
         _prep(pn)
         pn.visible = false
+        pn.top_level = compact
         add_child(pn)
         _puffs.append({"n": pn, "t": 1.0e9, "drift": Vector3.ZERO, "size": 0.1, "a": 0.2})
     _hide_flash()
@@ -108,21 +110,27 @@ func fire(seed_v: Vector2, ads: float) -> void:
         _hide_flash()
         _t = 1.0e9
         _spawn_puff(seed_v, ads)
-        var p: Dictionary = _puffs[(_puff_i - 1 + _puffs.size()) % _puffs.size()]
-        p["size"] = SUPP_PUFF_SIZE * (1.0 + 0.2 * seed_v.y)
-        p["a"] = lerpf(SUPP_PUFF_A.x, SUPP_PUFF_A.y, clampf(ads, 0.0, 1.0))
-        (p["n"] as MeshInstance3D).position = Vector3(0, 0, -0.02)
         return
     _t = 0.0
     var k := lerpf(1.0, ADS_SCALE, clampf(ads, 0.0, 1.0))
     _scale = k * (1.0 + 0.18 * seed_v.y)
+    if compact:
+        _scale *= 0.57
+        _star_mat.set_shader_parameter("billboard_scale", _scale)
+        _light.position.z = -0.055
     _star_mat.set_shader_parameter("rot", seed_v.x * PI)
     _star.scale = Vector3(_scale, _scale, 1.0)
     for i in _fans.size():
-        _fans[i].scale = Vector3(_scale, 0.85 + 0.3 * absf(seed_v.x), 1.0)
+        if compact:
+            # FACE_Y has its length on local Z. Keep the base at the muzzle.
+            var depth := (0.36 + 0.08 * absf(seed_v.x)) * k
+            _fans[i].scale = Vector3(_scale, 1.0, depth)
+            _fans[i].position.z = -0.16 * depth
+        else:
+            _fans[i].scale = Vector3(_scale, 0.85 + 0.3 * absf(seed_v.x), 1.0)
         _fan_mats[i].set_shader_parameter("fan_flip", 0.0)
     _light.visible = true
-    if shots % PUFF_EVERY == 1:
+    if compact or shots % PUFF_EVERY == 1:
         _spawn_puff(seed_v, ads)
     _apply(0.0)
 
@@ -131,12 +139,34 @@ func _spawn_puff(seed_v: Vector2, ads: float) -> void:
     var p: Dictionary = _puffs[_puff_i]
     _puff_i = (_puff_i + 1) % _puffs.size()
     p["t"] = 0.0
-    p["drift"] = Vector3(seed_v.x * 0.03, 0.05 + 0.02 * seed_v.y, -0.03)
-    p["size"] = 0.07 * (1.0 + 0.2 * seed_v.y)
-    p["a"] = lerpf(0.20, 0.06, clampf(ads, 0.0, 1.0))
+    var drift := Vector3(seed_v.x * 0.03, 0.05 + 0.02 * seed_v.y, -0.03)
+    var origin := Vector3(0, 0, -0.02 if suppressed else -0.06)
+    var opacity := SUPP_PUFF_A if suppressed else Vector2(0.20, 0.06)
+    p["size"] = (SUPP_PUFF_SIZE if suppressed else 0.07) * (1.0 + 0.2 * seed_v.y)
+    p["a"] = lerpf(opacity.x, opacity.y, clampf(ads, 0.0, 1.0))
     var n := p["n"] as MeshInstance3D
-    n.position = Vector3(0, 0, -0.06)
+    if compact:
+        # Each puff leaves the weapon. A turn, recoil or a reload cannot drag it back.
+        origin = to_global(Vector3(0, 0, -0.014 if suppressed else -0.026))
+        drift = global_basis.x * (seed_v.x * 0.022) - global_basis.z * 0.052 + Vector3.UP * (0.075 + seed_v.y * 0.018)
+        p["size"] *= 0.72
+        p["a"] *= 0.77
+    p["origin"] = origin
+    p["drift"] = drift
     n.visible = true
+    _sample_puff(p, 0.0)
+
+
+func _sample_puff(p: Dictionary, f: float) -> void:
+    var n := p["n"] as MeshInstance3D
+    var mat := n.material_override as ShaderMaterial
+    var size: float = float(p["size"]) * (1.0 + 2.2 * f)
+    n.scale = Vector3.ONE * size
+    n.position = (p["origin"] as Vector3) + (p["drift"] as Vector3) * f
+    if compact:
+        mat.set_shader_parameter("billboard_scale", size)
+        mat.set_shader_parameter("phase", 1.0 + 2.8 * f + 22.0 * p.drift.x)
+    mat.set_shader_parameter("alpha", float(p["a"]) * (1.0 - f) * (1.0 - f))
 
 
 func tick(delta: float) -> void:
@@ -155,11 +185,7 @@ func tick(delta: float) -> void:
         if t >= PUFF_T:
             n.visible = false
             continue
-        var f := t / PUFF_T
-        var s: float = float(p["size"]) * (1.0 + 2.2 * f)
-        n.scale = Vector3(s, s, s)
-        n.position = Vector3(0, 0, -0.06) + (p["drift"] as Vector3) * f
-        (n.material_override as ShaderMaterial).set_shader_parameter("alpha", float(p["a"]) * (1.0 - f) * (1.0 - f))
+        _sample_puff(p, t / PUFF_T)
 
 
 func is_flashing() -> bool:

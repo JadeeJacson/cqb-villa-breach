@@ -315,6 +315,7 @@ func _build_fx() -> void:
         fx = MuzzleFx.new()
         fx.name = "FpsMuzzleFx"
         muzzle.add_child(fx)
+        fx.compact = view.has_method("configure_pistol")
         fx.setup(_vm_layers(gun))
     _apply_suppressor()
     _bolt = null if _snapshot_reload() or view.has_method("sync_state") else gun.find_child("WPN_ChargeHandle", true, false) as Node3D
@@ -336,6 +337,8 @@ func _apply_suppressor() -> void:
     if view.has_method("configure_pistol"):
         # Authored devices own their mesh and provide the exit point in muzzle space.
         tip = view.configure_pistol(weapon.data, on)
+        if "fps_shot_fx" in weapon:
+            weapon.fps_shot_fx = "p17_sd" if on else "p17_fire"
     else:
         if on and suppressor == null:
             suppressor = make_suppressor(_vm_layers(gun))
@@ -418,9 +421,9 @@ func _build_profile() -> void:
         return
     if view.has_method("sync_state"):
         _profile = PistolProfile.make()
-        if view.has_method("inspection_duration"):
+        if view.has_method("inspection_action"):
             _profile.presentation_poses["baked_pistol"] = true
-            _profile.inspect.dur = view.inspection_duration(false)
+            _profile.inspect = view.inspection_action(false)
         _profile["capacity"] = int(d.mag_size)
         _profile["fire_interval"] = maxf(0.11, 60.0 / maxf(float(d.rpm), 1.0))
         pipe.presentation_poses = _profile.get("presentation_poses", {})
@@ -561,9 +564,9 @@ func handle_input(event: InputEvent) -> bool:
     # 检视对全部托管枪开放（原先只接匕首：状态机与各枪 profile 的 inspect
     # 时长早就定义好了，生产输入没接通，其余 10 把枪按 I 无反应——P4-2 F2）。
     if InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
-        if view.has_method("inspection_duration") and sm.can_request(&"inspect") == "":
+        if view.has_method("inspection_action") and sm.can_request(&"inspect") == "":
             var quick: bool = event is InputEventWithModifiers and event.alt_pressed
-            sm.profile.inspect.dur = view.inspection_duration(quick)
+            sm.profile.inspect = view.inspection_action(quick)
         sm.request(&"inspect")
         return true
     if event.is_action_pressed("fire"):
@@ -628,6 +631,11 @@ func _enter() -> void:
         view.reset_demo()
     rig.vm_cam.fov = _view_fov
     _apply_suppressor()
+    if pipe.presentation_poses.get("baked_pistol", false):
+        var sd := _is_suppressed()
+        pipe.handling = PistolProfile.G17_HANDLING_SD if sd else PistolProfile.G17_HANDLING
+        pipe.presentation_poses["tuck_scale"] = 0.84 if sd else 0.56
+        pipe.presentation_poses["near_start"] = 0.24 if sd else 0.62
     pipe.reset(not pipe.presentation_poses.get("baked_pistol", false))
     _serial += 1
     _new_machine()
@@ -649,6 +657,8 @@ func _leave() -> void:
         view.cancel_action(false)
     _managed = false
     weapon.set("fps_managed", false)
+    if "fps_shot_fx" in weapon:
+        weapon.fps_shot_fx = ""
     if fx != null:
         fx.reset()
     if hitmark != null:
@@ -700,13 +710,18 @@ func tick(delta: float) -> void:
     # Empty clicks still go through the FSM's dry-fire / auto-reload path.
     if view.has_method("fire_ready") and not view.fire_ready() and weapon.ammo_in_mag > 0:
         inp["fire"] = false
+    var baked: bool = pipe.presentation_poses.get("baked_pistol", false)
+    # Decay the previous flash before firing. A long render frame must still show a new shot.
+    if baked:
+        _tick_fx(delta)
     var frame_machine = sm
     var evs: Array = sm.step(delta, inp)
     if not _managed or frame_machine != sm:
         return                       # 本帧状态机切枪生效，已释放
     var snap: Dictionary = sm.snapshot()
     _drive_hand_action(snap)
-    _tick_fx(delta)
+    if not baked:
+        _tick_fx(delta)
     if _gdq_pending:
         _apply_gdq_profile()
     if "long_gun_clearance" in player: snap["clearance"] = player.long_gun_clearance
@@ -717,7 +732,10 @@ func tick(delta: float) -> void:
     if _snapshot_reload():
         view.sync_fps_snapshot(snap, delta)
     elif view.has_method("sync_state"):
+        var latched: bool = baked and view.needs_release
         view.sync_state(delta, snap, int(weapon.ammo_in_mag))
+        if latched and not view.needs_release:
+            _pistol_sound("slide_release")
     elif float(view.rate) != 0.0:
         view.advance(delta * _reload_action_rate)
         if _view_end_pending:
@@ -859,6 +877,11 @@ func _on_event(event_name: StringName, data: Dictionary) -> void:
         &"action_cancelled":
             if _is_reload(int(data.get("action", 0))):
                 _cancel_view_reload(bool(data.get("committed", false)))
+            elif data.action == Machine.Action.INSPECT and pipe.presentation_poses.get("baked_pistol", false):
+                # A check interrupted while open still closes, but its future markers are gone.
+                if data.reason in [&"ads", &"sprint", &"move"] and not view.components.locked \
+                        and view.slide.position.z > 0.012 and view.clip_time < sm.profile.inspect.markers.get("return_slide", 0.0):
+                    _sfx("p17_return", -14.0, 1.0)
         &"action_finished":
             if _is_reload(int(data.get("action", 0))):
                 _end_view_reload()
@@ -884,6 +907,8 @@ func _on_shot(data: Dictionary) -> void:
     wm._try_shoot()
     var ammo1 = weapon.get("ammo_in_mag")
     if ammo0 != null and ammo1 != null and int(ammo1) >= int(ammo0):
+        if pipe.presentation_poses.get("baked_pistol", false):
+            data["rejected"] = true
         return
     if view.has_method("confirmed_shot"):
         view.confirmed_shot(int(ammo1))
@@ -977,14 +1002,25 @@ func _tick_fx(delta: float) -> void:
             _bolt.position = _bolt_rest
 
 
+func _pistol_sound(marker: String) -> void:
+    var cue: Array = PistolProfile.G17_AUDIO.get(marker, [])
+    if not cue.is_empty():
+        _sfx(cue[0], cue[1], cue[2])
+
+
 func _on_marker(a: int, marker: String) -> void:
+    if a == Machine.Action.INSPECT and pipe.presentation_poses.get("baked_pistol", false):
+        _pistol_sound(marker)
+        return
     if _is_reload(a):
         if _snapshot_reload() and marker == "charge_handle":
             weapon.set_meta(_charge_key(), false)
             _sfx("reload_slide", -12.0, 1.05)
         if view.has_method("marker"):
             view.marker(marker, int(weapon.ammo_in_mag))
-        if marker == "mag_release":
+        if pipe.presentation_poses.get("baked_pistol", false):
+            _pistol_sound(marker)
+        elif marker == "mag_release":
             _sfx("reload_click", -14.0, 1.0)
         elif marker == "mag_seat":
             _sfx("reload_slide", -12.0, 1.0)

@@ -67,12 +67,14 @@ func marker(name:String,ammo_now:int) -> void:
         if components.release_slide(ammo_now,committed):needs_release=false
 func commit_reload(ammo_now:int) -> void:
     committed=true;needs_release=components.locked and ammo_now>0
+func _can_recover(action:int) -> bool:
+    return action in [0,1]
 func sync_state(delta:float,snap:Dictionary,ammo_now:int) -> void:
     if not is_finite(delta) or delta<0:return
     _ammo=ammo_now;snapshot=snap;motion_clock+=delta;_cancel_t+=delta;_trigger_t+=delta
     components.advance(delta)
     # Committed empty reload interrupted before release: recover visibly when safe.
-    if needs_release and int(snap.action) in [0,1]:
+    if needs_release and _can_recover(int(snap.action)):
         if recovery_t<0:recovery_t=0.0
     if recovery_t>=0.0:
         recovery_t+=delta

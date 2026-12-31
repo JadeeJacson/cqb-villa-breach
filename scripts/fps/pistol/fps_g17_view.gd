@@ -191,12 +191,22 @@ func _attachments() -> void:
     _flush.visible = not extended
     _round.visible = _ammo > 0 or (_reloading() and clip_time >= 0.78)
 
-func inspection_duration(quick: bool) -> float:
+# Sound-only markers share the FSM clock. None of these can transfer ammunition.
+func inspection_action(quick: bool) -> Dictionary:
     _check_chamber = quick
-    return CHECK_TIME if quick or components.locked else INSPECT_TIME
+    if components.locked:
+        return {"dur":CHECK_TIME, "markers":{"touch":0.32, "release_hand":1.53}}
+    if quick:
+        return {"dur":CHECK_TIME, "markers":{"slide_pull":0.32, "return_slide":1.40}}
+    return {"dur":INSPECT_TIME, "markers":{"remove":0.50, "replace":2.22,
+        "slide_pull":2.86, "return_slide":3.71}}
+
+func _can_recover(action: int) -> bool:
+    return action == Machine.Action.NONE
 
 func enter(ammo_now: int) -> void:
     super.enter(ammo_now)
+    recovery_t = -1.0
     _from.clear()
     _previous_action = Machine.Action.NONE
     _last_progress = 0.0
@@ -267,8 +277,10 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         arms.position = hip.origin - _home.origin
     elif recovery_t >= 0.0:
         # Resume at the seated pose. The slide itself waits for the recovery latch.
-        _seek("ReloadEmpty", lerpf(1.264, 2.0, recovery_t / 0.40))
-        arms.position = target.origin - _home.origin
+        var at := remap(recovery_t, 0.0, 0.24, 1.264, 1.54) if recovery_t < 0.24 else remap(recovery_t, 0.24, 0.40, 1.54, 2.0)
+        _seek("ReloadEmpty", at)
+        var anchor := target * _home.affine_inverse()
+        arms.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.145)).interpolate_with(anchor, smoothstep(1.54, 2.0, at))
     elif _trigger_t < 0.4 and action in [Machine.Action.NONE, Machine.Action.FIRE]:
         var shot := "Last" if _last_round else "Fire"
         _seek(("Aim" if _fire_ads else "") + shot, _trigger_t)
@@ -296,6 +308,7 @@ func cancel_action(_was_committed: bool) -> void:
 func _remember() -> void:
     # Store view-space contacts rather than blending the hand and cuff independently.
     _from = {"body":arms.transform * weapon.transform, "hand":arms.transform * _support.transform,
+        "slide":slide.position, "barrel":barrel.position, "inspect":_previous_action == Machine.Action.INSPECT,
         "left":_support.basis.inverse() * _left.basis, "right":weapon.basis.inverse() * _right.basis,
         "mag":magazine.transform}
     for d in _digits:
@@ -314,6 +327,12 @@ func _settle() -> void:
     _left.transform = Transform3D(_support.basis * l, _support.transform * LEFT_WRIST)
     _right.transform = Transform3D(weapon.basis * r, weapon.transform * RIGHT_WRIST)
     magazine.transform = (_from.mag as Transform3D).interpolate_with(magazine.transform, k)
+    # A cancelled check can leave the slide partly drawn. Its spring returns faster
+    # than the wrists. A confirmed shot or latched slide always takes precedence.
+    if _from.inspect and not components.locked and components.time >= components.CYCLE and _trigger_t >= 0.4:
+        var closing := smoothstep(0.0, 0.085, _mix_time)
+        slide.position = (_from.slide as Vector3).lerp(slide.position, closing)
+        barrel.position = (_from.barrel as Vector3).lerp(barrel.position, closing)
     for d in _digits:
         d.basis = (_from[d] as Basis).slerp(d.basis, k)
     if k >= 1.0:
@@ -363,11 +382,13 @@ func sample(value: float) -> void:
     var interrupted := a != _previous_action and _last_progress < 0.99 and _previous_action in [
         Machine.Action.INSPECT, Machine.Action.RELOAD_TAC, Machine.Action.RELOAD_EMPTY,
         Machine.Action.INTERACT, Machine.Action.THROW, Machine.Action.DRAW, Machine.Action.HOLSTER]
-    if interrupted or (recovery_t >= 0 and not _was_recovering):
+    # Finish the low draw pose before blending into a pending slide release.
+    var recovering := recovery_t >= 0 and a not in [Machine.Action.DRAW, Machine.Action.HOLSTER]
+    if interrupted or (recovering and not _was_recovering):
         _remember()
     _previous_action = a
     _last_progress = p
-    _was_recovering = recovery_t >= 0
+    _was_recovering = recovering
     if not is_equal_approx(value, amount):
         _outgoing = value < amount
     amount = clampf(value, 0, 1)

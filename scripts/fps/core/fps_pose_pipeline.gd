@@ -165,7 +165,8 @@ func step(dt: float, snap: Dictionary, motion: Dictionary, events: Array = []) -
     for e in events:
         match e["name"]:
             &"shot":
-                on_shot(e["data"].get("jitter", Vector2.ZERO), float(snap.get("ads", 0.0)))
+                if not e["data"].get("rejected", false):
+                    on_shot(e["data"].get("jitter", Vector2.ZERO), float(snap.get("ads", 0.0)))
             &"land":
                 on_land(float(e["data"].get("strength", 0.5)))
             &"jump":
@@ -175,6 +176,8 @@ func step(dt: float, snap: Dictionary, motion: Dictionary, events: Array = []) -
     _near_target = 0.0
     if handling.z>0.0 and a in [A_NONE,A_FIRE]:
         _near_target = clampf(float(snap.get("clearance",0.0)),0.0,1.0)
+        if presentation_poses.has("near_start"):
+            _near_target = smoothstep(presentation_poses.near_start, 1.0, _near_target)
     if _detect_change(snap):
         _low_start = _low_w
         var first := _action_target(a, float(snap.get("action_p", 0.0)))
@@ -265,6 +268,7 @@ func _compose(snap: Dictionary) -> void:
     krot += Vector3(-HIT_KICK_ROT.x, 0.0, -hd.x * HIT_KICK_ROT.z) * hf * calm
     var tuck := smoothstep(0.0,1.0,_near)*feel*(1.0-ads)*(1.0-sw)
     if tuck>0.0:
+        tuck *= float(presentation_poses.get("tuck_scale", 1.0))
         kpos += Vector3(.018,-.022,.055)*tuck
         krot += Vector3(-11.0,9.0,5.0)*tuck
     parts = {"sprint_pos": spos, "action_pos": apos, "spring_pos": kpos, "env": _env, "low": _low_w}
