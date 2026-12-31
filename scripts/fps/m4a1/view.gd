@@ -13,6 +13,7 @@ var prop_kind := ""
 var trigger_pull := 0.0
 var weapon: Node3D
 var gun := Gun.new()
+var magazine: Node3D
 var left := Glove.new()
 var right := Glove.new()
 var ammo := 30
@@ -29,6 +30,7 @@ var _curl_from: Vector2
 
 func _ready() -> void:
     weapon = gun.build(self)
+    magazine = gun.magazine
     left.build(self,true)
     right.build(self,false)
     sample(0.0)
@@ -113,7 +115,7 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
         hold_mag = _hold(t,.93,1.32,5.48,5.79) if empty else _hold(t,.10,.46,4.04,4.55)
         hook = _hold(t,4.49,4.85,5.45,5.78) if empty else _hold(t,2.86,3.24,3.94,4.43)
         tug = _hold(t,4.83,5.01,5.44,5.53) if empty else _hold(t,3.24,3.48,3.87,3.97)
-        sweep = Vector3(89,55,-40)*sin(hook*PI)
+        sweep = Vector3(72,52,-49)*sin(hook*PI)
         if empty:
             # The free right hand stays on the receiver while the left hand
             # lowers the removed magazine. Guide the wrist clear of the cover.
@@ -159,16 +161,16 @@ func sync_fps_snapshot(snap: Dictionary, delta: float) -> void:
     gun.top.visible = rounds>0
     gun.next.visible = rounds>1
     gun.chamber.visible = ammo>0 and not locked and tug>.24
-    gun.handle.position = Gun.HANDLE*.001+Vector3.BACK*.043*tug
+    gun.handle.position = Gun.HANDLE*.001+Vector3.BACK*.032*tug
     var cycle := _hold(shot_age,0,.015,.024,.067)
     gun.bolt.position.z = -.122+.071*maxf(cycle,1.0 if locked else tug*.69)
     gun.trigger.rotation.x = -.24*maxf(trigger_pull,1-smoothstep(0,.09,shot_age))
-    var support := weapon.transform*_shift(0,0,-251)
-    var grip := weapon.transform*_shift(0,-74,-19)
-    var lh := support.interpolate_with(mag*_shift(0,-104,0),hold_mag)
+    var support: Transform3D = weapon.transform * weapon.get_node("WPN_Support_L").transform
+    var grip: Transform3D = weapon.transform * weapon.get_node("WPN_Grip_R").transform
+    var lh := support.interpolate_with(mag * gun.magazine.get_node("WPN_MagazineGrip").transform,hold_mag)
     lh.origin += reach*.001 + Vector3(-.044,-.032,0)*sin(hold_mag*PI)
     lh = lh.interpolate_with(weapon.transform*_shift(-14,-34,-94),slap)
-    var rh := grip.interpolate_with(weapon.transform*gun.handle.transform,hook)
+    var rh := grip.interpolate_with(weapon.transform*gun.handle.transform*_shift(5,2,-15),hook)
     rh.origin += sweep*.001
     var curl := Vector2(maxf(hold_mag,slap),hook)
     if residual>0:

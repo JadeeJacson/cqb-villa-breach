@@ -1,6 +1,23 @@
 extends RefCounted
 ## Author in millimetres. One indexed mesh per independently moving part and
 ## finish, no CSG, per-fastener instances, or mesh work during playback.
+const Finish = preload("res://scripts/fps/m4a1/finish.gdshader")
+static var _grain: ImageTexture
+
+static func grain() -> ImageTexture:
+    if _grain == null:
+        var image := Image.create(128,128,false,Image.FORMAT_RGB8)
+        var rng := RandomNumberGenerator.new()
+        rng.seed = 413
+        for y in 128:
+            for x in 128:
+                var wear := .5+.22*sin(.09817*x+.19635*y)+.14*cos(.34361*x-.29452*y)
+                var weave := .5+.36*sin(PI*.5*(x+y))+.12*cos(PI*.5*(x-y))
+                image.set_pixel(x,y,Color(rng.randf(),wear,weave))
+        image.generate_mipmaps()
+        _grain = ImageTexture.create_from_image(image)
+    return _grain
+
 var points := PackedVector3Array()
 var normals := PackedVector3Array()
 var colors := PackedColorArray()
@@ -121,11 +138,13 @@ func finish(parent: Node3D, label: String, metal := 0.0, rough := 0.66) -> MeshI
     arrays[Mesh.ARRAY_INDEX] = indices
     var geometry := ArrayMesh.new()
     geometry.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-    var material := StandardMaterial3D.new()
-    material.vertex_color_use_as_albedo = true
-    material.vertex_color_is_srgb = true
-    material.metallic = metal
-    material.roughness = rough
+    var material := ShaderMaterial.new()
+    material.shader = Finish
+    material.set_shader_parameter("grain",grain())
+    material.set_shader_parameter("metal",metal)
+    material.set_shader_parameter("rough",rough)
+    var finish := 1 if label=="Forearm" else (2 if label.ends_with("Glove") or label=="Cuff" else 0)
+    material.set_shader_parameter("surface",finish)
     geometry.surface_set_material(0,material)
     var part := MeshInstance3D.new()
     part.name = label

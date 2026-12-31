@@ -11,10 +11,10 @@ const BRASS := Color("e7b65c")
 const COPPER := Color("ae663e")
 const SIGHT := Vector3(0,66,0)
 const SEAT := Vector3(0,-9,-110)
-const HANDLE := Vector3(0,21,43)
+const HANDLE := Vector3(0,20,48)
 const PORT := Vector3(16,1,-102)
 const ANCHORS := {
-    "WPN_Grip_R": Vector3(0,-74,-19), "WPN_Support_L": Vector3(0,0,-251),
+    "WPN_Grip_R": Vector3(0,-83,-9), "WPN_Support_L": Vector3(0,0,-238),
     "WPN_Magwell": Vector3(0,-59,-110), "WPN_MagazineSeated": SEAT,
     "WPN_MagazineOut": Vector3(0,-103,-110), "WPN_Muzzle": Vector3(0,0,-568),
     "WPN_StockContact": Vector3(0,-23,238), "WPN_SightRear": SIGHT,
@@ -63,11 +63,11 @@ func _receiver() -> void:
     mesh.box(Vector3(0,-41,-15),Vector3(30,20,45),OXIDE,3)
     mesh.box(Vector3(0,-47,-56),Vector3(10,4,47),DARK)
     mesh.box(Vector3(0,-11,32),Vector3(35,54,12),OXIDE,5)
-    mesh.rod(Vector3(0,0,30),Vector3(0,0,222),15.4,EDGE,36)
+    mesh.rod(Vector3(0,0,30),Vector3(0,0,222),15.4,PARK,36)
     for z in [39,45,49,52,55,58,61]:
         mesh.rod(Vector3(0,0,z),Vector3(0,0,z+2),16.4,DARK if z!=45 else STEEL,32)
     mesh.rod(Vector3(0,0,47),Vector3(0,0,50),17.8,OXIDE,32)
-    mesh.rod(Vector3(0,0,106),Vector3(0,0,230),21,DARK,32)
+    mesh.rod(Vector3(0,0,128),Vector3(0,0,230),21,DARK,32)
     mesh.box(Vector3(0,-31,188),Vector3(34,66,90),DARK,6,Vector3(18,0,0))
     mesh.box(Vector3(0,-33,233),Vector3(38,116,15),BLACK,5)
     # Forward assist, receiver pins, raised markings, catch and folded cover.
@@ -91,9 +91,9 @@ func _receiver() -> void:
         for i in 4:
             mesh.box(Vector3(17.58*side,-28-i*2.4,-116),Vector3(0.24,0.64,16-i*2),EDGE,0)
     mesh.finish(body,"ForgedReceiver",0.47,0.39)
-    mesh.box(Vector3(0,-92,-12),Vector3(29,99,38),DARK,6,Vector3(-14,0,0))
+    mesh.box(Vector3(0,-90,-10),Vector3(27,95,35),DARK,6,Vector3(-14,0,0))
     for i in 14:
-        mesh.box(Vector3(0,-58-i*5,-19+i*1.23),Vector3(30,1.8,39),OXIDE,0.8,Vector3(-14,0,0))
+        mesh.box(Vector3(0,-58-i*5,-18+i*1.23),Vector3(27.6,1.8,35.6),OXIDE,0.8,Vector3(-14,0,0))
     mesh.finish(body,"Grip",0.04,0.74)
 
 func _rail() -> void:
@@ -121,6 +121,10 @@ func _rail() -> void:
     mesh.finish(body,"QuadRail",0.54,0.42)
 
 func _sights() -> void:
+    for s in [-1,1]:
+        mesh.box(Vector3(s*10,33,5),Vector3(4,10,18),DARK,1.0)
+        mesh.rod(Vector3(s*10,34,11),Vector3(s*10,34,15),2.5,EDGE)
+        mesh.box(Vector3(s*10,34,15),Vector3(3.8,0.6,0.8),BLACK,0.15,Vector3(0,0,39))
     mesh.box(Vector3(0,30,1),Vector3(28,8,33),DARK,1.7)
     mesh.box(Vector3(0,35,1),Vector3(23,12,18),DARK,2.4)
     mesh.rod(Vector3(-14,35,1),Vector3(18,35,1),6.6,OXIDE,24)
@@ -165,7 +169,7 @@ func _action() -> void:
     trigger = joint(body,"WPN_Trigger",Vector3(0,-36,-46))
     mesh.sweep([Vector3.ZERO,Vector3(0,-7,2),Vector3(0,-13,-3)],[2,2,1.4],DARK)
     mesh.finish(trigger,"Trigger",0.42)
-    chamber = _round(body,"Chamber",Vector3(11,0,-98))
+    chamber = _round(body,"Chamber",Vector3(9.8,0,-98))
 
 func _round(parent: Node3D, label: String, p: Vector3) -> Node3D:
     var round_node := joint(parent,label,p)
@@ -177,7 +181,7 @@ func _round(parent: Node3D, label: String, p: Vector3) -> Node3D:
 
 func _magazine() -> void:
     magazine = joint(body,"WPN_Magazine",SEAT)
-    joint(magazine,"WPN_MagazineGrip",Vector3(0,-104,0))
+    joint(magazine,"WPN_MagazineGrip",Vector3(0,-100,0))
     # Rolled lips, curved stampings and a contrasting follower visible when empty.
     mesh.box(Vector3(0,-48,0),Vector3(21,82,60),PARK,2)
     mesh.box(Vector3(0,-113,-5),Vector3(21,67,60),PARK,2,Vector3(10,0,0))
