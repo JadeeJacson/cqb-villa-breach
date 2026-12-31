@@ -30,6 +30,9 @@ var _curl_from: Vector2
 
 func _ready() -> void:
     weapon = gun.build(self)
+    failure = gun.validate()
+    if not failure.is_empty():
+        return
     magazine = gun.magazine
     left.build(self,true)
     right.build(self,false)

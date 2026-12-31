@@ -623,7 +623,12 @@ func _enter() -> void:
     sm.slot = slot
     sm.start_draw()
     view.transform = pipe.xf
-    view.sample(0.0)
+    if _is_m4():
+        # The internal draw track must start below frame even on the swap tick.
+        view.locked = view.ammo == 0 or bool(weapon.get_meta(_charge_key(),false))
+        view.sync_fps_snapshot(sm.snapshot(),0.0)
+    else:
+        view.sample(0.0)
 
 
 func _leave() -> void:

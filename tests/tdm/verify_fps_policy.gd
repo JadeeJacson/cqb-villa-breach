@@ -388,7 +388,7 @@ func _run() -> void:
     _switch_matrix()
     _legacy()
     await _hot_actions()
-    for id in ["ar15", "ar_longrail", "br01", "qbz", "cs01", "vk9", "scar_l"]:
+    for id in ["ar15", "ar_longrail", "m4a1", "br01", "qbz", "cs01", "vk9", "scar_l"]:
         reset_slot(0)
         await _rebuild([id, "m870", "p17"])
         _aim(0)

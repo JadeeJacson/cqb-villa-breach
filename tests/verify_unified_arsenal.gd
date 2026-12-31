@@ -22,8 +22,7 @@ func check(ok: bool, label: String) -> void:
         print("[ARSENAL] FAIL ", label)
 
 func run() -> void:
-    # 2026-11-17 军备末阶修复：ar_longrail 注册进 CATALOG（原为目录外的迁移身份），
-    # 枪表 12→13、主武器 7→8。下面的配件集合断言同口径更新。
+    # M4A1 追加到主武器槽，原枪序和默认装备不变。
     check(Data.CATALOG.size() == 14, "fourteen distinct weapons")
     check(Data.ids_for_slot(0).size() == 9 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "9/3/2 slot distribution")
     check(GameState.gun_choices(0).size() == 9 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
@@ -35,6 +34,7 @@ func run() -> void:
     _check_gun_contracts()
     var routes := {
         "ak": "res://scripts/fps/ak/fps_ak_v4_view.gd",
+        "ar_longrail": "res://scripts/fps/ar/fps_ar_view.gd",
         "m4a1": "res://scripts/fps/m4a1/view.gd",
         "ar15": "res://scripts/fps/ar/fps_ar_view.gd",
         "br01": "res://scripts/fps/ar/fps_ar_view.gd",
@@ -172,13 +172,14 @@ func _check_npc_damage_sourcing() -> void:
 
 
 func _check_gun_contracts() -> void:
-    # P4-2 M1/M2 逐枪契约：12 把枪的 [伤害, 射速, 弹容, 备弹, 换弹, 穿透]
+    # P4-2 M1/M2 逐枪契约：各枪的 [伤害, 射速, 弹容, 备弹, 换弹, 穿透]
     # 逐把钉死（此前只有默认三把在 verify 里有契约，改 br01/scar_l 数值无声无息），
     # 外加音效键必须真实存在于音库、视图族显式声明且与生产路由一致。
     # 克隆声明：ar15 与 ak 数值逐字相同、m870_realism 与 m870 逐字相同——
     # 是有意的克隆（靠视图/模型区分），基函数改值时这两行会一起变红提醒。
     var rows := {
         "ak": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ak"],
+        "ar_longrail": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
         "m4a1": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "m4a1"],
         "ar15": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
         "vk9": [19.0, 1050.0, 32, 96, 1.72, 12.0, "smg_shot", "smg"],

@@ -1,0 +1,27 @@
+{
+  "interface_version": "m4a1-view-v1",
+  "family": "m4a1",
+  "unit": "metre",
+  "axes": {"runtime": "+X right, -Z forward, +Y up"},
+  "root_transform": "identity / scale 1",
+  "origin": "Receiver below rear aperture",
+  "source": "res://scripts/fps/m4a1/carbine.gd",
+  "anchors": {
+    "WPN_Grip_R": {"parent":"WPN_Body","position":[0,-0.083,-0.009],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Support_L": {"parent":"WPN_Body","position":[0,0,-0.238],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Muzzle": {"parent":"WPN_Body","position":[0,0,-0.568],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_SightRear": {"parent":"WPN_Body","position":[0,0.066,0],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_SightFront": {"parent":"WPN_Body","position":[0,0.066,-0.418],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_StockContact": {"parent":"WPN_Body","position":[0,-0.023,0.238],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_OpticSocket": {"parent":"WPN_Body","position":[0,0.029,-0.048],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_EjectionPort": {"parent":"WPN_Body","position":[0.016,0.001,-0.102],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Magwell": {"parent":"WPN_Body","position":[0,-0.059,-0.110],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineSeated": {"parent":"WPN_Body","position":[0,-0.009,-0.110],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineOut": {"parent":"WPN_Body","position":[0,-0.103,-0.110],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Magazine": {"parent":"WPN_Body","position":[0,-0.009,-0.110],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineGrip": {"parent":"WPN_Magazine","position":[0,-0.100,0],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Bolt": {"parent":"WPN_Body","position":[0.011,0.001,-0.122],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Trigger": {"parent":"WPN_Body","position":[0,-0.036,-0.046],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_ChargeHandle": {"parent":"WPN_Body","position":[0,0.020,0.048],"rotation_quaternion_xyzw":[0,0,0,1]}
+  }
+}

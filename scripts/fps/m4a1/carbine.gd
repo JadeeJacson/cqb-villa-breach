@@ -196,3 +196,29 @@ func _magazine() -> void:
     mesh.finish(magazine,"Stampings",0.6,0.44)
     top = _round(magazine,"Top",Vector3(-4,0,12))
     next = _round(magazine,"Second",Vector3(4,-4,12))
+
+## Validate the assembled rest pose before the first animation sample. The
+## public anchors are kept in metres even though the geometry authoring uses mm.
+func validate() -> String:
+    var file := FileAccess.open("res://assets/models/weapons/m4a1/interface.json",FileAccess.READ)
+    if file==null:
+        return "Missing M4A1 interface"
+    var spec: Variant = JSON.parse_string(file.get_as_text())
+    if not spec is Dictionary or spec.get("interface_version")!="m4a1-view-v1" or spec.get("unit")!="metre":
+        return "Invalid M4A1 interface"
+    if body.name!="WPN_Body" or not body.transform.is_equal_approx(Transform3D.IDENTITY):
+        return "Invalid M4A1 root"
+    var required := ANCHORS.keys() + ["WPN_Magazine","WPN_MagazineGrip","WPN_ChargeHandle","WPN_Bolt","WPN_Trigger"]
+    for key in required:
+        var row: Dictionary = spec.get("anchors",{}).get(key,{})
+        var node := body.find_child(key,true,false) as Node3D
+        if node==null or row.get("parent","")!=String(node.get_parent().name):
+            return "Invalid parent for "+key
+        var p: Array = row.get("position",[])
+        var q: Array = row.get("rotation_quaternion_xyzw",[])
+        if p.size()!=3 or q.size()!=4:
+            return "Invalid rest transform for "+key
+        var rest := Transform3D(Basis(Quaternion(q[0],q[1],q[2],q[3])),Vector3(p[0],p[1],p[2]))
+        if not node.transform.is_equal_approx(rest):
+            return "Rest pose mismatch for "+key
+    return ""
