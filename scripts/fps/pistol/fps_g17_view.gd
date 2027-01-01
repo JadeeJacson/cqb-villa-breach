@@ -18,6 +18,13 @@ const RELOAD_WORKSPACE := Vector3(0, 0, 0.145)
 const INSPECT_WORKSPACE := Vector3(0, 0, 0.112)
 const RELOAD_BLEND_START := 0.66
 const RELOAD_BLEND_END := 0.94
+# View-space grip/body depth (negative is forward in Godot). The imported takes
+# were staged for a farther camera; their original translations plus a fixed
+# root offset caused a roughly 30cm push-pull during inspection.
+const INSPECT_DEPTH := -0.335
+const RELOAD_DEPTH := -0.340
+const LONG_DEPTH_MARGIN := 0.023
+const DEPTH_FOLLOW := 0.90
 var suppressed := false
 var extended := false
 var _scope: Node3D
@@ -313,6 +320,16 @@ func _sight_target() -> Transform3D:
         lens = _socket.position + optic.lens_center
     return Transform3D(Basis.IDENTITY, Vector3(-lens.x, -lens.y, -Profile.EYE_RELIEF_M - lens.z))
 
+func _frame_action_depth(goal: float) -> void:
+    # This is an analytic camera-space translation of the entire rig, not an
+    # independent gun transform. It leaves every relative hand/weapon/magazine
+    # contact and joint rotation intact and retains a small authored depth accent.
+    var actual := (arms.transform * weapon.transform).origin.z
+    arms.position.z += DEPTH_FOLLOW * (goal - actual)
+
+func _work_depth(base: float) -> float:
+    return base - (LONG_DEPTH_MARGIN if suppressed else 0.0)
+
 func _pose(action: int, t: float, p: float, ads: float) -> void:
     var hip := Transform3D(_home.basis, Profile.HIP_POSITION)
     var aimed := _sight_target()
@@ -327,21 +344,26 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         var hip_anchor := hip * _home.affine_inverse()
         var start_anchor := aimed * _aim.affine_inverse() if _reload_ads and empty else hip_anchor
         var workspace := Transform3D(Basis.IDENTITY, RELOAD_WORKSPACE)
+        var entering := smoothstep(0.0, 0.48, at)
+        var finishing := smoothstep(1.48, 2.0, at)
         if at < 0.48:
-            arms.transform = start_anchor.interpolate_with(workspace, smoothstep(0.0, 0.48, at))
+            arms.transform = start_anchor.interpolate_with(workspace, entering)
         else:
-            arms.transform = workspace.interpolate_with(hip_anchor, smoothstep(1.48, 2.0, at))
+            arms.transform = workspace.interpolate_with(hip_anchor, finishing)
+        var start_depth := aimed.origin.z if _reload_ads and empty else hip.origin.z
+        var work_depth := lerpf(start_depth, _work_depth(RELOAD_DEPTH), entering)
+        _frame_action_depth(lerpf(work_depth, hip.origin.z, finishing))
     elif action == Machine.Action.INSPECT:
         var inspect := "CheckLocked" if components.locked else ("ChamberCheck" if _check_chamber else "Inspect")
         _seek(inspect, p * (INSPECT_TIME if inspect == "Inspect" else CHECK_TIME))
         var active := smoothstep(0.0, 0.16, p) * (1.0 - smoothstep(0.82, 1.0, p))
-        # A full inspection has two distinct visual beats. Ease back a little
-        # for the close-up of the upper assembly; long equipment gets more room.
-        # Move the whole presentation so magazine, fingers and weapon stay together.
+        # Keep a stable working distance during the display and the return to
+        # the upper assembly. The close-up is a modest, intentional approach
+        # rather than the baked 20–30cm thrust and withdrawal of the whole gun.
         var closeup := smoothstep(0.52, 0.67, p) * (1.0 - smoothstep(0.79, 0.94, p)) if inspect == "Inspect" else active
-        var room := (0.026 if suppressed else 0.035) * closeup + (0.022 * active if suppressed else 0.0)
-        var workspace := INSPECT_WORKSPACE - Vector3(0, 0, room)
-        arms.position = (hip.origin - _home.origin).lerp(workspace, active)
+        arms.position = (hip.origin - _home.origin).lerp(INSPECT_WORKSPACE, active)
+        var inspect_depth := _work_depth(INSPECT_DEPTH) + 0.024 * closeup
+        _frame_action_depth(lerpf(hip.origin.z, inspect_depth, active))
         if inspect == "Inspect":
             # While the detached magazine is presented, reduce the exaggerated
             # depth difference between the two hands. Translate the supporting
@@ -359,7 +381,9 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         var at := _retime(recovery_t, [0.0, 0.24, 0.40], [1.264, 1.54, 2.0])
         _seek("ReloadEmpty", at)
         var anchor := target * _home.affine_inverse()
-        arms.transform = Transform3D(Basis.IDENTITY, RELOAD_WORKSPACE).interpolate_with(anchor, smoothstep(1.54, 2.0, at))
+        var finishing := smoothstep(1.48, 2.0, at)
+        arms.transform = Transform3D(Basis.IDENTITY, RELOAD_WORKSPACE).interpolate_with(anchor, finishing)
+        _frame_action_depth(lerpf(_work_depth(RELOAD_DEPTH), target.origin.z, finishing))
     elif _trigger_t < 0.4 and action in [Machine.Action.NONE, Machine.Action.FIRE]:
         var shot := "Last" if _last_round else "Fire"
         _seek(("Aim" if _fire_ads else "") + shot, _trigger_t)

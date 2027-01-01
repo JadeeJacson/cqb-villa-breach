@@ -80,6 +80,7 @@ func run() -> void:
             test_reacquire_held_ads(sd)
             test_partial_aim_reload(sd)
             test_inspection_workspace(sd)
+            test_short_check_depth(sd)
             for hz in [30,60,120]:
                 test_reload(hz, false)
                 test_reload(hz, true)
@@ -188,6 +189,9 @@ func test_inspection_workspace(sd: bool) -> void:
     var previous := local_pose()
     var max_step := 0.0
     var max_angle := 0.0
+    var min_depth := previous[0].origin.z
+    var max_depth := min_depth
+    var depth_step := 0.0
     for i in range(1, 553):
         advance(1, 120)
         var now := local_pose()
@@ -196,6 +200,9 @@ func test_inspection_workspace(sd: bool) -> void:
             max_angle = maxf(max_angle, now[j].basis.get_rotation_quaternion().angle_to(previous[j].basis.get_rotation_quaternion()))
         check(view.contact_error.L < 0.001 and view.contact_error.R < 0.001,
             "inspection framing preserves cuffs")
+        min_depth = minf(min_depth, now[0].origin.z)
+        max_depth = maxf(max_depth, now[0].origin.z)
+        depth_step = maxf(depth_step, absf(now[0].origin.z - previous[0].origin.z))
         if i == 156: # the detached magazine display beat, at 1.30s
             var hand_z := (view.arms.transform * view._support.transform).origin.z
             var gun_z := (view.arms.transform * view.weapon.transform).origin.z
@@ -210,9 +217,32 @@ func test_inspection_workspace(sd: bool) -> void:
             view.sample(view.amount)
         previous = now
     check(max_step < 0.055 and max_angle < deg_to_rad(15.0), "inspection no pose discontinuity")
+    check(max_depth - min_depth < 0.135 and depth_step < 0.008,
+        "inspection has a stable working depth, no exaggerated push/pull")
     check(gun.ammo_in_mag == 7 and view.fire_ready(), "inspection remains cosmetic")
-    print("[G17-MOTION] inspect sd=%s max_step_mm=%.2f max_step_deg=%.2f" %
-        [sd, max_step * 1000.0, rad_to_deg(max_angle)])
+    print("[G17-MOTION] inspect sd=%s max_step_mm=%.2f max_step_deg=%.2f depth_span_cm=%.2f depth_step_mm=%.2f" %
+        [sd, max_step * 1000.0, rad_to_deg(max_angle), (max_depth - min_depth) * 100.0, depth_step * 1000.0])
+
+func test_short_check_depth(sd: bool) -> void:
+    for locked in [false, true]:
+        fresh(0 if locked else 7)
+        var previous := local_pose()[0].origin.z
+        var lower := previous
+        var upper := previous
+        var step := 0.0
+        inspect(not locked)
+        for i in range(240):
+            advance(1, 120)
+            var z := local_pose()[0].origin.z
+            lower = minf(lower, z)
+            upper = maxf(upper, z)
+            step = maxf(step, absf(z - previous))
+            previous = z
+        check(upper - lower < 0.135 and step < 0.012, "short or locked check has stable depth")
+        check(gun.ammo_in_mag == (0 if locked else 7) and view.components.locked == locked,
+            "short check retains inventory and lock")
+        print("[G17-MOTION] short check sd=%s locked=%s depth_span_cm=%.2f step_mm=%.2f" %
+            [sd, locked, (upper - lower) * 100.0, step * 1000.0])
 
 func inspect(quick: bool) -> void:
     var event := InputEventKey.new()
@@ -350,6 +380,9 @@ func test_aimed_empty(sd: bool) -> void:
     var max_step := 0.0
     var max_angle := 0.0
     var previous := local_pose()
+    var min_depth := previous[0].origin.z
+    var max_depth := min_depth
+    var depth_step := 0.0
     # Sample the common phase and transition to the hip ending at 120Hz.
     for j in range(244):
         advance(1, 120)
@@ -358,10 +391,14 @@ func test_aimed_empty(sd: bool) -> void:
             max_step = maxf(max_step, now[i].origin.distance_to(previous[i].origin))
             max_angle = maxf(max_angle, now[i].basis.get_rotation_quaternion().angle_to(previous[i].basis.get_rotation_quaternion()))
         check(view.contact_error.L < 0.001 and view.contact_error.R < 0.001, "aimed reload contact continuity")
+        min_depth = minf(min_depth, now[0].origin.z)
+        max_depth = maxf(max_depth, now[0].origin.z)
+        depth_step = maxf(depth_step, absf(now[0].origin.z - previous[0].origin.z))
         previous = now
     check(max_step < 0.055 and max_angle < deg_to_rad(15.0), "aimed reload no pose discontinuity")
-    print("[G17-MOTION] aimed reload sd=%s max_step_mm=%.2f max_step_deg=%.2f" %
-        [sd, max_step * 1000.0, rad_to_deg(max_angle)])
+    check(max_depth - min_depth < 0.135 and depth_step < 0.012, "aimed reload stable working depth")
+    print("[G17-MOTION] aimed reload sd=%s max_step_mm=%.2f max_step_deg=%.2f depth_span_cm=%.2f depth_step_mm=%.2f" %
+        [sd, max_step * 1000.0, rad_to_deg(max_angle), (max_depth - min_depth) * 100.0, depth_step * 1000.0])
     check(view.fire_ready() and gun.ammo_in_mag == gun.data.mag_size, "aimed reload restores capacity")
 
 func test_reacquire_held_ads(sd: bool) -> void:
@@ -387,10 +424,15 @@ func test_reload(hz: int, empty: bool) -> void:
     var commits := gun.finishes
     check(director.sm.request(&"reload"), "start reload")
     var peak := 0.0
+    var lower := local_pose()[0].origin.z
+    var upper := lower
     for j in range(1, ceili(hz*2.3)):
         advance(1,hz)
         var seconds := float(j)/hz
         var mag_pos := view.magazine.position
+        var z := local_pose()[0].origin.z
+        lower = minf(lower, z)
+        upper = maxf(upper, z)
         peak=maxf(peak,mag_pos.distance_to(view.seated_transform.origin))
         check(gun.finishes==commits+int(seconds>=1.40), "one seat at 1.40 " + str(hz))
         # The 120 Hz machine rounds 1.76 s to tick 211 (1.75833 s).
@@ -404,6 +446,7 @@ func test_reload(hz: int, empty: bool) -> void:
     if empty:
         expected.append("p17_return")
     check(sounds == expected, "one cue per contact at " + str(hz))
+    check(upper - lower < 0.135, "reload has stable working depth at " + str(hz))
     check(peak>0.12 and view.magazine.transform.is_equal_approx(view.seated_transform), "extracted and returned")
     check(view.fire_ready() and gun.ammo_in_mag==gun.data.mag_size,"reload ends ready")
 
