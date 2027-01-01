@@ -89,7 +89,10 @@ func test_asset() -> void:
     var sight := view.weapon.find_child("WPN_SightFront", true, false) as Node3D
     var v := view.to_local(sight.global_position)
     var uv := Vector2(0.5 - 0.94 * v.x * 9 / (16 * v.z), 0.5 + 0.94 * v.y / v.z)
-    check(uv.distance_to(Vector2(0.55, 0.62)) < 0.025, "hip silhouette " + str(uv))
+    check(uv.distance_to(Vector2(0.555, 0.535)) < 0.019, "hip front post " + str(uv))
+    v = view.to_local(view.weapon.find_child("WPN_SightRear", true, false).global_position)
+    uv = Vector2(0.5 - 0.94 * v.x * 9 / (16 * v.z), 0.5 + 0.94 * v.y / v.z)
+    check(uv.distance_to(Vector2(0.608, 0.556)) < 0.021, "hip rear sight " + str(uv))
     view.sample(1.0)
     for key in ["WPN_SightFront", "WPN_SightRear"]:
         v = view.to_local(view.weapon.find_child(key, true, false).global_position)
@@ -149,17 +152,52 @@ func test_reload(hz: int, dry: bool) -> void:
     var commits := gun.finishes
     var peak := 0.0
     var handoff := false
+    var follow_through := false
+    var seated := view.weapon.find_child("WPN_MagazineSeated", true, false) as Node3D
+    var previous_grip := Vector3.ZERO
     check(director.sm.request("reload"), "reload requested")
     for i in 3 * hz:
         advance(1, hz)
         wrists()
         peak = maxf(peak, view.bolt.position.z)
-        if view.clip_time > 0.8 and view.clip_time < 1.0 and view.clip.begins_with("Reload"):
+        if not view.clip.begins_with("Reload"):
+            continue
+        if view.clip_time < 0.76:
+            check(view._spare.is_visible_in_tree(), "old magazine present before contact")
+            check(view._spare.global_position.distance_to(seated.global_position) < 0.003, "stays seated until contact")
+        if view.clip_time > 0.8 and view.clip_time < 1.0:
             handoff = true
             check(view._spare.is_visible_in_tree(), "old and new magazines visible")
             check(view._rounds.visible != dry, "old rounds match reload kind")
             check(view.magazine.global_position.distance_to(view._spare.global_position) > 0.025, "magazines separate")
             check(gun.finishes == commits, "no ammunition awarded on release")
+        if view.clip_time > 0.90 and view.clip_time < 1.65:
+            # Track the middle of the old magazine in palm space through insertion.
+            var grip := view._hand.to_local(view._spare.to_global(Vector3(0, -0.10, -0.02)))
+            if dry:
+                if view.clip_time > 0.93 and view.clip_time < 0.99:
+                    check(view._spare.visible and view._spare.basis.y.y < -0.55, "knocked magazine flips clear")
+                if view.clip_time > 1.22:
+                    follow_through = true
+                    check(not view._spare.visible, "empty magazine cleared the frame")
+                elif view.clip_time > 1.03:
+                    check(grip.length() > 0.17, "empty magazine ejected away from palm")
+            else:
+                check(view._spare.is_visible_in_tree() and view._rounds.visible, "partial magazine retained")
+                check(grip.length() < 0.105, "old magazine within grip")
+                if not previous_grip.is_zero_approx():
+                    check(grip.distance_to(previous_grip) < 0.65 / hz, "old magazine follows palm")
+                previous_grip = grip
+                if view.clip_time > 1.57:
+                    follow_through = true
+                    check(view.magazine.global_position.distance_to(view._spare.global_position) > 0.04, "carry old magazine out after seating")
+        if not dry and view.clip_time > 1.53 and view.clip_time < 1.79:
+            var old_top := view.magazine.to_local(view._spare.global_position)
+            check(view._spare.visible and view._rounds.visible, "carry the partial magazine past the new one")
+            check(old_top.x > 0.023 or old_top.y < -0.110, "clear the installed magazine before crossing sides")
+        if view.clip_time > 1.90:
+            check(not view._spare.visible and not view._rounds.visible, "return with an empty hand")
+    check(follow_through, "observed old magazine after handoff at %d Hz" % hz)
     check(handoff and gun.finishes == commits + 1, "exactly one hook commit at %d Hz" % hz)
     check(gun.ammo_in_mag == 30 and gun.ammo_in_mag + gun.reserve_rounds() == total, "inventory conserved")
     check(view.clip == "Idle" and not view._spare.visible, "replacement seated")

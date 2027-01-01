@@ -165,10 +165,10 @@ func _seek(key: String, seconds: float) -> void:
         animation.play(clip, 0.0)
     clip_time = clampf(seconds, 0.0, animation.current_animation_length)
     animation.seek(clip_time, true)
-    # glTF uses epsilon scale for hidden actors. Never propagate it to live anchors.
-    _spare.visible = key == "Reload" or key == "ReloadEmpty"
-    _spare.visible = _spare.visible and clip_time <= 1.15
-    _rounds.visible = key == "Reload"
+    # Each take steps the old magazine down to epsilon only after it leaves
+    # the frame. Read that key on both forward seeks and cancellation rewinds.
+    _spare.visible = key in ["Reload", "ReloadEmpty"] and _spare.scale.x > 0.5
+    _rounds.visible = key == "Reload" and _spare.visible
     _spare.scale = Vector3.ONE
     _rounds.scale = Vector3.ONE
 
