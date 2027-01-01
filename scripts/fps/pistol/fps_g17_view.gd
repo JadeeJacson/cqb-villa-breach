@@ -2,6 +2,7 @@ extends "res://scripts/fps/pistol/pistol_presentation.gd"
 ## P17 first-person presentation. The FSM supplies time, Weapon confirms shots and
 ## magazine commits. This scene never advances a second action or changes inventory.
 const Machine = preload("res://scripts/fps/core/fps_state_machine.gd")
+const InspectMotion = preload("res://scripts/fps/pistol/g17_inspection_motion.gd")
 const WeaponSpecs = preload("res://scripts/weapons/weapon_data.gd")
 const SCENE := "res://assets/fps/pistol/g17_v2.gltf"
 const REQUIRED := ["Idle","Draw","Holster","AimIn","AimOut","AimIdle","Fire","Last",
@@ -27,6 +28,7 @@ const LONG_DEPTH_MARGIN := 0.023
 const DEPTH_FOLLOW := 0.90
 var suppressed := false
 var extended := false
+var _inspection_motion := InspectMotion.new()
 var _scope: Node3D
 var _scope_lens: Dictionary
 var _light_mount: Node3D
@@ -142,6 +144,7 @@ func _ready() -> void:
     _seek("Inspect", 2.45)
     for d in _digits:
         _open.append(d.basis)
+    _inspection_motion.build(self)
     _seek("AimIdle", 0.0)
     _aim = weapon.transform
     _seek("Idle", 0.0)
@@ -355,7 +358,15 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         _frame_action_depth(lerpf(work_depth, hip.origin.z, finishing))
     elif action == Machine.Action.INSPECT:
         var inspect := "CheckLocked" if components.locked else ("ChamberCheck" if _check_chamber else "Inspect")
-        _seek(inspect, p * (INSPECT_TIME if inspect == "Inspect" else CHECK_TIME))
+        var at := p * (INSPECT_TIME if inspect == "Inspect" else CHECK_TIME)
+        var long_take := extended if inspect == "Inspect" else suppressed
+        var inspect_key := ("SD_" if long_take else "") + inspect
+        # Enter the named take once, then replace its track with the independent
+        # contact-space choreography. Keep the FSM/diagnostic clip clock intact.
+        if clip != inspect_key:
+            _seek(inspect, 0.0)
+        clip_time = at
+        _inspection_motion.sample(self, inspect_key, at)
         var active := smoothstep(0.0, 0.16, p) * (1.0 - smoothstep(0.82, 1.0, p))
         # Keep a stable working distance during the display and the return to
         # the upper assembly. The close-up is a modest, intentional approach
@@ -364,15 +375,6 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         arms.position = (hip.origin - _home.origin).lerp(INSPECT_WORKSPACE, active)
         var inspect_depth := _work_depth(INSPECT_DEPTH) + 0.024 * closeup
         _frame_action_depth(lerpf(hip.origin.z, inspect_depth, active))
-        if inspect == "Inspect":
-            # While the detached magazine is presented, reduce the exaggerated
-            # depth difference between the two hands. Translate the supporting
-            # palm and the magazine together in arm space. Complete the correction
-            # before either insertion or slide contact, and preserve finger grips.
-            var display := smoothstep(0.92, 1.18, clip_time) * (1.0 - smoothstep(1.58, 1.86, clip_time))
-            var travel := Vector3(0.028, 0.008, -0.063 if not extended else -0.080) * display
-            _support.position += travel
-            magazine.position += weapon.basis.inverse() * travel
     elif action in [Machine.Action.DRAW, Machine.Action.HOLSTER]:
         _seek("Draw" if action == Machine.Action.DRAW else "Holster", p * 0.4)
         arms.position = hip.origin - _home.origin

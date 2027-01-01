@@ -84,6 +84,13 @@ func run() -> void:
             for hz in [30,60,120]:
                 test_reload(hz, false)
                 test_reload(hz, true)
+        # The inspected prop length and the muzzle length are independent.
+        # Exercise both mismatched loadouts, not only the two showcase variants.
+        for sd in [false,true]:
+            gun.data.suppressed = sd
+            gun.data.mag_size = 17 if sd else 26
+            test_inspection_workspace(sd)
+            test_short_check_depth(sd)
         gun.data.mag_size = 17
         test_interrupts()
         test_feedback()
@@ -192,6 +199,18 @@ func test_inspection_workspace(sd: bool) -> void:
     var min_depth := previous[0].origin.z
     var max_depth := min_depth
     var depth_step := 0.0
+    var grip_origin := Transform3D.IDENTITY
+    var upper_contact := Transform3D.IDENTITY
+    var max_grip_drift := 0.0
+    var max_grip_angle := 0.0
+    var max_upper_drift := 0.0
+    var max_upper_angle := 0.0
+    var initial_digits: Array[Quaternion] = []
+    var held_digits: Array[Quaternion] = []
+    for digit in view._digits:
+        initial_digits.append(digit.basis.get_rotation_quaternion())
+    var finger_motion := 0.0
+    var held_digit_motion := 0.0
     for i in range(1, 553):
         advance(1, 120)
         var now := local_pose()
@@ -203,25 +222,46 @@ func test_inspection_workspace(sd: bool) -> void:
         min_depth = minf(min_depth, now[0].origin.z)
         max_depth = maxf(max_depth, now[0].origin.z)
         depth_step = maxf(depth_step, absf(now[0].origin.z - previous[0].origin.z))
-        if i == 156: # the detached magazine display beat, at 1.30s
+        for j in view._digits.size():
+            finger_motion = maxf(finger_motion, initial_digits[j].angle_to(view._digits[j].basis.get_rotation_quaternion()))
+        if i >= 138 and i <= 195: # sustained display, not the grip transition
+            var held := view._support.transform.affine_inverse() * view.weapon.transform * view.magazine.transform
+            if i == 138:
+                grip_origin = held
+                for digit in view._digits:
+                    held_digits.append(digit.basis.get_rotation_quaternion())
+            for j in held_digits.size():
+                held_digit_motion = maxf(held_digit_motion, held_digits[j].angle_to(view._digits[j].basis.get_rotation_quaternion()))
+            max_grip_drift = maxf(max_grip_drift, held.origin.distance_to(grip_origin.origin))
+            max_grip_angle = maxf(max_grip_angle, held.basis.get_rotation_quaternion().angle_to(grip_origin.basis.get_rotation_quaternion()))
+        if i == 156:
             var hand_z := (view.arms.transform * view._support.transform).origin.z
             var gun_z := (view.arms.transform * view.weapon.transform).origin.z
             check(hand_z / gun_z > 0.60, "display hand is not exaggerated by perspective")
-            var held := view._support.transform.affine_inverse() * view.weapon.transform * view.magazine.transform
-            var at := view.clip_time
-            view._seek("Inspect", at)
-            var authored := view._support.transform.affine_inverse() * view.weapon.transform * view.magazine.transform
-            check(held.origin.distance_to(authored.origin) < 0.001, "framing preserves magazine-to-palm contact")
-            check(held.basis.get_rotation_quaternion().angle_to(authored.basis.get_rotation_quaternion()) < 0.005,
-                "framing preserves magazine-to-palm orientation")
-            view.sample(view.amount)
+        if i >= 376 and i <= 444: # settled upper contact until the release marker
+            var contact := (view.weapon.transform * view.slide.transform).affine_inverse() * view._support.transform
+            if i == 376:
+                upper_contact = contact
+            max_upper_drift = maxf(max_upper_drift, contact.origin.distance_to(upper_contact.origin))
+            max_upper_angle = maxf(max_upper_angle, contact.basis.get_rotation_quaternion().angle_to(upper_contact.basis.get_rotation_quaternion()))
+        if i >= 268:
+            check(view.magazine.transform.origin.distance_to(view.seated_transform.origin) < 0.001,
+                "magazine stays seated after display")
         previous = now
+    check(finger_motion > deg_to_rad(15.0) and held_digit_motion < 0.005,
+        "free fingers articulate; held fingers retain the grip")
+    check(max_grip_drift < 0.001 and max_grip_angle < 0.005,
+        "new display track preserves magazine-to-palm grip")
+    check(max_upper_drift < 0.001 and max_upper_angle < 0.005,
+        "new upper inspection track preserves hand-to-slide contact")
+    print("[G17-CONTACT] sd=%s extended=%s grip_drift_mm=%.3f grip_angle_deg=%.3f upper_drift_mm=%.3f upper_angle_deg=%.3f" %
+        [sd,view.extended,max_grip_drift*1000.0,rad_to_deg(max_grip_angle),max_upper_drift*1000.0,rad_to_deg(max_upper_angle)])
     check(max_step < 0.055 and max_angle < deg_to_rad(15.0), "inspection no pose discontinuity")
     check(max_depth - min_depth < 0.135 and depth_step < 0.008,
         "inspection has a stable working depth, no exaggerated push/pull")
     check(gun.ammo_in_mag == 7 and view.fire_ready(), "inspection remains cosmetic")
-    print("[G17-MOTION] inspect sd=%s max_step_mm=%.2f max_step_deg=%.2f depth_span_cm=%.2f depth_step_mm=%.2f" %
-        [sd, max_step * 1000.0, rad_to_deg(max_angle), (max_depth - min_depth) * 100.0, depth_step * 1000.0])
+    print("[G17-MOTION] inspect sd=%s extended=%s max_step_mm=%.2f max_step_deg=%.2f depth_span_cm=%.2f depth_step_mm=%.2f" %
+        [sd, view.extended, max_step * 1000.0, rad_to_deg(max_angle), (max_depth - min_depth) * 100.0, depth_step * 1000.0])
 
 func test_short_check_depth(sd: bool) -> void:
     for locked in [false, true]:
@@ -241,8 +281,8 @@ func test_short_check_depth(sd: bool) -> void:
         check(upper - lower < 0.135 and step < 0.012, "short or locked check has stable depth")
         check(gun.ammo_in_mag == (0 if locked else 7) and view.components.locked == locked,
             "short check retains inventory and lock")
-        print("[G17-MOTION] short check sd=%s locked=%s depth_span_cm=%.2f step_mm=%.2f" %
-            [sd, locked, (upper - lower) * 100.0, step * 1000.0])
+        print("[G17-MOTION] short check sd=%s extended=%s locked=%s depth_span_cm=%.2f step_mm=%.2f" %
+            [sd, view.extended, locked, (upper - lower) * 100.0, step * 1000.0])
 
 func inspect(quick: bool) -> void:
     var event := InputEventKey.new()
