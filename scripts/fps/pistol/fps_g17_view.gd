@@ -12,6 +12,12 @@ const RIGHT_WRIST := Vector3(0.015, -0.043, 0.080)
 const INSPECT_TIME := 4.60
 const CHECK_TIME := 1.95
 const RESET_TIME := 0.16
+# Keep the action's start and finish at the actual game pose. These are view-space
+# composition offsets, not new weapon/hand trajectories or gameplay timings.
+const RELOAD_WORKSPACE := Vector3(0, 0, 0.145)
+const INSPECT_WORKSPACE := Vector3(0, 0, 0.112)
+const RELOAD_BLEND_START := 0.66
+const RELOAD_BLEND_END := 0.94
 var suppressed := false
 var extended := false
 var _scope: Node3D
@@ -43,6 +49,7 @@ var _rear: Node3D
 var _socket: Node3D
 var _digits: Array[Node3D] = []
 var _open: Array[Basis] = []
+var _reload_nodes: Array[Node3D] = []
 var _from: Dictionary = {}
 var _mix_time := RESET_TIME
 var _was_recovering := false
@@ -110,6 +117,17 @@ func _ready() -> void:
         failure = "Incomplete G17 support hand"
         return
     _digits.append(thumb)
+    # The imported clips animate local transforms (including finger joints).
+    # Blend the complete animated chains, not just the gun and the wrist.
+    for target_node in [weapon, magazine, slide, barrel, _trigger, _left, _right, _support]:
+        _reload_nodes.append(target_node)
+    _reload_nodes.append_array(_digits)
+    for name_key in ["Index_R", "Thumb_R", "Index_R_Curl"]:
+        var joint := Shared.find_named(arms, name_key)
+        if joint == null:
+            failure = "Missing G17 grip joint " + name_key
+            return
+        _reload_nodes.append(joint)
     _layers(arms)
     if not set_optic(optic_id):
         failure = "Unsupported G17 optic " + optic_id
@@ -227,8 +245,37 @@ func begin_reload(empty: bool) -> void:
 func _reloading() -> bool:
     return int(snapshot.get("action", 0)) in [Machine.Action.RELOAD_TAC, Machine.Action.RELOAD_EMPTY]
 
+# Monotone cubic Hermite retiming. Preserve each authored contact exactly,
+# but avoid the old instantaneous velocity changes at piecewise-linear knots.
+static func _retime(time: float, source: Array, dest: Array) -> float:
+    var count := source.size()
+    if time <= float(source[0]):
+        return float(dest[0])
+    if time >= float(source[count - 1]):
+        return float(dest[count - 1])
+    var rates: Array[float] = []
+    var slopes: Array[float] = []
+    for i in range(count - 1):
+        rates.append((float(dest[i + 1]) - float(dest[i])) / (float(source[i + 1]) - float(source[i])))
+    slopes.append(rates[0])
+    for i in range(1, count - 1):
+        var a := float(source[i]) - float(source[i - 1])
+        var b := float(source[i + 1]) - float(source[i])
+        var w1 := 2.0 * b + a
+        var w2 := b + 2.0 * a
+        # Weighted harmonic mean is shape-preserving for these positive secants.
+        slopes.append((w1 + w2) / (w1 / rates[i - 1] + w2 / rates[i]))
+    slopes.append(rates[-1])
+    for i in range(count - 1):
+        var width := float(source[i + 1]) - float(source[i])
+        if time <= float(source[i + 1]):
+            var u := (time - float(source[i])) / width
+            var u2 := u * u
+            var u3 := u2 * u
+            return (2.0*u3 - 3.0*u2 + 1.0)*float(dest[i]) + (u3 - 2.0*u2 + u)*width*slopes[i] + (-2.0*u3 + 3.0*u2)*float(dest[i + 1]) + (u3 - u2)*width*slopes[i + 1]
+    return float(dest[-1])
+
 func _reload_time(t: float, empty: bool) -> float:
-    # Retarget the authored two-second take to the same markers that commit inventory.
     var r: Dictionary = _times["reload_empty" if empty else "reload_tac"]
     var m: Dictionary = r.markers
     var source := [0.0, m.mag_release, m.mag_stow, m.mag_draw, m.mag_seat]
@@ -238,10 +285,25 @@ func _reload_time(t: float, empty: bool) -> float:
         dest.append(1.54)
     source.append(r.dur)
     dest.append(2.0)
-    for i in range(1, source.size()):
-        if t <= source[i]:
-            return remap(t, source[i-1], source[i], dest[i-1], dest[i])
-    return 2.0
+    return _retime(t, source, dest)
+
+func _sample_reload(empty: bool, at: float) -> void:
+    var take := "ReloadEmpty" if empty else "Reload"
+    if not (_reload_ads and empty) or at >= RELOAD_BLEND_END:
+        _seek(take, at)
+        return
+    _seek("AimReloadEmpty", at)
+    if at <= RELOAD_BLEND_START:
+        return
+    # Both takes share the work area, but their starts and ends differ. Crossfade
+    # only in the common phase, keep magazine-relative and wrist chains coherent.
+    var saved: Array[Transform3D] = []
+    for node in _reload_nodes:
+        saved.append(node.transform)
+    _seek(take, at)
+    var weight := smoothstep(RELOAD_BLEND_START, RELOAD_BLEND_END, at)
+    for i in _reload_nodes.size():
+        _reload_nodes[i].transform = saved[i].interpolate_with(_reload_nodes[i].transform, weight)
 
 func _sight_target() -> Transform3D:
     var lens := _rear.position
@@ -259,28 +321,45 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
     if _reloading():
         var empty := action == Machine.Action.RELOAD_EMPTY
         var at := _reload_time(t, empty)
-        # Both takes share the middle pose. End at hip because reload cancels ADS.
-        var from_ads := _reload_ads and empty and at < 1.0
-        var take := "ReloadEmpty" if empty else "Reload"
-        _seek("AimReloadEmpty" if from_ads else take, at)
-        var active := smoothstep(0.0, 0.37, at) * (1.0 - smoothstep(1.55, 2.0, at))
-        var anchor := aimed * _aim.affine_inverse() if from_ads else target * _home.affine_inverse()
-        arms.transform = anchor.interpolate_with(Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.145)), active)
+        _sample_reload(empty, at)
+        # An aimed reload starts at the sight but always finishes at hip. Anchor
+        # changes are independent of the FSM's rapid ADS cancellation.
+        var hip_anchor := hip * _home.affine_inverse()
+        var start_anchor := aimed * _aim.affine_inverse() if _reload_ads and empty else hip_anchor
+        var workspace := Transform3D(Basis.IDENTITY, RELOAD_WORKSPACE)
+        if at < 0.48:
+            arms.transform = start_anchor.interpolate_with(workspace, smoothstep(0.0, 0.48, at))
+        else:
+            arms.transform = workspace.interpolate_with(hip_anchor, smoothstep(1.48, 2.0, at))
     elif action == Machine.Action.INSPECT:
         var inspect := "CheckLocked" if components.locked else ("ChamberCheck" if _check_chamber else "Inspect")
         _seek(inspect, p * (INSPECT_TIME if inspect == "Inspect" else CHECK_TIME))
-        var active := smoothstep(0.0, 0.18, p) * (1.0 - smoothstep(0.83, 1.0, p))
-        # The authored close-ups need less forward shift than the common 75 degree hip frame.
-        arms.position = (hip.origin - _home.origin).lerp(Vector3(0, 0, 0.112), active)
+        var active := smoothstep(0.0, 0.16, p) * (1.0 - smoothstep(0.82, 1.0, p))
+        # A full inspection has two distinct visual beats. Ease back a little
+        # for the close-up of the upper assembly; long equipment gets more room.
+        # Move the whole presentation so magazine, fingers and weapon stay together.
+        var closeup := smoothstep(0.52, 0.67, p) * (1.0 - smoothstep(0.79, 0.94, p)) if inspect == "Inspect" else active
+        var room := (0.026 if suppressed else 0.035) * closeup + (0.022 * active if suppressed else 0.0)
+        var workspace := INSPECT_WORKSPACE - Vector3(0, 0, room)
+        arms.position = (hip.origin - _home.origin).lerp(workspace, active)
+        if inspect == "Inspect":
+            # While the detached magazine is presented, reduce the exaggerated
+            # depth difference between the two hands. Translate the supporting
+            # palm and the magazine together in arm space. Complete the correction
+            # before either insertion or slide contact, and preserve finger grips.
+            var display := smoothstep(0.92, 1.18, clip_time) * (1.0 - smoothstep(1.58, 1.86, clip_time))
+            var travel := Vector3(0.028, 0.008, -0.063 if not extended else -0.080) * display
+            _support.position += travel
+            magazine.position += weapon.basis.inverse() * travel
     elif action in [Machine.Action.DRAW, Machine.Action.HOLSTER]:
         _seek("Draw" if action == Machine.Action.DRAW else "Holster", p * 0.4)
         arms.position = hip.origin - _home.origin
     elif recovery_t >= 0.0:
         # Resume at the seated pose. The slide itself waits for the recovery latch.
-        var at := remap(recovery_t, 0.0, 0.24, 1.264, 1.54) if recovery_t < 0.24 else remap(recovery_t, 0.24, 0.40, 1.54, 2.0)
+        var at := _retime(recovery_t, [0.0, 0.24, 0.40], [1.264, 1.54, 2.0])
         _seek("ReloadEmpty", at)
         var anchor := target * _home.affine_inverse()
-        arms.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.145)).interpolate_with(anchor, smoothstep(1.54, 2.0, at))
+        arms.transform = Transform3D(Basis.IDENTITY, RELOAD_WORKSPACE).interpolate_with(anchor, smoothstep(1.54, 2.0, at))
     elif _trigger_t < 0.4 and action in [Machine.Action.NONE, Machine.Action.FIRE]:
         var shot := "Last" if _last_round else "Fire"
         _seek(("Aim" if _fire_ads else "") + shot, _trigger_t)
@@ -292,12 +371,18 @@ func _pose(action: int, t: float, p: float, ads: float) -> void:
         _seek("AimOut" if _outgoing else "AimIn", (1.0 - amount if _outgoing else amount) * 0.30)
         arms.position = (hip.origin - _home.origin).lerp(aimed.origin - _aim.origin, ads)
     elif amount >= 1.0:
-        _seek("AimLocked" if components.locked else "AimIdle", 0.0)
+        # Keep the rear sight exactly centered while allowing the tiny authored
+        # hand/forearm follow-through instead of a completely frozen pose.
+        var name_key := "AimLocked" if components.locked else "AimIdle"
+        var key := ("SD_" if suppressed else "") + name_key
+        _seek(name_key, fposmod(motion_clock * 0.32, animation.get_animation(key).length))
         arms.transform = aimed * weapon.transform.affine_inverse()
     else:
         var label := "Locked" if components.locked else "Idle"
         var key := ("SD_" if suppressed else "") + label
-        _seek(label, fposmod(motion_clock, animation.get_animation(key).length))
+        # The base clips are short loops; stretch the subtle idle to avoid an
+        # overly regular fast pulse on top of the shared motion director.
+        _seek(label, fposmod(motion_clock * 0.42, animation.get_animation(key).length))
         arms.position = hip.origin - _home.origin
 
 func cancel_action(_was_committed: bool) -> void:
@@ -318,10 +403,13 @@ func _remember() -> void:
 func _settle() -> void:
     if _from.is_empty():
         return
+    if _mix_time >= RESET_TIME:
+        _from.clear()
+        return
     var k := smoothstep(0.0, RESET_TIME, _mix_time)
     var inv := arms.transform.affine_inverse()
-    var l := (_from.left as Basis).slerp(_support.basis.inverse() * _left.basis, k)
-    var r := (_from.right as Basis).slerp(weapon.basis.inverse() * _right.basis, k)
+    var l := (_from.left as Basis).orthonormalized().slerp((_support.basis.inverse() * _left.basis).orthonormalized(), k)
+    var r := (_from.right as Basis).orthonormalized().slerp((weapon.basis.inverse() * _right.basis).orthonormalized(), k)
     weapon.transform = inv * (_from.body as Transform3D).interpolate_with(arms.transform * weapon.transform, k)
     _support.transform = inv * (_from.hand as Transform3D).interpolate_with(arms.transform * _support.transform, k)
     _left.transform = Transform3D(_support.basis * l, _support.transform * LEFT_WRIST)
@@ -334,9 +422,7 @@ func _settle() -> void:
         slide.position = (_from.slide as Vector3).lerp(slide.position, closing)
         barrel.position = (_from.barrel as Vector3).lerp(barrel.position, closing)
     for d in _digits:
-        d.basis = (_from[d] as Basis).slerp(d.basis, k)
-    if k >= 1.0:
-        _from.clear()
+        d.basis = (_from[d] as Basis).orthonormalized().slerp(d.basis.orthonormalized(), k)
 
 func _support_action(a: int, p: float) -> void:
     var throwing := a == Machine.Action.THROW
@@ -384,7 +470,10 @@ func sample(value: float) -> void:
         Machine.Action.INTERACT, Machine.Action.THROW, Machine.Action.DRAW, Machine.Action.HOLSTER]
     # Finish the low draw pose before blending into a pending slide release.
     var recovering := recovery_t >= 0 and a not in [Machine.Action.DRAW, Machine.Action.HOLSTER]
-    if interrupted or (recovering and not _was_recovering):
+    var entering_reload := a != _previous_action and a in [Machine.Action.RELOAD_TAC, Machine.Action.RELOAD_EMPTY]
+    # The first 0.16s precede the release contact. This also bridges a partial
+    # ADS or inspect interruption without making a magazine jump to a new pose.
+    if interrupted or entering_reload or (recovering and not _was_recovering):
         _remember()
     _previous_action = a
     _last_progress = p
@@ -397,6 +486,10 @@ func sample(value: float) -> void:
     var inspecting := a == Machine.Action.INSPECT
     if not inspecting:
         _check_chamber = false
+    # Seated means physically seated; tiny interpolated differences in the
+    # baked idle/aim clips must not accumulate or move the magazine in its well.
+    if (_reloading() and clip_time >= 1.264) or (not _reloading() and (not inspecting or _check_chamber or components.locked)):
+        magazine.transform = seated_transform
     # Only an inspection can temporarily pull the slide without changing its latch.
     if not inspecting or components.locked or components.time < components.CYCLE:
         var motion: Dictionary = components.sample()

@@ -70,12 +70,16 @@ func run() -> void:
     check(view != null and view.failure.is_empty(), "production P17 routes to the G17 rig")
     if view != null and view.failure.is_empty():
         test_asset()
+        test_retiming()
         test_inputs()
         for sd in [false, true]:
             test_loadouts(sd)
             test_variant(sd)
             gun.data.mag_size = 26 if sd else 17
             test_aimed_empty(sd)
+            test_reacquire_held_ads(sd)
+            test_partial_aim_reload(sd)
+            test_inspection_workspace(sd)
             for hz in [30,60,120]:
                 test_reload(hz, false)
                 test_reload(hz, true)
@@ -126,6 +130,89 @@ func test_asset() -> void:
     check(not view.set_optic("unknown") and view.optic_id=="sq02_thinframe", "reject optic without removing previous sight")
     view.set_optic("none")
     view.sample(0.0)
+
+func test_retiming() -> void:
+    for empty in [false, true]:
+        var timing: Dictionary = view._times["reload_empty" if empty else "reload_tac"]
+        var markers: Dictionary = timing.markers
+        var knots := [0.0, markers.mag_release, markers.mag_stow, markers.mag_draw, markers.mag_seat]
+        var samples := [0.0, 0.315, 0.68, 0.78, 1.264]
+        if empty:
+            knots.append(markers.slide_release)
+            samples.append(1.54)
+        knots.append(timing.dur)
+        samples.append(2.0)
+        for i in knots.size():
+            var t := float(knots[i])
+            var at := view._reload_time(t, empty)
+            check(absf(at - float(samples[i])) < 0.000001, "retime preserves authored contact " + str(t))
+            if i > 0 and i < knots.size() - 1:
+                var h := 0.0001
+                var before := (at - view._reload_time(t - h, empty)) / h
+                var after := (view._reload_time(t + h, empty) - at) / h
+                check(absf(before - after) < 0.015, "contact velocity continuous " + str(t))
+        var previous := 0.0
+        for i in range(1, 601):
+            var at := view._reload_time(float(timing.dur) * i / 600.0, empty)
+            check(at >= previous and at <= 2.000001, "retime is monotone and in range")
+            previous = at
+
+func local_pose() -> Array[Transform3D]:
+    return [view.arms.transform * view.weapon.transform,
+        view.arms.transform * view._support.transform,
+        view.arms.transform * view.weapon.transform * view.magazine.transform]
+
+func test_partial_aim_reload(sd: bool) -> void:
+    for empty in [false, true]:
+        fresh(0 if empty else 7)
+        keys.aim = true
+        advance(4, 120)
+        check(view.amount > 0.0 and view.amount < 1.0, "reload fixture is partially aimed")
+        var before := local_pose()
+        check(director.sm.request(&"reload"), "partial ADS reload accepted")
+        keys.aim = false
+        advance(1, 120)
+        var after := local_pose()
+        for i in before.size():
+            check(before[i].origin.distance_to(after[i].origin) < 0.001,
+                "reload start preserves visible position")
+            check(before[i].basis.get_rotation_quaternion().angle_to(after[i].basis.get_rotation_quaternion()) < 0.005,
+                "reload start preserves visible orientation")
+        advance(275, 120)
+        check(view.fire_ready() and gun.ammo_in_mag == gun.data.mag_size,
+            "partial ADS reload returns ready " + str(sd))
+
+func test_inspection_workspace(sd: bool) -> void:
+    fresh(7)
+    inspect(false)
+    var previous := local_pose()
+    var max_step := 0.0
+    var max_angle := 0.0
+    for i in range(1, 553):
+        advance(1, 120)
+        var now := local_pose()
+        for j in now.size():
+            max_step = maxf(max_step, now[j].origin.distance_to(previous[j].origin))
+            max_angle = maxf(max_angle, now[j].basis.get_rotation_quaternion().angle_to(previous[j].basis.get_rotation_quaternion()))
+        check(view.contact_error.L < 0.001 and view.contact_error.R < 0.001,
+            "inspection framing preserves cuffs")
+        if i == 156: # the detached magazine display beat, at 1.30s
+            var hand_z := (view.arms.transform * view._support.transform).origin.z
+            var gun_z := (view.arms.transform * view.weapon.transform).origin.z
+            check(hand_z / gun_z > 0.60, "display hand is not exaggerated by perspective")
+            var held := view._support.transform.affine_inverse() * view.weapon.transform * view.magazine.transform
+            var at := view.clip_time
+            view._seek("Inspect", at)
+            var authored := view._support.transform.affine_inverse() * view.weapon.transform * view.magazine.transform
+            check(held.origin.distance_to(authored.origin) < 0.001, "framing preserves magazine-to-palm contact")
+            check(held.basis.get_rotation_quaternion().angle_to(authored.basis.get_rotation_quaternion()) < 0.005,
+                "framing preserves magazine-to-palm orientation")
+            view.sample(view.amount)
+        previous = now
+    check(max_step < 0.055 and max_angle < deg_to_rad(15.0), "inspection no pose discontinuity")
+    check(gun.ammo_in_mag == 7 and view.fire_ready(), "inspection remains cosmetic")
+    print("[G17-MOTION] inspect sd=%s max_step_mm=%.2f max_step_deg=%.2f" %
+        [sd, max_step * 1000.0, rad_to_deg(max_angle)])
 
 func inspect(quick: bool) -> void:
     var event := InputEventKey.new()
@@ -260,8 +347,40 @@ func test_aimed_empty(sd: bool) -> void:
     keys.aim = false
     advance(15)
     check(view.clip == prefix + "AimReloadEmpty" and view.components.locked, "lower from aimed pose while locked")
-    advance(122)
+    var max_step := 0.0
+    var max_angle := 0.0
+    var previous := local_pose()
+    # Sample the common phase and transition to the hip ending at 120Hz.
+    for j in range(244):
+        advance(1, 120)
+        var now := local_pose()
+        for i in now.size():
+            max_step = maxf(max_step, now[i].origin.distance_to(previous[i].origin))
+            max_angle = maxf(max_angle, now[i].basis.get_rotation_quaternion().angle_to(previous[i].basis.get_rotation_quaternion()))
+        check(view.contact_error.L < 0.001 and view.contact_error.R < 0.001, "aimed reload contact continuity")
+        previous = now
+    check(max_step < 0.055 and max_angle < deg_to_rad(15.0), "aimed reload no pose discontinuity")
+    print("[G17-MOTION] aimed reload sd=%s max_step_mm=%.2f max_step_deg=%.2f" %
+        [sd, max_step * 1000.0, rad_to_deg(max_angle)])
     check(view.fire_ready() and gun.ammo_in_mag == gun.data.mag_size, "aimed reload restores capacity")
+
+func test_reacquire_held_ads(sd: bool) -> void:
+    fresh(0)
+    keys.aim = true
+    advance(20)
+    var prefix := "SD_" if sd else ""
+    check(view.clip == prefix + "AimLocked", "empty held ADS starts locked")
+    check(director.sm.request(&"reload"), "held ADS reload")
+    # Do not release the aim input: the FSM owns lowering while reloading,
+    # and should reacquire only when the action is finished.
+    advance(75)
+    check(view.amount < 0.001 and view.components.locked, "reload blocks ADS before completion")
+    advance(78)
+    check(view.clip == prefix + "AimIdle" and view.fire_ready(), "held ADS reacquires after reload")
+    var actual: Vector3 = view.to_local(view._rear.global_position) if view.optic_id == "none" else view.to_local(view.optic.to_global(view.optic.lens_center))
+    check(actual.distance_to(Vector3(0, 0, -view.Profile.EYE_RELIEF_M)) < 0.00001,
+        "reacquired sight is precisely centered")
+    check(gun.ammo_in_mag == gun.data.mag_size, "held ADS reload preserves inventory")
 
 func test_reload(hz: int, empty: bool) -> void:
     fresh(0 if empty else 7)
