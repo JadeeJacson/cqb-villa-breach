@@ -18,7 +18,7 @@ const GUN_ORDER: Array[String] = ["ak", "ar15", "vk9", "m870", "qbz", "p17", "br
 const LOCKS := ["all", "ar", "shotgun", "pistol", "smg"]
 const LOCK_GUNS := {"all": "ak", "ar": "ar15", "shotgun": "m870", "pistol": "p17", "smg": "vk9"}
 const LOCK_IDS := {
-    "ar": ["ak", "ar15", "br01", "qbz", "scar_l", "cs01", "ar_longrail"],
+    "ar": ["ak", "ar15", "m4a1", "br01", "qbz", "scar_l", "cs01", "ar_longrail"],
     "shotgun": ["m870", "m870_realism", "m490"],
     "pistol": ["p17", "ir40"],
     "smg": ["vk9"],

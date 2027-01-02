@@ -330,6 +330,7 @@ const CATALOG := [
     {"id": "qbz", "slot": SLOT_PRIMARY},
     {"id": "scar_l", "slot": SLOT_PRIMARY},
     {"id": "cs01", "slot": SLOT_PRIMARY},
+    {"id": "m4a1", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
     {"id": "m870_realism", "slot": SLOT_BREACH},
     {"id": "m490", "slot": SLOT_BREACH},
@@ -367,6 +368,8 @@ static func make(id: String) -> WeaponData:
     match id:
         "ar15":
             return make_ar15()
+        "m4a1":
+            return make_m4a1()
         "ar_longrail":
             return make_ar_longrail()
         "ak":
@@ -437,6 +440,14 @@ static func make_ar15() -> WeaponData:
     # 唯一的例外是 scar_l，它在自己的工厂里显式改回 false。
     w.fixed_optic = true
     w.view_family = "ar"
+    return w
+
+
+static func make_m4a1() -> WeaponData:
+    var w := make_ar15()
+    w.id = "m4a1"
+    w.view_family = "m4a1"
+    w.display_name = "M4A1"
     return w
 
 

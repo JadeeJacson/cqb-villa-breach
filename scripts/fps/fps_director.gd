@@ -22,6 +22,7 @@ const MuzzleFx := preload("res://scripts/fps/fx/fps_muzzle_fx.gd")
 const HurtFx := preload("res://scripts/fps/fx/fps_hurt_fx.gd")
 const HitMarker := preload("res://scripts/fps/fx/fps_hit_marker.gd")
 
+const M4Profile = preload("res://scripts/fps/m4a1/motion.gd")
 const ArProfile = preload("res://scripts/fps/ar/fps_ar_profile.gd")
 const AR_VIEW_PATH := "res://scripts/fps/ar/fps_ar_view.gd"
 
@@ -106,6 +107,7 @@ const KnifeProfile = preload("res://scripts/fps/knife/fps_knife_profile.gd")
 ## AK 视图，新步枪也会无声继承——现每把枪在数据表里显式声明视图族，
 ## 未知族回落 VIEW_PATH（与旧兜底同一落点）。m870 不经此表（专属导演）。
 const VIEW_BY_FAMILY := {
+    "m4a1": "res://scripts/fps/m4a1/view.gd",
     "ak": VIEW_PATH, "ar": AR_VIEW_PATH, "cs01": CS01_VIEW_PATH,
     "smg": SMG_VIEW_PATH, "special": SPECIAL_VIEW_PATH,
     "pistol": PISTOL_VIEW_PATH, "knife": KNIFE_VIEW_PATH,
@@ -122,8 +124,11 @@ func has_slot(index: int) -> bool:
 func _is_cs01() -> bool:
     return weapon != null and "id" in weapon.data and String(weapon.data.id) == "cs01"
 
+func _is_m4() -> bool:
+    return weapon != null and "id" in weapon.data and String(weapon.data.id) == "m4a1"
+
 func _is_ar() -> bool:
-    return weapon != null and "id" in weapon.data and String(weapon.data.id) in ["ar15", "ar_longrail", "br01", "qbz"]
+    return weapon != null and "id" in weapon.data and String(weapon.data.id) in ["ar15", "ar_longrail", "br01", "qbz", "m4a1"]
 
 func _is_smg() -> bool:
     return weapon != null and not _is_cs01() and String(weapon.data.model_kind) == "smg"
@@ -142,6 +147,8 @@ func _snapshot_reload() -> bool:
 func _snapshot_profile(feel_mult: float = 1.0) -> Dictionary:
     if _is_ak47():
         return view.ak47_profile(weapon.data, feel_mult)
+    if _is_m4():
+        return M4Profile.make(weapon.data, feel_mult)
     if _is_special():
         return SpecialProfile.make(weapon.data, feel_mult)
     if _is_smg():
@@ -214,7 +221,7 @@ func setup(p_wm, p_player, p_rig, view_factory: Callable = Callable(), pistol_fa
         if String(weapon.data.view_family) in ["cs01", "smg"] and "gun_id" in v:
             # 同 ar 口径：cs01 / vk9 视图据此开各自的专属时间轴。
             v.gun_id = String(weapon.data.id)
-        if _is_ar() and OS.get_environment("CQB_AR_OPTIC") != "":
+        if _is_ar() and "optic_id" in v and OS.get_environment("CQB_AR_OPTIC") != "":
             v.optic_id = OS.get_environment("CQB_AR_OPTIC")
         if _is_cs01() and OS.get_environment("CQB_CS01_OPTIC") != "":
             v.optic_id = OS.get_environment("CQB_CS01_OPTIC")
@@ -428,6 +435,8 @@ func _build_profile() -> void:
         _profile = _snapshot_profile(GDQ_RELOAD_MULT if _is_ak47() and gdq_on else 1.0)
         if _is_ak47():
             pipe.presentation_poses = {"authored_actions": true}
+        elif _is_m4():
+            pipe.presentation_poses = {"internal_draw_inspect": true}
         view.profile = _profile
         _reload_speed = 1.0
         _view_fov = float(_profile.view_fov)
@@ -590,6 +599,10 @@ func handle_input(event: InputEvent) -> bool:
         return true
     # 检视对全部托管枪开放（原先只接匕首：状态机与各枪 profile 的 inspect
     # 时长早就定义好了，生产输入没接通，其余 10 把枪按 I 无反应——P4-2 F2）。
+    # I also toggles night vision on default bindings. K inspects this carbine alone.
+    if _is_m4() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_K:
+        sm.request(&"inspect")
+        return true
     if InputMap.has_action("inspect_weapon") and event.is_action_pressed("inspect_weapon"):
         if view.has_method("inspection_action") and sm.can_request(&"inspect") == "":
             var quick: bool = event is InputEventWithModifiers and event.alt_pressed
@@ -663,7 +676,7 @@ func _enter() -> void:
         pipe.handling = PistolProfile.G17_HANDLING_SD if sd else PistolProfile.G17_HANDLING
         pipe.presentation_poses["tuck_scale"] = 0.84 if sd else 0.56
         pipe.presentation_poses["near_start"] = 0.24 if sd else 0.62
-    pipe.reset(not pipe.presentation_poses.get("baked_pistol", false) and not _is_ak47())
+    pipe.reset(not pipe.presentation_poses.get("baked_pistol", false) and not _is_ak47() and not _is_m4())
     _serial += 1
     _new_machine()
     sm.slot = slot
@@ -672,6 +685,10 @@ func _enter() -> void:
     if pipe.presentation_poses.get("baked_pistol", false):
         view.sync_state(0.0, sm.snapshot(), int(weapon.ammo_in_mag))
     elif _is_ak47():
+        view.sync_fps_snapshot(sm.snapshot(), 0.0)
+    elif _is_m4():
+        # The internal draw track must start below frame even on the swap tick.
+        view.locked = view.ammo == 0 or bool(weapon.get_meta(_charge_key(), false))
         view.sync_fps_snapshot(sm.snapshot(), 0.0)
     else:
         view.sample(0.0)
@@ -759,6 +776,10 @@ func tick(delta: float) -> void:
         view.trigger_pull = float(_gdq.trigger)
     var ads := float(sm.ads)
     if _snapshot_reload():
+        if _is_m4():
+            view.ammo = int(weapon.ammo_in_mag)
+            view.locked = view.ammo == 0 or bool(weapon.get_meta(_charge_key(),false))
+            view.spare = int(weapon.mags.max()) if not weapon.mags.is_empty() else 0
         view.sync_fps_snapshot(snap, delta)
     elif view.has_method("sync_state"):
         var latched: bool = baked and view.needs_release
@@ -1041,6 +1062,8 @@ func _on_marker(a: int, marker: String) -> void:
     if a == Machine.Action.INSPECT and pipe.presentation_poses.get("baked_pistol", false):
         _pistol_sound(marker)
         return
+    if _is_m4() and a in [Machine.Action.DRAW, Machine.Action.INSPECT]:
+        _sfx("reload_click" if marker in ["out", "latch"] else "reload_slide", -15.0, 1.08)
     if _is_reload(a):
         if _snapshot_reload() and marker == "charge_handle":
             weapon.set_meta(_charge_key(), false)
