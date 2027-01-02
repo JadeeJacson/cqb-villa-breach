@@ -1,10 +1,13 @@
 extends Node3D
 ## F6 from scenes/dev/m4a1_range.tscn. A local test lane, using the same
 ## Player, viewmodel, shooting and audio as a mission. No save writes.
+@export_enum("m4a1", "mp5") var primary: String = "m4a1"
+
 class RangePlayer:
     extends Player
+    var primary_id: String
     func loadout_gun_id(slot: int) -> String:
-        return "m4a1" if slot==0 else super.loadout_gun_id(slot)
+        return primary_id if slot==0 else super.loadout_gun_id(slot)
 
 const DARK := Color("21282d")
 const PANEL := Color("414b50")
@@ -17,13 +20,15 @@ var inputs: Label
 
 func _ready() -> void:
     _room()
-    player = RangePlayer.new()
+    var shooter := RangePlayer.new()
+    shooter.primary_id = primary
+    player = shooter
     add_child(player)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     var overlay := CanvasLayer.new()
     overlay.layer = 10
     add_child(overlay)
-    title = _text(overlay,Vector2(38,29),24,"M4A1")
+    title = _text(overlay,Vector2(38,29),24,primary.to_upper())
     inputs = _text(overlay,Vector2(38,662),15,"K   INSPECT        R   RELOAD        RMB   AIM        F6   RESET        ESC   EXIT")
     rounds = _text(overlay,Vector2(1080,644),28,"")
 

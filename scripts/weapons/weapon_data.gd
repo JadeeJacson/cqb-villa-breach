@@ -34,7 +34,7 @@ var penetration := 16.0
 var suppressed := false
 ## 出发前能不能装抑制器：破门霰弹枪要的就是那一声响，不给装
 var sup_avail := false
-## 瞄具是否被枪身固定（自带嵌入光学等）：true 时配置的瞄具不生效、恒红点。
+## 瞄具是否被枪身固定（自带嵌入光学等）：true 时配置的瞄具不生效、沿用枪身的默认瞄具。
 ## 这是配件适用性的唯一真值（2026-11-03 P4-2 收口）：原先 weapon_manager 里
 ## 有一张按 id 写死的强制红点名单，与数据表两处说法，现统一到本字段。
 var fixed_optic := false
@@ -75,6 +75,8 @@ var flash_mounted := false
 ## 倍镜换来的是远距离稳：代价是视场窄、贴脸腰射基本没法看。
 static func apply_loadout(d: WeaponData, sup: bool, optic_kind: int, flash := false,
         mag: String = "std", stock: String = "std") -> void:
+    if d.fixed_optic and d.optic == OPTIC_IRON:
+        optic_kind = OPTIC_IRON
     d.optic = optic_kind
     d.flash_mounted = flash
     # 枪匠一期：弹匣管供弹/换弹节奏，枪托管后坐/散布。
@@ -331,6 +333,7 @@ const CATALOG := [
     {"id": "scar_l", "slot": SLOT_PRIMARY},
     {"id": "cs01", "slot": SLOT_PRIMARY},
     {"id": "m4a1", "slot": SLOT_PRIMARY},
+    {"id": "mp5", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
     {"id": "m870_realism", "slot": SLOT_BREACH},
     {"id": "m490", "slot": SLOT_BREACH},
@@ -388,6 +391,8 @@ static func make(id: String) -> WeaponData:
             return make_realism_shotgun()
         "p17":
             return make_pistol()
+        "mp5":
+            return make_mp5()
         "vk9":
             return make_smg()
         "m490":
@@ -440,6 +445,20 @@ static func make_ar15() -> WeaponData:
     # 唯一的例外是 scar_l，它在自己的工厂里显式改回 false。
     w.fixed_optic = true
     w.view_family = "ar"
+    return w
+
+
+static func make_mp5() -> WeaponData:
+    var w := make_smg()
+    w.id = "mp5"
+    w.display_name = "MP5"
+    w.view_family = "mp5"
+    w.rpm = 800.0
+    w.mag_size = 30
+    w.reserve = 90
+    w.reload_time = 1.92
+    w.fixed_optic = true
+    w.optic = OPTIC_IRON
     return w
 
 

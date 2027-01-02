@@ -83,6 +83,7 @@ var parts := {}
 const HANDLING := {
     "ak":Vector3(1.15,1.22,33.0),
     "ar15":Vector3(.94,.94,39.0),
+    "mp5":Vector3(.67,.71,47.0),
     "m4a1":Vector3(.86,.91,42.0),
     "ar_longrail":Vector3(.94,.94,39.0),
     "m870":Vector3(1.58,1.48,29.0),

@@ -87,6 +87,10 @@
 - 工程规范与新增验收纪律仍以 [AGENTS](../AGENTS.md) / [ENGINEERING-STANDARDS](ENGINEERING-STANDARDS.md) 为准。没有批量删除测试、旧场景、源资产、UID 或历史失败日志。
 
 
+## 2027-01-03 MP5（WIP）
+
+[试枪场](../scenes/dev/mp5_range.tscn) 和主武器槽共用 [第一人称视图](../scripts/fps/mp5/view.gd)。[模型](../scripts/fps/mp5/model.gd) 由代码构建，挂点见 [接口](../assets/models/weapons/mp5/interface.json)。[动作时间轴](../scripts/fps/mp5/motion.gd) 区分普通换匣、空仓换匣和中断后单独拍柄。专项回归为 `fps_mp5`。未验收 Windows 实机观感。
+
 ## 2027-01-02 第一人称动作整合（WIP）
 
 正式装备选择包含新版 AK、P-17（G17 V2）和新增 M4A1；默认装备仍不变。M4A1 可从装备面板选择，也有 `scenes/dev/m4a1_range.tscn` 独立入口。详见 [武器总卷](WEAPONS-SPEC.md)、[G17 修订](qa/G17-MOTION-REFINEMENT-20270101.md)、[M4A1](M4A1.md)。Windows 视觉/手感验收尚未完成。

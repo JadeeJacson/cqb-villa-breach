@@ -1,0 +1,29 @@
+{
+  "interface_version": "mp5-view-v1",
+  "family": "mp5",
+  "unit": "metre",
+  "axes": {
+    "runtime": "+X right, -Z forward, +Y up"
+  },
+  "root_transform": "identity / scale 1",
+  "origin": "Receiver below rear notch",
+  "source": "res://scripts/fps/mp5/model.gd",
+  "anchors": {
+    "WPN_Grip_R": {"parent":"WPN_Body","position":[0.0,-0.082,-0.01],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Support_L": {"parent":"WPN_Body","position":[-0.005,-0.013,-0.223],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_SightRear": {"parent":"WPN_Body","position":[0.0,0.049,0.0],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_SightFront": {"parent":"WPN_Body","position":[0.0,0.049,-0.315],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Muzzle": {"parent":"WPN_Body","position":[0.0,0.0,-0.372],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_StockContact": {"parent":"WPN_Body","position":[0.0,-0.03,0.261],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_EjectionPort": {"parent":"WPN_Body","position":[0.018,0.0,-0.093],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_OpticSocket": {"parent":"WPN_Body","position":[0.0,0.03,-0.085],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Magwell": {"parent":"WPN_Body","position":[0.0,-0.063,-0.119],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineSeated": {"parent":"WPN_Body","position":[0.0,-0.01,-0.119],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineOut": {"parent":"WPN_Body","position":[0.0,-0.096,-0.119],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Magazine": {"parent":"WPN_Body","position":[0.0,-0.01,-0.119],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Bolt": {"parent":"WPN_Body","position":[0.015,0.0,-0.092],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_Trigger": {"parent":"WPN_Body","position":[0.0,-0.036,-0.049],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_ChargeHandle": {"parent":"WPN_Body","position":[-0.01,0.019,-0.277],"rotation_quaternion_xyzw":[0,0,0,1]},
+    "WPN_MagazineGrip": {"parent":"WPN_Magazine","position":[0.0,-0.106,-0.005],"rotation_quaternion_xyzw":[0,0,0,1]}
+  }
+}

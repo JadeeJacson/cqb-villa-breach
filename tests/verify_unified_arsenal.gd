@@ -22,10 +22,10 @@ func check(ok: bool, label: String) -> void:
         print("[ARSENAL] FAIL ", label)
 
 func run() -> void:
-    # M4A1 追加到主武器槽，原枪序和默认装备不变。
-    check(Data.CATALOG.size() == 14, "fourteen distinct weapons")
-    check(Data.ids_for_slot(0).size() == 9 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "9/3/2 slot distribution")
-    check(GameState.gun_choices(0).size() == 9 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
+    # MP5 追加到主武器槽，原枪序和默认装备不变。
+    check(Data.CATALOG.size() == 15, "fifteen distinct weapons")
+    check(Data.ids_for_slot(0).size() == 10 and Data.ids_for_slot(1).size() == 3 and Data.ids_for_slot(2).size() == 2, "10/3/2 slot distribution")
+    check(GameState.gun_choices(0).size() == 10 and GameState.gun_choices(1).size() == 3 and GameState.gun_choices(2).size() == 2, "all guns available without career unlock")
     check(GameState.gun_id(0) == "ak", "default remains the actual AK")
     _check_migration()
     _check_cold_load_attachments()
@@ -41,6 +41,7 @@ func run() -> void:
         "qbz": "res://scripts/fps/ar/fps_ar_view.gd",
         "scar_l": "res://scripts/fps/ak/fps_ak_v4_view.gd",
         "cs01": "res://scripts/fps/cs01/fps_cs01_view.gd",
+        "mp5": "res://scripts/fps/mp5/view.gd",
         "vk9": "res://scripts/fps/smg/fps_smg_view.gd",
         "m490": "res://scripts/fps/special/fps_special_view.gd",
         "ir40": "res://scripts/fps/special/fps_special_view.gd",
@@ -123,10 +124,10 @@ func _check_attachment_applicability() -> void:
             sup_ok_ids.append(id)
         if Data.make(id).fixed_optic:
             fixed_ids.append(id)
-    check(sup_ok_ids == ["ak", "ar15", "ar_longrail", "vk9", "br01", "qbz", "scar_l", "cs01", "m4a1", "p17"],
-        "suppressor applicability set is exactly the nine mountable guns")
-    check(fixed_ids == ["ar15", "ar_longrail", "br01", "qbz", "cs01", "m4a1", "m490", "ir40"],
-        "fixed-optic set matches the legacy forced-dot list (catalog guns)")
+    check(sup_ok_ids == ["ak", "ar15", "ar_longrail", "vk9", "br01", "qbz", "scar_l", "cs01", "m4a1", "mp5", "p17"],
+        "suppressor applicability set is exactly the eleven mountable guns")
+    check(fixed_ids == ["ar15", "ar_longrail", "br01", "qbz", "cs01", "m4a1", "mp5", "m490", "ir40"],
+        "fixed optics include MP5 irons")
     check(Data.fixed_optic_of("ar_longrail") and not Data.fixed_optic_of("scar_l"),
         "ar_longrail fixed, scar_l free (inheritance exception holds)")
     # setter 闸门：配置层不许存下实战不认的值（解锁已开的前提下仍要拦适用性）
@@ -139,6 +140,12 @@ func _check_attachment_applicability() -> void:
     GameState.set_gun_optic("ar15", Data.OPTIC_SCOPE)
     check(int(GameState.attachments_for("ar15")["optic"]) == Data.OPTIC_DOT,
         "setter forces dot on a fixed-optic gun")
+    GameState.set_gun_optic("mp5", Data.OPTIC_SCOPE)
+    check(GameState.attachments_for("mp5").optic == Data.OPTIC_IRON, "MP5 uses the fixed iron sight")
+    var mp5 := Data.make("mp5")
+    Data.apply_loadout(mp5, true, Data.OPTIC_SCOPE, false, "extended")
+    check(mp5.optic == Data.OPTIC_IRON and mp5.ads_fov == Data.make("mp5").ads_fov and
+        mp5.suppressed and mp5.mag_size == 45, "MP5 ignores an incompatible scope but keeps other gear")
     var old_global: int = GameState.optic
     GameState.optic = Data.OPTIC_DOT
     GameState.gun_attachments.erase("ak")
@@ -191,6 +198,7 @@ func _check_gun_contracts() -> void:
         "ar_longrail": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
         "m4a1": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "m4a1"],
         "ar15": [27.0, 780.0, 30, 90, 2.15, 34.0, "rifle_shot", "ar"],
+        "mp5": [19.0, 800.0, 30, 90, 1.92, 12.0, "smg_shot", "mp5"],
         "vk9": [19.0, 1050.0, 32, 96, 1.72, 12.0, "smg_shot", "smg"],
         "br01": [32.0, 650.0, 20, 80, 2.3, 34.0, "rifle_shot", "ar"],
         "qbz": [25.0, 820.0, 30, 90, 2.05, 34.0, "rifle_shot", "ar"],

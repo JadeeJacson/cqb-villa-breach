@@ -21,7 +21,7 @@ const LOCK_IDS := {
     "ar": ["ak", "ar15", "m4a1", "br01", "qbz", "scar_l", "cs01", "ar_longrail"],
     "shotgun": ["m870", "m870_realism", "m490"],
     "pistol": ["p17", "ir40"],
-    "smg": ["vk9"],
+    "smg": ["vk9", "mp5"],
 }
 
 var mode := "tdm"

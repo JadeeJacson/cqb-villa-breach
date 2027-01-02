@@ -193,7 +193,7 @@ func setup(p: Player, cam: Camera3D) -> void:
     # 原先这里有一张按 id 写死的名单，与数据表两处说法，2026-11-03 已删）。
     for d in kinds:
         var att: Dictionary = GameState.attachments_for(String(d.id))
-        var optic_for: int = WeaponData.OPTIC_DOT if d.fixed_optic else int(att["optic"])
+        var optic_for: int = d.optic if d.fixed_optic else int(att["optic"])
         WeaponData.apply_loadout(d, bool(att["suppressor"]), optic_for, bool(att["flashlight"]),
             String(att.get("mag", "std")), String(att.get("stock", "std")))
     for d in kinds:

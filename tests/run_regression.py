@@ -28,6 +28,7 @@ SPECS = {
     "fps_vk9": ("smg/verify_vk9_fps.tscn", 120, 97, r"\[VK9-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_ar": ("ar/verify_ar_fps.tscn", 120, 97, r"\[AR-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_m4a1": ("m4a1/verify.tscn", 120, 2600, r"M4A1_DONE checks=(\d+) failed=(\d+)"),
+    "fps_mp5": ("mp5/verify.tscn", 120, 3400, r"MP5_DONE checks=(\d+) failed=(\d+)"),
     "fps_cs01": ("cs01/verify_cs01_fps.tscn", 120, 97, r"\[CS01-FPS\] checks=(\d+) failed=(\d+)"),
     # 换弹时间轴五套（2026-11-04 包二注册进全量集；默认六件套门禁不加它们）：
     # 数据层锚点/连续性 + 导演集成 + 手指层（数据 + ar15 几何） + special 退壳。

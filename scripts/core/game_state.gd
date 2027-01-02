@@ -160,7 +160,9 @@ func _default_optic(gun_id: String) -> int:
 func attachments_for(gun_id: String) -> Dictionary:
     var att: Dictionary = gun_attachments.get(gun_id, {})
     var sight := int(att.get("optic", _default_optic(gun_id)))
-    if sight == WeaponData.OPTIC_IRON and not WeaponData.classic_ak(gun_id):
+    if gun_id == "mp5":
+        sight = WeaponData.OPTIC_IRON
+    elif sight == WeaponData.OPTIC_IRON and not WeaponData.classic_ak(gun_id):
         sight = WeaponData.OPTIC_DOT
     return {
         "suppressor": bool(att.get("suppressor", suppressor)),
@@ -203,10 +205,11 @@ func set_gun_suppressor(gun_id: String, on: bool) -> void:
 
 
 ## 写某把枪的瞄具（同上：三倍镜没解锁回落红点；枪身固定瞄具
-## （WeaponData.fixed_optic）一律只能红点）
+## （WeaponData.fixed_optic）沿用枪身瞄具）
 func set_gun_optic(gun_id: String, kind: int) -> void:
-    if WeaponData.fixed_optic_of(gun_id):
-        kind = WeaponData.OPTIC_DOT
+    var gun := WeaponData.make(gun_id)
+    if gun.fixed_optic:
+        kind = gun.optic
     elif kind == WeaponData.OPTIC_IRON:
         if gun_id != "ak":
             kind = WeaponData.OPTIC_DOT
@@ -735,7 +738,9 @@ func _load_settings() -> void:
                 if s and not is_unlocked("suppressor"):
                     s = false
                 var o := int(row.get("optic", _default_optic(sid)))
-                if o == WeaponData.OPTIC_IRON and sid != "ak":
+                if sid == "mp5":
+                    o = WeaponData.OPTIC_IRON
+                elif o == WeaponData.OPTIC_IRON and sid != "ak":
                     o = WeaponData.OPTIC_DOT
                 if o not in [WeaponData.OPTIC_DOT, WeaponData.OPTIC_IRON] and not is_unlocked("scope"):
                     o = WeaponData.OPTIC_DOT
