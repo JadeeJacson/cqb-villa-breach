@@ -767,11 +767,14 @@ func _build_loadout() -> void:
         GameState.save_settings()
         _refresh_loadout())
     _optic_btn = _gear_button(v, func() -> void:
-        if not GameState.is_unlocked("scope"):
-            return
         var gid: String = GameState.gun_id(_gear_slot)
-        var att: Dictionary = GameState.attachments_for(gid)
-        GameState.set_gun_optic(gid, WeaponData.OPTIC_DOT if int(att["optic"]) == WeaponData.OPTIC_SCOPE else WeaponData.OPTIC_SCOPE)
+        var choices := [WeaponData.OPTIC_DOT]
+        if GameState.is_unlocked("scope"):
+            choices.append(WeaponData.OPTIC_SCOPE)
+        if WeaponData.classic_ak(gid):
+            choices.append(WeaponData.OPTIC_IRON)
+        var current := int(GameState.attachments_for(gid).optic)
+        GameState.set_gun_optic(gid, choices[(choices.find(current) + 1) % choices.size()])
         GameState.save_settings()
         _refresh_loadout())
 
@@ -858,7 +861,10 @@ func _loadout_notes_text() -> String:
     else:
         l.append("抑制器　未装：步枪 / 手枪枪声 %dm，声音传播范围较大" % r)
         l.append("　　　　好处　手感不变，破门霰弹枪本来也不给装")
-    if GameState.optic == WeaponData.OPTIC_SCOPE:
+    var sight := int(GameState.attachments_for(GameState.gun_id(_gear_slot)).optic)
+    if sight == WeaponData.OPTIC_IRON:
+        l.append("机械瞄具　使用枪身上的照门与准星")
+    elif sight == WeaponData.OPTIC_SCOPE:
         l.append("三倍镜　机瞄视场 ×0.72、瞄准散布 ×0.7：提高远距离瞄准精度")
         l.append("　　　　代价　视场变窄，腰射散布 +0.4°")
     else:
@@ -914,15 +920,21 @@ func _refresh_loadout() -> void:
     var sup_fits := WeaponData.suppressor_ok(gear_id)
     var optic_fixed := WeaponData.fixed_optic_of(gear_id)
     _sup_btn.disabled = not sup_ok or not sup_fits
-    _optic_btn.disabled = not scope_ok or optic_fixed
+    var has_irons := WeaponData.classic_ak(gear_id)
+    _optic_btn.disabled = (not scope_ok and not has_irons) or optic_fixed
     # 配件开关是「当前选中那把枪」的（D3 每枪配件）：抬头带枪名，配哪把一眼可见
     var gear_gun: String = GameState.gun_display_name(_gear_slot)
     var gear_att: Dictionary = GameState.attachments_for(gear_id)
     _gear_cap.text = "配件 · %s" % gear_gun
     _sup_btn.text = ("抑制器　已装" if bool(gear_att["suppressor"]) else "抑制器　未装") \
         if sup_ok and sup_fits else ("抑制器　装不上" if sup_ok else "抑制器　未解锁")
-    _optic_btn.text = ("瞄具　三倍镜" if int(gear_att["optic"]) == WeaponData.OPTIC_SCOPE else "瞄具　红点") \
-        if scope_ok and not optic_fixed else ("瞄具　固定红点" if scope_ok else "瞄具　未解锁")
+    if _optic_btn.disabled:
+        _optic_btn.text = "瞄具　固定红点" if scope_ok else "瞄具　未解锁"
+    else:
+        _optic_btn.text = "瞄具　" + WeaponData.optic_name(int(gear_att.optic))
+    if gear_id == "m4a1":
+        _optic_btn.text = "瞄具　机械瞄具"
+        _gear_cap.text += "  ·  K 检视"
     _flash_btn.text = "战术手电　%s" % ("已装" if bool(gear_att["flashlight"]) else "未装")
     _mag_btn.text = "弹匣　%s" % {"std": "标准", "extended": "扩容", "quick": "快拔"}.get(
         String(gear_att.get("mag", "std")), "标准")
@@ -943,6 +955,6 @@ func _refresh_loadout() -> void:
             sup_all = false
     _loadout_line.text = "装备：%s · %s · %s" % [
         "抑制器" if sup_all else ("部分枪抑制器" if sup_any else "无抑制器"),
-        "三倍镜" if int(GameState.attachments_for(GameState.gun_id(0))["optic"]) == WeaponData.OPTIC_SCOPE else "红点",
+        WeaponData.optic_name(int(GameState.attachments_for(GameState.gun_id(0))["optic"])),
         GameState.diff_name()]
     _career_line.text = GameState.career_text()

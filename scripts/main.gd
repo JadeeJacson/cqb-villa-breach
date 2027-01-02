@@ -372,7 +372,7 @@ func _start_run() -> void:
     hud.show_briefing("%s\n屋内绑着 %d 名人质 · 误伤即任务失败\n桌上 %d 处物证记得收走 · 门可以踹 · 敌人会听声 · 可以投降%s\n出发装备：%s + %s · 步枪枪声半径 %dm（%s）" % [
         head, hostage_count, evidence_count, story,
         "抑制器" if bool(att0["suppressor"]) else "无抑制器",
-        "三倍镜" if int(att0["optic"]) == WeaponData.OPTIC_SCOPE else "红点", gun_r, span])
+        WeaponData.optic_name(int(att0["optic"])), gun_r, span])
 
     gm.begin(enemy_count, hostage_count, evidence_count)
     EventBus.run_started.emit()

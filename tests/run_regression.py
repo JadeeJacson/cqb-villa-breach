@@ -27,6 +27,7 @@ SPECS = {
     "m870_action_machine": ("verify_m870_action_machine.gd", 30, 60, r"M870_ACTION_DONE checks=(\d+) failed=(\d+)"),
     "fps_vk9": ("smg/verify_vk9_fps.tscn", 120, 97, r"\[VK9-FPS\] checks=(\d+) failed=(\d+)"),
     "fps_ar": ("ar/verify_ar_fps.tscn", 120, 97, r"\[AR-FPS\] checks=(\d+) failed=(\d+)"),
+    "fps_m4a1": ("m4a1/verify.tscn", 120, 2600, r"M4A1_DONE checks=(\d+) failed=(\d+)"),
     "fps_cs01": ("cs01/verify_cs01_fps.tscn", 120, 97, r"\[CS01-FPS\] checks=(\d+) failed=(\d+)"),
     # 换弹时间轴五套（2026-11-04 包二注册进全量集；默认六件套门禁不加它们）：
     # 数据层锚点/连续性 + 导演集成 + 手指层（数据 + ar15 几何） + special 退壳。
@@ -171,6 +172,8 @@ SPECS = {
     "foundation": ("verify_foundation.tscn", 90, 108, r"\[FOUNDATION\] checks=(\d+) failed=(\d+)"),
     "blood": ("verify_blood.tscn", 90, 67, r"\[BLOOD\] checks=(\d+) failed=(\d+)"),
     "blood_baseline": ("verify_blood_baseline.tscn", 90, 4, r"\[BLOOD-BASELINE\] checks=(\d+) failed=(\d+)"),
+    "fps_g17": ("verify_fps_g17.gd", 120, 7800, r"\[G17\] checks=(\d+) failed=(\d+)"),
+    "fps_ak47": ("verify_fps_ak47.gd", 150, 4500, r"\[AK47\] checks=(\d+) failed=(\d+)"),
     "fps_state": ("verify_fps_state.tscn", 90, 218, r"\[FPS-STATE\] checks=(\d+) failed=(\d+)"),
     "fps_pose": ("verify_fps_pose.tscn", 90, 62, r"\[FPS-POSE\] checks=(\d+) failed=(\d+)"),
     "fps_director": ("verify_fps_director.tscn", 90, 103, r"\[FPS-DIRECTOR\] checks=(\d+) failed=(\d+)"),
@@ -473,9 +476,10 @@ def main() -> int:
         target, budget, _, _ = SPECS[name]
         switches = ["--script"] if target.endswith(".gd") else []
         suite_args = [*switches, f"res://tests/{target}"]
-        if name in {"loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures",
+        if name in {"verify", "loading_gate", "interface_motion", "backdrop_rest", "steady_fixtures",
                     "mall_loading_exit", "mall_production_entry", "mall_scene_transition"}:
-            # 用模拟帧时间复现界面时序与场景切换，不能把无界 headless 帧率当 60 Hz。
+            # verify 也按 60 Hz 数帧（例如 240 帧听声窗口），同时用模拟秒限制整局。
+            # 固定步长让低帧率机器上的操作、场景切换和超时计时使用同一时钟。
             suite_args = ["--fixed-fps", "60", *suite_args]
         if name == "mall_production_entry":
             suite_args += ["--", "--mall"]

@@ -85,3 +85,8 @@
 - 旧 `LAB-MAP-2026-10-22.md` 分类记录已瘦身入 git 历史，不再是玩家当前入口规范。
 - 旧入口表已原样冻结到 [归档](archive/FEATURE-MAP-before-content-hub-20261024.md)，旧首页见 [归档](archive/README-before-content-hub-20261024.md)。归档相对路径按原文件所在目录理解；当前导航使用本表。
 - 工程规范与新增验收纪律仍以 [AGENTS](../AGENTS.md) / [ENGINEERING-STANDARDS](ENGINEERING-STANDARDS.md) 为准。没有批量删除测试、旧场景、源资产、UID 或历史失败日志。
+
+
+## 2027-01-02 第一人称动作整合（WIP）
+
+正式装备选择包含新版 AK、P-17（G17 V2）和新增 M4A1；默认装备仍不变。M4A1 可从装备面板选择，也有 `scenes/dev/m4a1_range.tscn` 独立入口。详见 [武器总卷](WEAPONS-SPEC.md)、[G17 修订](qa/G17-MOTION-REFINEMENT-20270101.md)、[M4A1](M4A1.md)。Windows 视觉/手感验收尚未完成。

@@ -325,10 +325,16 @@ func _fire_cadence(index: int) -> void:
         w.reload_time_scale = scale
         w.ammo_in_mag = w.data.mag_size
         wm.swap_time_scale = scale
+        var pistol := w.data.id == "p17"
+        var flashes: int = wm.director.fx.shots if pistol else 0
         Input.action_press("fire")
         advance(0.6)
         Input.action_release("fire")
         counts.append(w.data.mag_size - w.ammo_in_mag)
+        if pistol:
+            check(counts.back() == 1 and wm.director.fx.shots == flashes + 1, "one semi-auto shot and one muzzle event")
+            if wm.director.fx.compact:
+                check(w.fps_shot_fx == ("p17_sd" if w.data.suppressed else "p17_fire"), "managed P17 uses its own sound")
         var t := 0.6
         while not idle() and t < 2.0:
             advance(STEP)
@@ -379,7 +385,7 @@ func _run() -> void:
                 compare_timing(base, _reload(0.5, true, STEP, true), "%s latched rate" % wm.current().data.id)
     for index in [0, 1, 2]:
         _death_and_rewind(index)
-    for index in [0, 1]:
+    for index in [0, 1, 2]:
         _fire_cadence(index)
         reset_slot(index)
         var base := _reload(1.0, false)
@@ -388,7 +394,7 @@ func _run() -> void:
     _switch_matrix()
     _legacy()
     await _hot_actions()
-    for id in ["ar15", "ar_longrail", "br01", "qbz", "cs01", "vk9", "scar_l"]:
+    for id in ["ar15", "ar_longrail", "m4a1", "br01", "qbz", "cs01", "vk9", "scar_l"]:
         reset_slot(0)
         await _rebuild([id, "m870", "p17"])
         _aim(0)

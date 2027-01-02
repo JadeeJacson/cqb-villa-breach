@@ -97,5 +97,36 @@ func run() -> void:
     add_child(bare)
     bare.setup(null, cam2, flash_off, null)
     ok(bare.get("_weapon_light") == null, "未装侧挂的枪没有光体（不凭空给几何）")
+
+    # 8. 经典 AK 的机瞄不依赖倍镜解锁。把偏好写盘后再清空内存，防止只测到 setter。
+    if WeaponData.classic_ak("ak"):
+        GameState.optic = WeaponData.OPTIC_DOT
+        GameState.gun_attachments = {}
+        GameState.set_gun_flashlight("ak", true)
+        _round_trip()
+        var ak := GameState.attachments_for("ak")
+        ok(ak.flashlight and int(ak.optic) == WeaponData.OPTIC_IRON,
+            "只设置枪灯的 AK 读档后仍然使用默认机瞄")
+        for sight in [WeaponData.OPTIC_DOT, WeaponData.OPTIC_IRON, WeaponData.OPTIC_SCOPE]:
+            GameState.career["unlocked"] = {"scope": sight == WeaponData.OPTIC_SCOPE}
+            GameState.set_gun_optic("ak", sight)
+            _round_trip()
+            ok(int(GameState.attachments_for("ak").optic) == sight,
+                "AK 读档后保留已选的%s" % WeaponData.optic_name(sight))
+            ok(int(GameState.attachments_for("p17").optic) == WeaponData.OPTIC_DOT,
+                "AK 更换瞄具不改变 P17 的配置")
+        GameState.gun_attachments = {}
+        GameState.optic = WeaponData.OPTIC_SCOPE
+        _round_trip()
+        ok(int(GameState.attachments_for("ak").optic) == WeaponData.OPTIC_SCOPE,
+            "已解锁三倍镜的旧全局设置仍可用于 AK")
     print("[D3-ATTACH] checks=%d failed=%d" % [checks, failed])
     get_tree().quit(failed)
+
+
+func _round_trip() -> void:
+    GameState.save_settings()
+    GameState.gun_attachments = {}
+    GameState.optic = WeaponData.OPTIC_DOT
+    GameState.career["unlocked"] = {}
+    GameState._load_settings()

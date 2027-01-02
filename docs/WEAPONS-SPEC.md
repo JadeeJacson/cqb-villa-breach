@@ -8,6 +8,8 @@
 - [WEAPON-ROUTING-2026-10-25](#weapon-routing-2026-10-25)
 - [WEAPON-ASSET-CONTRACT-V1](#weapon-asset-contract-v1)
 - [WEAPON-REALISM-V1-INTERFACE](#weapon-realism-v1-interface)
+- [AK 第一人称模型与动作](#ak47-classic)
+- [P17 第一人称 G17 V2](#p17-g17-v2)
 - [WEAPON-PISTOL-V1](#weapon-pistol-v1)
 - [WEAPON-SHOTGUN-REALISM-V1](#weapon-shotgun-realism-v1)
 - [WEAPON-SMG-REALISM-V1](#weapon-smg-realism-v1)
@@ -21,7 +23,7 @@
 
 # 武器×动作×配件 生产路由检查表（D2 推广切片）
 
-更新：2026-11-03（SCAR-L 注册后）。正式枪表为十二把且全部免解锁；
+M4A1 接入后，正式枪表共十四把，全部免解锁。
 旧存档 `ar15→ak`、`ar_longrail→ar15` 一次性迁移（`loadout.id_version`）。
 抑制器与三倍镜仍按战绩解锁，枪械不再有任何门槛。模型实验室通过 ≠ 生产通过。
 
@@ -29,37 +31,39 @@
 
 | 武器 id | model_kind | 生产第一人称路径 | 装填/枪机 | 显式不适用 |
 | --- | --- | --- | --- | --- |
-| ak | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 摇滚弹匣 | — |
+| ak | rifle | [AK 经典外观](#ak47-classic) + `fps_ak47_view` | 两段换弹，空仓拉柄 | `CQB_AK_V4=1` 回退 |
 | ar15 | rifle | **AR 专属**：`fps_ar_view`（family=ar）+ `fps_ar_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
+| ar_longrail | rifle | AR 视图，共用 ar15 动作 | 直插、上膛 | — |
+| m4a1 | rifle | [独立枪体、手套和机械瞄具](M4A1.md)，走 FpsDirector | 有弹与空仓检视、直插、枪机释放、机瞄换弹 | 不可换光学镜 |
 | br01 | rifle | **AR 专属**：`fps_ar_view`（family=br01）+ `fps_ar_profile` | 上膛 ✓ | — |
 | qbz | rifle | **AR 专属**：`fps_ar_view`（family=qbz）+ `fps_ar_profile`；realism_v1/qbz 自带翻起式机械瞄具 + 嵌入折射镜 | 上膛 ✓ | 视图只支持 sq01 系附件镜 |
-| scar_l | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖，与 ak 同路） | 摇滚弹匣 | scar_l_v1 世界模型是 NPC 级单文件资产（无 WPN 锚点/模块），不进 AR 专属视图 |
+| scar_l | rifle | AK V4 视图 + `Profiles.ak()`（容量/射速/换弹倍速按 data 覆盖） | 摇滚弹匣 | scar_l_v1 世界模型是 NPC 级单文件资产（无 WPN 锚点/模块），不进 AR 专属视图 |
 | cs01 | smg | **CS01 专属**：`fps_cs01_profile` + snapshot 换弹 + 上膛 | 上膛 ✓ | — |
 | vk9 | smg | **VK9 专属**：`fps_smg_view`（realism_v1/smg 模型 + V4 手）+ snapshot 换弹 + 上膛 | 上膛 ✓ | 挂附件瞄具时隐藏自带觇孔 |
 | m870 | shotgun | **M870 专属**：`m870_fps_director`（泵动机、管式装填、64°→72° 视图） | 泵动 ✓ 管式 ✓ | — |
 | m870_realism | shotgun | **M870 专属**：`realism_m870_model` 适配器 + 同一导演/视图，带 hip/ads 呈现偏移 | 泵动 ✓ 管式 ✓ | 与 m870_user 为两套独立美术 |
 | m490 | sawed | **特殊视图**：`fps_special_view`（family=m490，special_v1 模型 + M870 手部参考系）+ 折转铰链 | 折转 ✓ | 无独立装填手部时间轴（复用 M870 掌心参考） |
 | ir40 | launcher | **特殊视图**：`fps_special_view`（family=ir40）+ 五巢转轮逐发推进 | 转轮 ✓ | 同上 |
-| p17 | pistol | 手枪视图 + `PistolProfile` | 滑套 ✓ | — |
+| p17 | pistol | [G17 V2](#p17-g17-v2) + `PistolProfile` | 滑套 ✓ | `CQB_PISTOL_V4=1` 回退 |
 | 匕首 | knife | 刀视图 + `KnifeProfile` | — | — |
 
 ## 口径与解锁
 
-- 枪械选择：`GameState.gun_choices()` 返回槽内全部 id（7/3/2），`gun_id()` 只校验目录与槽位。
+- 枪械选择：`GameState.gun_choices()` 返回槽内全部 id（9/3/2），`gun_id()` 只校验目录与槽位。
 - 存档迁移：`loadout.id_version < 1` 时执行一次 id 与 per-gun 配件键迁移；新版本号写入后不再迁移。
 - `UNLOCKS` 只保留 suppressor / scope；结算不再产出枪械解锁。
-- 瞄具：ar15 / br01 / qbz / cs01 / m490 / ir40 固定红点（视图只支持 sq01 系）；ak / scar_l / vk9 / p17 / m870 / m870_realism 走 per-gun 配置（红点或三倍镜）。
+- 瞄具：m4a1 固定机械瞄具，ar15 / ar_longrail / br01 / qbz / cs01 / m490 / ir40 固定红点（视图只支持 sq01 系）；ak / scar_l / vk9 / p17 / m870 / m870_realism 走 per-gun 配置（红点或三倍镜）。
 - 机械瞄具：`realistic_weapon_asset.set_optic()` 在挂附件瞄具时隐藏 `*Sight*` 网格，`none`/`embedded` 时恢复；判据在 `tests/ar/verify_ar_fps.gd` 与 `tests/smg/verify_vk9_fps.gd`。
 
 ## 通用运动层
 
 - 镜头滞后、走步、起跳/落地、受击等上层反馈：`fps_pose_pipeline` + `fps_gdq_layers`。
-- FpsDirector 管理的九种视图天然共享；M870 导演已补 `yaw_rate/pitch_rate/vy` 输入与 `on_jump/on_land` 事件，并跟随 `GameState.fps_feel` 开关 GDQ 层。
+- FpsDirector 管理的多种视图天然共享；M870 导演已补 `yaw_rate/pitch_rate/vy` 输入与 `on_jump/on_land` 事件，并跟随 `GameState.fps_feel` 开关 GDQ 层。
 - 各枪装填/枪机动作保持差异：AK 摇滚弹匣、AR/BR01/QBZ/CS01/VK9 直插+上膛、M870 泵动逐发、M490 折转、IR40 转轮、P17 滑套。
 
 ## 回归锚点
 
-`unified_arsenal` 48 项（十二枪路由/接触/三槽切换/存档迁移）、`fps_ar` 97、`fps_cs01` 97、
+`fps_m4a1`（M4A1 动作与结算）、`unified_arsenal`（路由/接触/三槽切换/存档迁移）、`fps_ar` 97、`fps_cs01` 97、
 `fps_vk9` 97、`m870_fps_arms` 1732、`m870_action_machine` 60、`m490_break` 13、`ir40_drum` 8、
 `d3_attachments` 16、`verify` 824、快速四件套 319。资产侧 `verify_realistic_weapons` 7462 项
 （含 qbz 装配/瞄具互斥/机械瞄具开关）、`content_hub/verify_roster` 59 项（Z 键切 QBZ）。逐枪同构图实拍：
@@ -250,6 +254,53 @@ GIF20fps/240帧与MP4原30fps/360帧均由同一真实帧序列生成，原生�
 - 换弹为 GDScript 标定时间轴 + IK，不是 Blender 烘焙；未借用旧第三人称换弹。详见 `docs/FPS-HANDS-RELOAD-STAGE3.md` 与 `docs/qa/fps-hands-reload/`。
 - 武器接口影响：弹匣在换弹时换父节点（保持世界姿态），读取既有接口挂点，未改 `interface.json`。
 
+
+---
+
+<a id="ak47-classic"></a>
+
+## AK 第一人称模型与动作
+
+在主武器槽选 **AKM**（内部 ID 为 `ak`）。首选机械瞄具可以看到参考录屏中的照门与准星。已保存的红点和三倍镜选择会继续生效，点装备面板里的「瞄具」即可切换。机械瞄具和红点随枪可用，三倍镜沿用解锁条件。按 **I** 检视两侧，右键可中断检视进入瞄准。
+
+这套木护木、金属弧匣和徒手模型只替换玩家第一人称视图。枪表、命中、伤害、射速、世界模型与 NPC 保持原样。视图相机单独使用约 56.02° 的垂直视场角。切到 P17 或其他枪时由各自的视图配置恢复取景。启动前设置环境变量 `CQB_AK_V4=1` 可切回旧版，SCAR-L 仍用 V4。
+
+| 动作 | 原始片段时长 | 游戏中的控制 |
+| --- | --- | --- |
+| 双侧检视 | 5.05 秒 | 左手释放护木、翻枪、托回、重新握持。中断时插值回到下一姿势 |
+| 战术换弹 | 2.25 秒 | 左手带新匣上来，握住并取下带余弹的旧匣。新匣挂入、压实后，左手带旧匣退出画面，再回握护木 |
+| 空仓换弹 | 2.70 秒 | 用新匣顶开空匣，空匣翻转落下。装入后绕到另一侧拉柄。已提交时切枪，下次可单独完成拉柄 |
+
+导演从状态机读取进度。默认换弹时间随手感档位、配件和技能倍率变化。两种动作均由 `mag_hook` 触发一次库存结算。之前取消时倒放，之后取消时保留已装入的弹匣。抛壳由游戏发出，导入模型的演示弹壳在游戏里隐藏。手腕始终根据掌心局部坐标定位，避免独立动画轨道压缩后分离。
+
+资源为 `assets/fps/ak/classic/ak47.gltf` 和同目录四个二进制缓冲区。更新时使用 `python tools/art/pack_fps_viewmodel.py input.glb assets/fps/ak/classic/ak47.gltf`，并在 Godot 4.7.2 导入。测试套件 `fps_ak47` 覆盖双侧检视、瞄具、30/60/120 Hz 换弹、打断、复位与库存。手腕关节、侧面反光和贴墙收枪的最终观感仍需在本机显卡上核对。
+
+---
+
+<a id="p17-g17-v2"></a>
+
+## P17 第一人称 G17 V2
+
+P17 默认加载 `assets/fps/pistol/g17_v2.gltf`。单独持有手枪和从主武器切到副武器共用 `fps_g17_view.gd`。存档、弹药、命中、声音和 NPC 外观沿用原系统。下文 V1 记录供旧版和模型实验室对照。
+
+运行时资源包括同目录下的 `g17_v2.gltf` 与四个 `g17_v2_*.bin` 文件。原始 GLB 更新时运行 `python tools/art/pack_fps_viewmodel.py input.glb assets/fps/pistol/g17_v2.gltf`，再由 Godot 4.7.2 导入。该工具保留每段网格、贴图和动画的字节内容，导入后无需运行脚本。
+
+| 操作或状态 | 画面和结算 |
+|---|---|
+| 拔枪、收枪、腰射、瞄准 | 动作由导演时钟采样。行走、冲刺、贴墙、近战和后坐继续走公共姿态管线。 |
+| 射击、最后一发 | 只在 Weapon 确认后播放。空仓保持滑套后定，切枪再切回也保留。弹壳由 Weapon 生成一次。 |
+| 战术换弹、空仓换弹 | 基准时钟 1.40 秒装入弹匣，空仓在 1.76 秒释放滑套。两者之间打断会先补完复位，再允许射击。 |
+| 默认 I、Alt + I | I 完整检视，Alt + I 快速查膛。空仓自动采用挂机检查。检视不会换弹或改变库存。 |
+| 互动、投掷 | 左手离枪执行动作。世界交互、投掷物数量与释放时点仍由原系统管理。 |
+| 装备 | 红点使用 SQ02，倍镜与手电座沿用 GunKit。普通和快换弹匣用短底板，扩容用长底板。消音器独立控制外观、枪口焰和枪口位置。 |
+| 靠墙 | 腰射贴近障碍时小幅收枪。带消音器时提前收回。举镜和冲刺时淡出该偏移，保留原有瞄准射线。 |
+| 击发与操作声 | 每次确认射击播放一个合成样本。普通、消音各有末发版本，末发没有滑套前冲声。检视与换弹标记只触发相应接触声。 |
+
+手枪本体和公共姿态管线分担后坐。操作手感设置控制额外的抬枪、回弹与贴墙收回幅度。视图层的余烟在出枪口时固定世界坐标并上浮，旧版三片烟雾在 G17 接管时关闭。查膛中途转瞄准时，滑套先复位，左手再回到握持位置。空仓检视一直保持挂机。
+
+启动前设置 `CQB_PISTOL_V4=1` 可对照旧版。只想看参考视频的机械瞄具时设置 `CQB_PISTOL_OPTIC=none`，它只影响视图。退出并清除对应的环境变量即可恢复默认。
+
+Godot 4.7.2 导入后，运行 `python tools/run_pistol_fps_checks.py --godot <Godot路径> --output <仓库外目录>`。其中 `tests/verify_fps_g17.gd` 使用实际 glTF 和导演，替身武器记录弹药提交与射击次数。真实 Player 与 WeaponManager 的切枪和动作时钟由 `tests/run_regression.py` 的 `fps_policy` 套件覆盖。实机复核应包括窄门贴墙、快速中断检视、连续切枪、不同配件下的瞄准遮挡与换弹手腕姿态。
 
 ---
 

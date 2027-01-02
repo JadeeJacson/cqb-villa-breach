@@ -55,7 +55,17 @@ var less_lethal := false
 
 const OPTIC_DOT := 0
 const OPTIC_SCOPE := 1
-## 瞄具：0 红点、1 三倍镜
+const OPTIC_IRON := 2
+
+static func classic_ak(gun_id: String) -> bool:
+    return gun_id == "ak" and OS.get_environment("CQB_AK_V4") != "1"
+
+static func optic_name(kind: int) -> String:
+    if kind == OPTIC_IRON:
+        return "机械瞄具"
+    return "三倍镜" if kind == OPTIC_SCOPE else "红点"
+
+## 0 红点、1 三倍镜、2 AK 机械瞄具。
 var optic := OPTIC_DOT
 ## D3 战术侧挂（手电）：装了的光束从枪口出（SpotLight3D 挂 _muzzle 下），
 ## 开关镜像玩家的 flashlight_on（T 键心智模型不变）；阴影关（影子预算纪律）
@@ -320,6 +330,7 @@ const CATALOG := [
     {"id": "qbz", "slot": SLOT_PRIMARY},
     {"id": "scar_l", "slot": SLOT_PRIMARY},
     {"id": "cs01", "slot": SLOT_PRIMARY},
+    {"id": "m4a1", "slot": SLOT_PRIMARY},
     {"id": "m870", "slot": SLOT_BREACH},
     {"id": "m870_realism", "slot": SLOT_BREACH},
     {"id": "m490", "slot": SLOT_BREACH},
@@ -357,6 +368,8 @@ static func make(id: String) -> WeaponData:
     match id:
         "ar15":
             return make_ar15()
+        "m4a1":
+            return make_m4a1()
         "ar_longrail":
             return make_ar_longrail()
         "ak":
@@ -427,6 +440,14 @@ static func make_ar15() -> WeaponData:
     # 唯一的例外是 scar_l，它在自己的工厂里显式改回 false。
     w.fixed_optic = true
     w.view_family = "ar"
+    return w
+
+
+static func make_m4a1() -> WeaponData:
+    var w := make_ar15()
+    w.id = "m4a1"
+    w.view_family = "m4a1"
+    w.display_name = "M4A1"
     return w
 
 

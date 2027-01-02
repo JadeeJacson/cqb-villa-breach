@@ -151,13 +151,20 @@ var stealth := false
 var gun_attachments: Dictionary = {}
 
 
-## 读某把枪的配件配置；没配置过的枪回落旧全局字段（迁移零成本）。
-## flashlight 无旧字段：默认不装（D3 战术侧挂首件，无迁移语义）。
+## AK 默认机械瞄具，保留明确选择过的每枪设置及旧存档的三倍镜。
+func _default_optic(gun_id: String) -> int:
+    if WeaponData.classic_ak(gun_id) and optic == WeaponData.OPTIC_DOT:
+        return WeaponData.OPTIC_IRON
+    return optic
+
 func attachments_for(gun_id: String) -> Dictionary:
     var att: Dictionary = gun_attachments.get(gun_id, {})
+    var sight := int(att.get("optic", _default_optic(gun_id)))
+    if sight == WeaponData.OPTIC_IRON and not WeaponData.classic_ak(gun_id):
+        sight = WeaponData.OPTIC_DOT
     return {
         "suppressor": bool(att.get("suppressor", suppressor)),
-        "optic": int(att.get("optic", optic)),
+        "optic": sight,
         "flashlight": bool(att.get("flashlight", false)),
         "mag": String(att.get("mag", "std")),
         "stock": String(att.get("stock", "std")),
@@ -200,6 +207,9 @@ func set_gun_suppressor(gun_id: String, on: bool) -> void:
 func set_gun_optic(gun_id: String, kind: int) -> void:
     if WeaponData.fixed_optic_of(gun_id):
         kind = WeaponData.OPTIC_DOT
+    elif kind == WeaponData.OPTIC_IRON:
+        if gun_id != "ak":
+            kind = WeaponData.OPTIC_DOT
     elif kind != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
         kind = WeaponData.OPTIC_DOT
     var att: Dictionary = gun_attachments.get(gun_id, {})
@@ -724,8 +734,10 @@ func _load_settings() -> void:
                 var s := bool(row.get("suppressor", false))
                 if s and not is_unlocked("suppressor"):
                     s = false
-                var o := int(row.get("optic", WeaponData.OPTIC_DOT))
-                if o != WeaponData.OPTIC_DOT and not is_unlocked("scope"):
+                var o := int(row.get("optic", _default_optic(sid)))
+                if o == WeaponData.OPTIC_IRON and sid != "ak":
+                    o = WeaponData.OPTIC_DOT
+                if o not in [WeaponData.OPTIC_DOT, WeaponData.OPTIC_IRON] and not is_unlocked("scope"):
                     o = WeaponData.OPTIC_DOT
                 att_clean[sid] = {"suppressor": s, "optic": o, "flashlight": bool(row.get("flashlight", false))}
             gun_attachments = att_clean
